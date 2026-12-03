@@ -532,6 +532,13 @@ section[id],main[id]{scroll-margin-top:76px}
 }
 
 /* ── 반응형 ────────────────────────────────────────────────── */
+/* 데스크톱 첫 화면 — 히어로가 화면 한 장을 차지한다.
+   1440px에서 대비 밴드가 40~60px만 걸쳐 보이던 어중간한 첫 화면을 없앤다. */
+@media (min-width:1081px){
+  .hero{min-height:calc(100vh - 64px);min-height:calc(100svh - 64px)}
+  .hero-copy{padding-top:clamp(40px,4.2vw,64px);padding-bottom:clamp(36px,3.8vw,56px)}
+  .hero-panel{padding-top:clamp(32px,3vw,48px);padding-bottom:clamp(32px,3vw,48px)}
+}
 @media (max-width:1080px){
   .hero{grid-template-columns:1fr}
   .hero-panel{padding:36px var(--pad) 40px}
@@ -637,6 +644,49 @@ section[id],main[id]{scroll-margin-top:76px}
 /* 시뮬레이터 — 예시 탭 표시 */
 .seg-btn small{font-family:var(--sans);font-size:10px;letter-spacing:0;margin-left:4px;opacity:.72}
 
+/* ── 샘플 접기 / 펼치기 ─────────────────────────────────── */
+html.js .index.is-collapsed .idx-item:not([data-top="1"]){display:none}
+.more-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding-top:24px}
+.more-wrap[hidden]{display:none}
+.more-btn{
+  appearance:none;background:var(--ink);border:1px solid var(--ink);color:var(--paper);
+  font-family:var(--sans);font-size:13.5px;font-weight:600;letter-spacing:.01em;
+  display:inline-flex;align-items:center;gap:9px;padding:12px 18px;cursor:pointer;
+  transition:background .18s,border-color .18s;
+}
+.more-btn:hover{background:var(--accent);border-color:var(--accent)}
+.more-btn .mb-cnt{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;opacity:.62}
+
+/* ── 제작자 소개 (THE FOUNDER) ───────────────────────────── */
+.founder{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(64px,7.4vw,108px) 0 clamp(52px,5.6vw,84px)}
+.founder-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(28px,4.4vw,72px);align-items:start}
+.founder-head .label-en{display:block;padding-bottom:12px;border-bottom:1px solid var(--ink);margin-bottom:22px}
+.founder-head .sec-title{font-size:clamp(26px,2.9vw,40px)}
+.founder-head .sec-intro{margin-top:18px;font-size:15.5px;max-width:34em}
+.fnd-sig{margin-top:24px;font-family:var(--serif-kr);font-weight:700;font-size:15px;color:var(--ink);letter-spacing:-.01em}
+.fnd-sig span{display:block;margin-top:3px;font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.1em;color:var(--soft)}
+.fnd-list{border-top:1px solid var(--ink)}
+.fnd-row{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 18px;padding:clamp(20px,2.2vw,28px) 0;border-bottom:1px solid var(--line-strong)}
+.fnd-no{font-family:var(--didone);font-size:22px;line-height:1.2;color:var(--accent);font-optical-sizing:none;font-variation-settings:"opsz" 8}
+.fnd-row h3{font-size:18.5px;letter-spacing:-.02em;margin-bottom:5px}
+.fnd-row p{font-size:14px;line-height:1.8;color:var(--text);max-width:34em}
+.fnd-note{margin-top:clamp(22px,2.6vw,30px);border-left:2px solid var(--accent);padding-left:14px;font-size:14px;line-height:1.8;color:var(--soft);max-width:56em}
+
+@media (max-width:1080px){
+  .founder-grid{grid-template-columns:1fr;gap:clamp(24px,3.4vw,36px)}
+  .fnd-list{margin-top:4px}
+}
+
+@media (min-width:760px) and (max-width:1080px){
+  .founder-head .sec-intro{max-width:44em}
+}
+
+@media (max-width:760px){
+  .more-btn{justify-content:center;min-height:44px;padding:12px 20px}
+  .fnd-row{grid-template-columns:32px minmax(0,1fr);gap:0 14px}
+  .fnd-no{font-size:19px}
+}
+
 @media (max-width:760px){
   .free-head{grid-template-columns:1fr}
   .free-list{grid-template-columns:1fr;gap:0}
@@ -648,6 +698,7 @@ section[id],main[id]{scroll-margin-top:76px}
   .head-nav::-webkit-scrollbar{display:none}
   .head-nav a{font-size:12.5px;line-height:42px;padding:0;white-space:nowrap}
   section[id],main[id]{scroll-margin-top:104px}
+  .anchor-alias{scroll-margin-top:104px}
   /* 터치 영역 — 손가락으로 누르는 컨트롤은 최소 42px */
   .seg-btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 12px}
   .fchip{display:inline-flex;align-items:center;min-height:42px;padding:10px 13px}
@@ -687,7 +738,7 @@ section[id],main[id]{scroll-margin-top:76px}
       "url": "https://bnsklabs.com/",
       "name": "반석랩스 BNSK LABS — 필라테스·웰니스 강사 전용 퍼스널 사이트 스튜디오",
       "isPartOf": { "@id": "https://bnsklabs.com/#website" },
-      "dateModified": "2026-12-02",
+      "dateModified": "2026-12-03",
       "inLanguage": "ko-KR"
     },
     {
@@ -863,8 +914,8 @@ section[id],main[id]{scroll-margin-top:76px}
         <span class="fcount" id="fcount" aria-live="polite">18종 표시</span>
       </div>
 
-      <ol class="index" id="idxList">
-        <li class="idx-item reveal" data-f="rehab">
+      <ol class="index is-collapsed" id="idxList">
+        <li class="idx-item reveal" data-f="rehab" data-top="1">
           <a class="idx-row" href="/standard-bnsk-labs/sites/18-conversion-kang-mirae/" target="_blank" rel="noopener">
             <span class="idx-no">No.18<em>인기</em></span>
             <span class="idx-shot"><img src="assets/thumbs/18-conversion.jpg" alt="No.18 강미래 샘플 사이트 화면" width="640" height="400" loading="lazy" decoding="async"></span>
@@ -873,7 +924,7 @@ section[id],main[id]{scroll-margin-top:76px}
             <span class="idx-go" aria-hidden="true">↗</span>
           </a>
         </li>
-        <li class="idx-item reveal" data-f="rehab">
+        <li class="idx-item reveal" data-f="rehab" data-top="1">
           <a class="idx-row" href="/standard-bnsk-labs/sites/07-rehab-kang-yuri/" target="_blank" rel="noopener">
             <span class="idx-no">No.07<em>재활 대표</em></span>
             <span class="idx-shot"><img src="assets/thumbs/07.jpg" alt="No.07 강유리 샘플 사이트 화면" width="640" height="400" loading="lazy" decoding="async"></span>
@@ -882,7 +933,7 @@ section[id],main[id]{scroll-margin-top:76px}
             <span class="idx-go" aria-hidden="true">↗</span>
           </a>
         </li>
-        <li class="idx-item reveal" data-f="rehab">
+        <li class="idx-item reveal" data-f="rehab" data-top="1">
           <a class="idx-row" href="/standard-bnsk-labs/sites/12-rehab-lee-minho/" target="_blank" rel="noopener">
             <span class="idx-no">No.12<em>공공 출강</em></span>
             <span class="idx-shot"><img src="assets/thumbs/12.jpg" alt="No.12 이민호 샘플 사이트 화면" width="640" height="400" loading="lazy" decoding="async"></span>
@@ -927,7 +978,7 @@ section[id],main[id]{scroll-margin-top:76px}
             <span class="idx-go" aria-hidden="true">↗</span>
           </a>
         </li>
-        <li class="idx-item reveal" data-f="senior">
+        <li class="idx-item reveal" data-f="senior" data-top="1">
           <a class="idx-row" href="/standard-bnsk-labs/sites/17-conversion-senior-misun/" target="_blank" rel="noopener">
             <span class="idx-no">No.17<em>시니어</em></span>
             <span class="idx-shot"><img src="assets/thumbs/17-conversion.jpg" alt="No.17 미선 샘플 사이트 화면" width="640" height="400" loading="lazy" decoding="async"></span>
@@ -972,7 +1023,7 @@ section[id],main[id]{scroll-margin-top:76px}
             <span class="idx-go" aria-hidden="true">↗</span>
           </a>
         </li>
-        <li class="idx-item reveal" data-f="maternity">
+        <li class="idx-item reveal" data-f="maternity" data-top="1">
           <a class="idx-row" href="/standard-bnsk-labs/sites/09-maternity-song-hyejin/" target="_blank" rel="noopener">
             <span class="idx-no">No.09</span>
             <span class="idx-shot"><img src="assets/thumbs/09.jpg" alt="No.09 송혜진 샘플 사이트 화면" width="640" height="400" loading="lazy" decoding="async"></span>
@@ -999,7 +1050,7 @@ section[id],main[id]{scroll-margin-top:76px}
             <span class="idx-go" aria-hidden="true">↗</span>
           </a>
         </li>
-        <li class="idx-item reveal" data-f="corp">
+        <li class="idx-item reveal" data-f="corp" data-top="1">
           <a class="idx-row" href="/standard-bnsk-labs/sites/05-corporate-park-geonwoo/" target="_blank" rel="noopener">
             <span class="idx-no">No.05<em>출강·채용</em></span>
             <span class="idx-shot"><img src="assets/thumbs/05.jpg" alt="No.05 박건우 샘플 사이트 화면" width="640" height="400" loading="lazy" decoding="async"></span>
@@ -1027,6 +1078,12 @@ section[id],main[id]{scroll-margin-top:76px}
           </a>
         </li>
       </ol>
+
+      <div class="more-wrap" id="moreWrap">
+        <button class="more-btn" id="moreBtn" type="button" aria-expanded="false" aria-controls="idxList">
+          전체 샘플 18종 보기 <span class="mb-cnt" aria-hidden="true">+12</span>
+        </button>
+      </div>
 
       <div class="index-foot">
         <p class="fine" style="margin:0;max-width:38em">분야를 고르면 해당 샘플만 남습니다. 18종 모두 가상 인물과 예시 정보로 제작했고, 카드를 누르면 실제 사이트가 열립니다.</p>
@@ -1341,8 +1398,39 @@ section[id],main[id]{scroll-margin-top:76px}
     </div>
   </section>
 
+  <!-- ═══════════ THE FOUNDER — 제작자 소개 (#about / #studio) ═══════════ -->
+  <section class="sec founder" id="about" aria-labelledby="about-title">
+    <span id="studio" class="anchor-alias" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="founder-grid">
+        <header class="founder-head reveal">
+          <span class="label-en">THE FOUNDER — 반석랩스</span>
+          <h2 class="sec-title" id="about-title">이력서와 강사료 표를<br>먼저 읽고, 순서를 정합니다.</h2>
+          <p class="sec-intro">반석랩스는 10년간 필라테스·피트니스 센터를 운영하며 강사를 뽑고 소개한 자리에서 시작했습니다. 원장으로 앉아 있으면 두 가지가 먼저 보입니다. 지원자의 이력서에서 눈이 멈추는 곳, 그리고 같은 50분 수업의 강사료가 어떤 서류에서 갈리는지입니다.</p>
+          <p class="fnd-sig">반석랩스 대표 Joshua <span>BNSK LABS · 2026</span></p>
+        </header>
+
+        <ol class="fnd-list reveal" style="--d:80ms">
+          <li class="fnd-row">
+            <span class="fnd-no" aria-hidden="true">I</span>
+            <div><h3>현장 10년</h3><p>필라테스·피트니스 센터 원장으로 10년을 일하며, 회원이 소개글 어느 문장에서 고개를 끄덕이고 어디서 넘기는지 봤습니다.</p></div>
+          </li>
+          <li class="fnd-row">
+            <span class="fnd-no" aria-hidden="true">II</span>
+            <div><h3>강사를 뽑는 자리</h3><p>센터를 운영하며 강사를 뽑고 소개했습니다. 어떤 이력이 실제로 통하고 어떤 표현이 읽히지 않는지 가까이에서 봤습니다.</p></div>
+          </li>
+          <li class="fnd-row">
+            <span class="fnd-no" aria-hidden="true">III</span>
+            <div><h3>서류와 강사료</h3><p>공고문의 배점표(서류 40·쓴 글 60)와 강사료 등급을 먼저 읽고, 사이트의 순서와 문장을 거기에 맞춥니다.</p></div>
+          </li>
+        </ol>
+      </div>
+      <p class="fnd-note reveal">그래서 페이지의 순서는 보기 좋은 순서가 아니라, 원장과 심사자가 확인하는 순서를 따릅니다.</p>
+    </div>
+  </section>
+
   <!-- ═══════════ 04 제작 ═══════════ -->
-  <section class="sec" id="making" style="padding-top:0">
+  <section class="sec" id="making">
     <div class="wrap">
       <header class="sec-head reveal">
         <div class="sec-top"><span class="sec-no">04 — THE MAKING</span></div>
@@ -1411,6 +1499,7 @@ section[id],main[id]{scroll-margin-top:76px}
       <a href="#samples">샘플 18종</a>
       <a href="#evidence">근거</a>
       <a href="#price">가격</a>
+      <a href="#about">제작자 소개</a>
       <a href="/check/">5분 자가진단표</a>
       <a href="/tools/3lines/">무료 도구 · 3줄 소개</a>
       <a href="/tools/jobpost/">도구 02 · 공고 조건 점검기</a>
@@ -1568,21 +1657,53 @@ section[id],main[id]{scroll-margin-top:76px}
   });
   simRender(false);
 
-  /* ── 6. 샘플 분야 필터 ────────────────────── */
+  /* ── 6. 샘플 분야 필터 · 접기/펼치기 ───────── */
   var items=[].slice.call(document.querySelectorAll('.idx-item'));
   var fchips=[].slice.call(document.querySelectorAll('.fchip'));
   var fcount=document.getElementById('fcount');
-  function applyFilter(f){
+  var idxList=document.getElementById('idxList');
+  var moreWrap=document.getElementById('moreWrap');
+  var moreBtn=document.getElementById('moreBtn');
+  var TOTAL=items.length;
+  var filter='all', expanded=false;
+  function countVisible(){
     var n=0;
     items.forEach(function(li){
-      var tags=' '+(li.getAttribute('data-f')||'')+' ';
-      var on=(f==='all'||tags.indexOf(' '+f+' ')>-1);
-      if(on){ li.removeAttribute('hidden'); n++; } else { li.setAttribute('hidden',''); }
+      if(li.hasAttribute('hidden')) return;
+      if(filter==='all' && !expanded && li.getAttribute('data-top')!=='1') return;
+      n++;
     });
-    if(fcount) fcount.textContent=n+'종 표시';
-    fchips.forEach(function(b){ var on=(b.getAttribute('data-f')===f); b.classList.toggle('is-on',on); b.setAttribute('aria-pressed',on?'true':'false'); });
+    return n;
   }
+  function renderList(){
+    items.forEach(function(li){
+      var tags=' '+(li.getAttribute('data-f')||'')+' ';
+      var match=(filter==='all'||tags.indexOf(' '+filter+' ')>-1);
+      if(match){ li.removeAttribute('hidden'); } else { li.setAttribute('hidden',''); }
+    });
+    var collapsed=(filter==='all' && !expanded);
+    idxList.classList.toggle('is-collapsed',collapsed);
+    if(moreWrap) moreWrap.hidden=(filter!=='all');
+    if(moreBtn){
+      moreBtn.setAttribute('aria-expanded',expanded?'true':'false');
+      var hiddenN=TOTAL-countVisible();
+      moreBtn.innerHTML=expanded
+        ? '대표 6종만 보기 <span class="mb-cnt" aria-hidden="true">\u2212</span>'
+        : '전체 샘플 '+TOTAL+'종 보기 <span class="mb-cnt" aria-hidden="true">+'+hiddenN+'</span>';
+    }
+    if(fcount){
+      fcount.textContent=collapsed
+        ? '대표 '+countVisible()+'종 · 전체 '+TOTAL+'종'
+        : countVisible()+'종 표시';
+    }
+    fchips.forEach(function(b){ var on=(b.getAttribute('data-f')===filter); b.classList.toggle('is-on',on); b.setAttribute('aria-pressed',on?'true':'false'); });
+  }
+  function applyFilter(f){ filter=f; renderList(); }
   fchips.forEach(function(b){ b.addEventListener('click',function(){ applyFilter(b.getAttribute('data-f')); }); });
+  if(moreBtn){
+    moreBtn.addEventListener('click',function(){ expanded=!expanded; renderList(); });
+  }
+  renderList();
 
   /* ── 7. 상황별 플랜 추천 ──────────────────── */
   var planMain=document.getElementById('planMain');
