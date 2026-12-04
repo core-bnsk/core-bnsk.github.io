@@ -979,6 +979,10 @@
   var form = modal.querySelector('[data-demo-form]');
   var out = modal.querySelector('[data-demo-result]');
   if (!form || !out) return;
+  document.querySelectorAll('[data-modal-open="consult"]').forEach(function (btn) {
+    btn.addEventListener('click', function () { out.hidden = true; });
+  });
+  form.addEventListener('change', function () { out.hidden = true; });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     function val(name) {
