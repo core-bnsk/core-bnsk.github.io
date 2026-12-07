@@ -159,24 +159,57 @@ textarea.field{min-height:88px;resize:vertical}
 .copy.is-blocked{background:var(--paper);border-color:var(--accent);color:var(--accent)}
 .copy-status{margin-top:9px;font-size:12px;line-height:1.7;color:var(--soft)}
 .copy-status:empty{display:none}
+.copy-status.is-done{color:var(--accent);font-weight:600}
 .copy-status.is-warn{margin-top:11px;padding:10px 12px;background:rgba(140,59,46,.06);border-left:2px solid var(--accent);
   color:var(--accent);font-weight:600}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .write-note{margin-top:12px;font-size:11.5px;line-height:1.7;color:var(--soft)}
 
-/* 글 끝 — 이 한 줄이 놓이는 자리 + 샘플로 잇는 다리 */
-.bridge{margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
-.bridge-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--soft)}
-.bridge-schema{margin-top:9px;border:1px solid var(--line-strong);background:var(--paper)}
-.bs-row{display:block;padding:6px 12px;font-size:12px;line-height:1.6;color:var(--soft)}
-.bs-row + .bs-row{border-top:1px solid var(--line)}
-.bs-row.is-hi{background:rgba(140,59,46,.045);box-shadow:inset 2px 0 0 var(--accent);
-  color:var(--ink);font-weight:600;font-size:12.5px}
-.bridge-t{margin-top:12px;font-size:13.5px;line-height:1.8;color:var(--text)}
-.bridge-go{display:inline-flex;align-items:center;gap:6px;margin-top:12px;min-height:44px;
+/* 글 끝 — 실시간 프로필 미리보기 */
+.preview{margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.preview-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--soft)}
+.pv-card{max-width:352px;margin:10px auto 0;border:1px solid var(--line-strong);background:var(--paper)}
+.pv-top{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 13px;border-bottom:1px solid var(--line);background:var(--paper-2)}
+.pv-name{font-size:11.5px;font-weight:600;line-height:1.5;color:var(--text);letter-spacing:.01em}
+.pv-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--soft);white-space:nowrap}
+.pv-body{padding:15px 13px 14px}
+.pv-line{min-height:58px;padding-left:11px;box-shadow:inset 2px 0 0 var(--line);
+  font-family:var(--serif-kr);font-weight:700;font-size:16.5px;line-height:1.62;
+  letter-spacing:-.01em;color:var(--ink);overflow-wrap:anywhere;word-break:keep-all;transition:box-shadow .18s}
+.pv-line.is-filled{box-shadow:inset 2px 0 0 var(--accent)}
+.pv-line.is-empty{font-weight:400;font-size:14px;line-height:1.7;color:#877F73}
+.pv-rule{margin-top:13px;border-top:1px solid var(--line)}
+.pv-meta{padding-top:11px;font-size:11.5px;line-height:1.9;color:var(--soft)}
+.pv-meta b{font-weight:600;color:var(--text);margin-right:7px}
+.pv-meta .dot{color:var(--line-strong);margin:0 3px}
+.pv-btn{display:inline-flex;align-items:center;justify-content:center;min-height:32px;margin-top:11px;
+  padding:5px 14px;border:1px solid var(--line-strong);font-size:11.5px;font-weight:600;color:var(--soft)}
+.preview-cap{margin-top:10px;font-size:12px;line-height:1.75;color:var(--soft);text-align:center;text-wrap:balance}
+
+/* 글 끝 — 다음 선택지 */
+.choices{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.choice-primary{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;
+  background:var(--ink);border:1px solid var(--ink);color:var(--paper);
+  font-family:var(--sans);font-size:14.5px;font-weight:600;letter-spacing:.01em;
+  transition:background .18s,border-color .18s}
+.choice-primary:hover{background:var(--accent);border-color:var(--accent)}
+.choice-cap{margin-top:8px;font-size:11.5px;line-height:1.7;color:var(--soft)}
+.choice-alt{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.choice-alt-t{font-size:12.5px;line-height:1.75;color:var(--text)}
+.choice-link{display:inline-flex;align-items:center;gap:6px;margin-top:6px;min-height:44px;
   font-size:13.5px;font-weight:600;color:var(--ink);border-bottom:1px solid var(--line-strong);padding-bottom:2px}
-.bridge-go:hover{color:var(--accent);border-color:var(--accent)}
-.bridge-go .go{font-family:var(--mono);font-size:13px;color:var(--soft)}
+.choice-link:hover{color:var(--accent);border-color:var(--accent)}
+.choice-link .go{font-family:var(--mono);font-size:13px;color:var(--soft)}
+
+/* 넓은 화면 — 카드 옆에 설명을 세워 빈 오른쪽을 쓴다 */
+@media (min-width:720px){
+  .preview{display:grid;grid-template-columns:352px minmax(0,1fr);column-gap:30px;align-items:start}
+  .preview-k{grid-column:1 / -1}
+  .pv-card{grid-column:1;margin:10px 0 0}
+  .preview-cap{grid-column:2;margin-top:28px;text-align:left;max-width:19em}
+  .choices{grid-column:1 / -1}
+}
 
 .foot{border-top:1px solid var(--ink);padding:22px 0 40px;margin-top:clamp(38px,7vw,56px)}
 .foot p{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--soft)}
@@ -278,19 +311,38 @@ textarea.field{min-height:88px;resize:vertical}
 
           <button class="copy" id="copyBtn" type="button" disabled aria-describedby="copyStatus">문장 복사</button>
           <p class="copy-status" id="copyStatus" role="status" aria-live="polite">한 줄을 쓰면 복사 버튼이 켜집니다.</p>
-          <p class="write-note" id="write-note">이 화면 안에서만 쓰고 복사합니다. 어디에도 저장하거나 보내지 않고, 로그인도 필요 없습니다.</p>
+          <p class="write-note" id="write-note">저장·전송 없이 이 화면 안에서만 쓰고 복사합니다.</p>
         </div>
       </div>
 
-      <div class="bridge">
-        <p class="bridge-k">이 한 줄이 들어갈 자리</p>
-        <div class="bridge-schema" aria-hidden="true">
-          <span class="bs-row">이름 · 사진</span>
-          <span class="bs-row is-hi">내 소개 한 줄</span>
-          <span class="bs-row">경력 · 수업 소개</span>
+      <div class="preview" aria-labelledby="pv-k">
+        <p class="preview-k" id="pv-k">미리보기 · 내 프로필 첫 화면</p>
+        <p class="sr-only">입력칸에 적은 문장이 강사 프로필 첫 화면에 어떻게 들어가는지 실시간으로 보여 주는 칸입니다.</p>
+        <div class="pv-card" aria-hidden="true">
+          <div class="pv-top">
+            <span class="pv-name">김OO 강사 · 필라테스</span>
+            <span class="pv-tag">PROFILE</span>
+          </div>
+          <div class="pv-body">
+              <p class="pv-line is-empty" id="pvLine">입력칸에 한 줄을 쓰면 이곳에 바로 반영됩니다</p>
+            <div class="pv-rule"></div>
+            <div class="pv-meta">
+              <p><b>경력</b>자격<span class="dot">·</span>지도 연차<span class="dot">·</span>수업 시간</p>
+              <p><b>수업 소개</b>커리큘럼<span class="dot">·</span>후기<span class="dot">·</span>오시는 길</p>
+              <span class="pv-btn">문의하기</span>
+            </div>
+          </div>
         </div>
-        <p class="bridge-t">쓴 한 줄은 강사 프로필 페이지의 가장 위, 이름과 사진 바로 아래에 들어갑니다. 방문자는 그 문장을 먼저 읽고 수업을 한 번 상상해 봅니다. 샘플에서 같은 자리에 들어간 문장을 직접 볼 수 있습니다.</p>
-        <a class="bridge-go" href="/#samples">강사 프로필 샘플 18종 보기 <span class="go" aria-hidden="true">↗</span></a>
+        <p class="preview-cap">쓴 문장은 이름과 사진 바로 아래, 가장 먼저 읽히는 자리에 들어갑니다.</p>
+
+        <div class="choices">
+          <a class="choice-primary" href="https://pf.kakao.com/_GVxlaX" target="_blank" rel="noopener">이 문장으로 사이트 제작 상담하기 <span aria-hidden="true">↗</span></a>
+          <p class="choice-cap">복사한 문장을 상담 채팅에 그대로 붙여넣으면 됩니다. 문장만 보내셔도 괜찮습니다.</p>
+          <div class="choice-alt">
+            <p class="choice-alt-t">다른 강사들의 전체 페이지 구성은 샘플에서 확인할 수 있습니다.</p>
+            <a class="choice-link" href="/#samples">강사 프로필 샘플 18종 보기 <span class="go" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -307,24 +359,33 @@ textarea.field{min-height:88px;resize:vertical}
   var ta=document.getElementById('sentence');
   var btn=document.getElementById('copyBtn');
   var st=document.getElementById('copyStatus');
+  var pv=document.getElementById('pvLine');
   var EMPTY_MSG='한 줄을 쓰면 복사 버튼이 켜집니다.';
+  var PV_EMPTY='입력칸에 한 줄을 쓰면 이곳에 바로 반영됩니다';
+  var DONE_MSG='복사했어요! 인스타 소개글 · 카톡 프로필 · 이력서 첫 줄에 바로 붙여넣어 쓰세요.';
   var timer=null;
   function raw(){return ta.value||'';}
   function val(){return raw().trim();}
-  function reset(){btn.classList.remove('is-done','is-blocked');btn.textContent='문장 복사';}
+  function reset(){btn.classList.remove('is-done','is-blocked');btn.textContent='문장 복사';st.classList.remove('is-done');}
   function msg(t,warn){st.textContent=t;st.classList.toggle('is-warn',!!warn);}
+  function preview(){
+    var t=val();
+    if(t){pv.textContent=t;pv.classList.add('is-filled');pv.classList.remove('is-empty');}
+    else{pv.textContent=PV_EMPTY;pv.classList.add('is-empty');pv.classList.remove('is-filled');}
+  }
   function sync(){
     var ok=val().length>0;
     btn.disabled=!ok;
     reset();
     msg(ok?'':EMPTY_MSG);
     clearTimeout(timer);
+    preview();
   }
   function done(){
     btn.classList.remove('is-blocked');btn.classList.add('is-done');btn.textContent='복사했어요';
-    msg('문장을 복사했습니다. 붙여넣을 곳에서 길게 눌러 붙여넣으세요.');
+    msg(DONE_MSG);st.classList.add('is-done');
     clearTimeout(timer);
-    timer=setTimeout(function(){reset();msg('');},3200);
+    timer=setTimeout(function(){reset();msg('');},6000);
   }
   function fail(){
     btn.classList.remove('is-done');btn.classList.add('is-blocked');btn.textContent='문장 복사';
