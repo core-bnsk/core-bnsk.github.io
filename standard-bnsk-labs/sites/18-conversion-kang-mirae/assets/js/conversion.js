@@ -253,4 +253,39 @@
     }, { threshold: 0.35 });
     facts.forEach(function (el) { factObs.observe(el); });
   }
+
+  /* [6] 비교 탭 — 수업 메모 → 소개 문장 (2026-12-16 미리보기 파일럿)
+     - 클릭·터치·키보드(←→, Home/End) 모두 동작하고 드래그는 쓰지 않는다.
+     - HTML에 hidden을 두지 않고 첫 탭을 여기서 활성화하므로, JS가 없거나
+       실패해도 두 패널이 모두 보인다(정보가 버튼 뒤에 숨지 않게). */
+  var memoTabs = qsa('[data-memo-tab]');
+  var memoPanels = qsa('[data-memo-panel]');
+  if (memoTabs.length && memoPanels.length) {
+    var memoActivate = function (key, moveFocus) {
+      memoTabs.forEach(function (b) {
+        var on = b.getAttribute('data-memo-tab') === key;
+        b.setAttribute('aria-selected', String(on));
+        b.tabIndex = on ? 0 : -1;
+        if (on && moveFocus) b.focus();
+      });
+      memoPanels.forEach(function (p) {
+        p.hidden = p.getAttribute('data-memo-panel') !== key;
+      });
+    };
+    memoTabs.forEach(function (b, i) {
+      b.addEventListener('click', function () {
+        memoActivate(b.getAttribute('data-memo-tab'), false);
+      });
+      b.addEventListener('keydown', function (e) {
+        var k = e.key;
+        if (k !== 'ArrowRight' && k !== 'ArrowLeft' && k !== 'Home' && k !== 'End') return;
+        e.preventDefault();
+        var n = k === 'Home' ? 0
+          : k === 'End' ? memoTabs.length - 1
+          : (i + (k === 'ArrowRight' ? 1 : memoTabs.length - 1)) % memoTabs.length;
+        memoActivate(memoTabs[n].getAttribute('data-memo-tab'), true);
+      });
+    });
+    memoActivate(memoTabs[0].getAttribute('data-memo-tab'), false);
+  }
 })();
