@@ -1,0 +1,428 @@
+/* ═══════════════════════════════════════════════════════════
+   BNSK LABS — /ssukkeut/ 쓱끝 입구 페이지
+   Apple Design 원칙 — 화이트 캔버스, 라이트 그레이 서피스(#f5f5f7),
+   산세리프 타이포, 알약 버튼(#0071e3), 둥근 벤토 카드.
+   (app.js 의 reveal · .site-head 스크롤 헤어라인이 쓰는 --line,
+    --line-dark 토큰을 이 파일에서도 정의한다.)
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  --bg: #FFFFFF;
+  --surface: #F5F5F7;
+  --ink: #1D1D1F;
+  --muted: #6E6E73;
+  --subtle: #86868B;
+  --hairline: #D2D2D7;
+  --line: rgba(0, 0, 0, .08);
+  --line-dark: rgba(0, 0, 0, .16);
+  --blue: #0071E3;
+  --blue-hover: #0077ED;
+  --blue-soft: rgba(0, 113, 227, .08);
+  --pill: 980px;
+  --radius: 28px;
+  --pad: clamp(20px, 5vw, 48px);
+  --maxw: 1120px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+          "Pretendard Variable", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.5;
+  letter-spacing: -0.025em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+::selection { background: var(--blue); color: #FFFFFF; }
+
+a:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+[id] { scroll-margin-top: 84px; }
+
+/* ═══ SKIP LINK ══════════════════════════════════════════ */
+.skip-link {
+  position: fixed; top: -100px; left: 20px; z-index: 300;
+  padding: 12px 20px; border-radius: var(--pill);
+  background: var(--ink); color: #FFFFFF;
+  font-size: 14px; font-weight: 600;
+  transition: top .2s;
+}
+.skip-link:focus { top: 12px; }
+
+/* ═══ HEADER — 반투명 글래스 바 ══════════════════════════ */
+.site-head {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255, 255, 255, .74);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--line);
+}
+.head-inner {
+  max-width: calc(var(--maxw) + 2 * var(--pad));
+  margin: 0 auto;
+  padding: 0 var(--pad);
+  min-height: 56px;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+}
+.head-mark {
+  display: inline-flex; align-items: baseline; gap: 7px;
+  font-size: 17px; font-weight: 700; letter-spacing: -0.02em;
+  color: var(--ink); white-space: nowrap;
+}
+.mark-kr {
+  font-size: 13px; font-weight: 500; letter-spacing: -0.01em;
+  color: var(--muted);
+}
+.head-nav { display: flex; gap: clamp(16px, 2.4vw, 32px); }
+.head-nav a {
+  display: inline-flex; align-items: center;
+  min-height: 44px;
+  font-size: 14px; font-weight: 500; letter-spacing: -0.01em;
+  color: var(--ink); opacity: .82;
+  transition: color .2s, opacity .2s;
+}
+.head-nav a:hover { color: var(--blue); opacity: 1; }
+.head-cta {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 36px; padding: 0 16px;
+  border-radius: var(--pill);
+  background: var(--blue); color: #FFFFFF;
+  font-size: 13px; font-weight: 600; letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: background .2s;
+}
+.head-cta:hover { background: var(--blue-hover); }
+
+/* ═══ HERO ═══════════════════════════════════════════════ */
+.hero {
+  padding: clamp(88px, 14vh, 168px) var(--pad) clamp(76px, 12vh, 148px);
+  text-align: center;
+}
+.hero-kicker {
+  font-size: 17px; font-weight: 600; letter-spacing: -0.01em;
+  color: var(--blue);
+}
+.hero-title {
+  margin-top: 10px;
+  font-size: clamp(44px, 7.4vw, 92px);
+  font-weight: 700; line-height: 1.08; letter-spacing: -0.045em;
+  color: var(--ink);
+}
+.hero-lede {
+  margin: 26px auto 0;
+  max-width: 44ch;
+  font-size: clamp(17px, 1.6vw, 21px);
+  line-height: 1.55; letter-spacing: -0.022em;
+  color: var(--muted);
+}
+.hero-cta {
+  margin-top: 34px;
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 12px;
+}
+.hero-note {
+  margin-top: 22px;
+  font-size: 14px; letter-spacing: -0.015em;
+  color: var(--subtle);
+  text-wrap: balance;
+}
+
+/* ═══ PILL BUTTONS ═══════════════════════════════════════ */
+.pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 28px;
+  border-radius: var(--pill);
+  font-size: 16px; font-weight: 600; letter-spacing: -0.015em;
+  white-space: nowrap;
+  transition: background .25s, color .25s, box-shadow .25s, transform .25s;
+}
+.pill-primary { background: var(--blue); color: #FFFFFF; }
+.pill-primary:hover { background: var(--blue-hover); }
+.pill-ghost {
+  background: transparent; color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.pill-ghost:hover { background: var(--surface); }
+
+/* ═══ SECTION SHELL ══════════════════════════════════════ */
+.section { padding: clamp(76px, 11vw, 128px) var(--pad); }
+.wrap { max-width: var(--maxw); margin: 0 auto; }
+.sec-head {
+  max-width: 680px;
+  margin: 0 auto clamp(40px, 5vw, 64px);
+  text-align: center;
+}
+.sec-eyebrow {
+  font-size: 15px; font-weight: 600; letter-spacing: -0.01em;
+  color: var(--blue);
+}
+.sec-title {
+  margin-top: 8px;
+  font-size: clamp(30px, 4.2vw, 52px);
+  font-weight: 700; line-height: 1.16; letter-spacing: -0.035em;
+  color: var(--ink);
+}
+.sec-sub {
+  margin-top: 16px;
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.6; letter-spacing: -0.02em;
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+/* ═══ 시험 고르기 — 3열 벤토 카드 ════════════════════════ */
+.exam-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.exam-card {
+  display: flex; flex-direction: column;
+  padding: clamp(24px, 2.6vw, 34px);
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid transparent;
+  transition: transform .4s cubic-bezier(.22, 1, .36, 1),
+              box-shadow .4s cubic-bezier(.22, 1, .36, 1),
+              border-color .3s;
+}
+.exam-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, .07);
+  border-color: rgba(210, 210, 215, .7);
+}
+.exam-tag {
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: var(--pill);
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-size: 13px; font-weight: 600; letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.exam-name {
+  margin-top: 18px;
+  font-size: clamp(23px, 2.3vw, 29px);
+  font-weight: 700; line-height: 1.25; letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.exam-desc {
+  margin-top: 10px;
+  font-size: 15px; line-height: 1.62; letter-spacing: -0.015em;
+  color: var(--muted);
+}
+.exam-foot {
+  margin-top: auto;
+  padding-top: 28px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
+}
+.exam-go { min-height: 44px; padding: 0 24px; font-size: 15px; }
+.exam-source {
+  font-size: 12.5px; line-height: 1.45; letter-spacing: -0.01em;
+  color: var(--subtle);
+}
+.exam-note {
+  max-width: 640px;
+  margin: clamp(32px, 4vw, 48px) auto 0;
+  text-align: center;
+  font-size: 13px; line-height: 1.7; letter-spacing: -0.015em;
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+/* ═══ 쓰는 법 — 라이트 그레이 밴드 + 3열 카드 ══════════════ */
+.how { background: var(--surface); }
+.step-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.step-card {
+  display: flex; flex-direction: column;
+  padding: clamp(24px, 2.6vw, 34px);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+.step-no {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-size: 15px; font-weight: 700; letter-spacing: 0;
+}
+.step-title {
+  margin-top: 20px;
+  font-size: clamp(19px, 1.8vw, 22px);
+  font-weight: 700; line-height: 1.3; letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.step-desc {
+  margin-top: 8px;
+  font-size: 15px; line-height: 1.62; letter-spacing: -0.015em;
+  color: var(--muted);
+}
+.how-note {
+  max-width: 760px;
+  margin: clamp(28px, 3.5vw, 40px) auto 0;
+  text-align: center;
+  font-size: 14px; line-height: 1.65; letter-spacing: -0.015em;
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+/* ═══ 자주 묻는 것 — 둥근 아코디언 ═══════════════════════ */
+.faq .wrap { max-width: 860px; }
+.faq-min { display: flex; flex-direction: column; gap: 12px; }
+.faq-min-item {
+  background: var(--surface);
+  border-radius: 18px;
+}
+.faq-min-item summary {
+  position: relative;
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center;
+  min-height: 62px;
+  padding: 18px 56px 18px 24px;
+  font-size: 17px; font-weight: 600; line-height: 1.45; letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.faq-min-item summary::-webkit-details-marker { display: none; }
+.faq-min-item summary::after {
+  content: "";
+  position: absolute; right: 26px; top: 50%;
+  width: 9px; height: 9px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform .3s cubic-bezier(.22, 1, .36, 1);
+}
+.faq-min-item[open] summary::after {
+  transform: translateY(-30%) rotate(-135deg);
+}
+.faq-min-item p {
+  padding: 0 24px 22px;
+  margin-top: -4px;
+  font-size: 15.5px; line-height: 1.7; letter-spacing: -0.015em;
+  color: var(--muted);
+}
+
+/* ═══ CLOSING ════════════════════════════════════════════ */
+.closing {
+  background: var(--surface);
+  padding: clamp(88px, 13vw, 152px) var(--pad);
+  text-align: center;
+}
+.closing-title {
+  font-size: clamp(32px, 5.2vw, 64px);
+  font-weight: 700; line-height: 1.12; letter-spacing: -0.04em;
+  color: var(--ink);
+}
+.closing-sub {
+  margin: 18px auto 0;
+  max-width: 46ch;
+  font-size: clamp(16px, 1.4vw, 19px);
+  line-height: 1.6; letter-spacing: -0.02em;
+  color: var(--muted);
+  text-wrap: balance;
+}
+.closing .pill { margin-top: 30px; }
+
+/* ═══ FOOTER ═════════════════════════════════════════════ */
+.site-foot {
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  padding: clamp(36px, 5vw, 56px) var(--pad) 44px;
+}
+.foot-sig {
+  text-align: center;
+  font-size: 16px; font-weight: 600; letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.foot-row {
+  max-width: var(--maxw);
+  margin: 24px auto 0;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px 20px;
+  font-size: 13px; letter-spacing: -0.01em;
+  color: var(--muted);
+}
+.foot-row a { transition: color .2s; }
+.foot-row a:hover { color: var(--blue); }
+.foot-legal {
+  max-width: var(--maxw);
+  margin: 16px auto 0;
+  display: flex; flex-wrap: wrap; align-items: center;
+  font-size: 12.5px; line-height: 1.6; letter-spacing: -0.01em;
+  color: var(--subtle);
+}
+.foot-legal span { white-space: nowrap; }
+.foot-legal span + span::before {
+  content: "·";
+  margin-right: 10px;
+  color: var(--hairline);
+}
+.foot-legal a { text-decoration: underline; text-underline-offset: 3px; }
+.foot-legal a:hover { color: var(--blue); }
+
+/* ═══ REVEAL ═════════════════════════════════════════════ */
+.reveal {
+  opacity: 0; transform: translateY(20px);
+  transition: opacity .8s cubic-bezier(.22, 1, .36, 1),
+              transform .8s cubic-bezier(.22, 1, .36, 1);
+}
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* ═══ RESPONSIVE ═════════════════════════════════════════ */
+@media (max-width: 980px) {
+  .exam-grid, .step-grid {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+    margin-left: auto; margin-right: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  [id] { scroll-margin-top: 108px; }
+  .head-inner { flex-wrap: wrap; padding-top: 4px; row-gap: 0; }
+  .head-nav {
+    order: 3; width: 100%; justify-content: center; gap: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .head-nav a { min-height: 38px; font-size: 13px; }
+  .head-cta { min-height: 32px; padding: 0 14px; font-size: 12.5px; }
+  .hero { padding-top: clamp(64px, 10vh, 96px); padding-bottom: clamp(56px, 9vh, 88px); }
+  .hero-cta .pill { min-height: 46px; padding: 0 24px; }
+  .foot-row { justify-content: center; text-align: center; }
+  .foot-legal { flex-direction: column; align-items: center; gap: 2px; }
+  .foot-legal span + span::before { content: none; }
+}
+
+@media (max-width: 400px) {
+  .mark-kr { display: none; }
+  .head-nav { gap: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .exam-card, .pill, .head-nav a, .head-cta, .skip-link { transition: none; }
+}
