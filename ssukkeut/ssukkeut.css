@@ -1,0 +1,168 @@
+/* ═══════════════════════════════════════════════════════════
+   BNSK LABS — /ssukkeut/ 쓱끝 입구 페이지
+   ../styles.css 의 토큰·헤더·푸터·버튼을 그대로 쓰고,
+   이 페이지에 필요한 시험 목록·쓰는 법·FAQ 문법만 더한다.
+   톤: Quiet Luxury Editorial — 아이보리 종이, 딥 블랙, 헤어라인, 이탤릭 금지
+   ═══════════════════════════════════════════════════════════ */
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 20px;
+  z-index: 300;
+  padding: 12px 20px;
+  background: var(--ink);
+  color: #FFFFFF;
+  font-family: var(--sans);
+  font-size: 14px;
+}
+.skip-link:focus { top: 12px; }
+
+body.ssukkeut-page .grain { opacity: .015; }
+
+/* ═══ COVER ══════════════════════════════════════════════ */
+.ss-cover { padding-bottom: clamp(40px, 6vh, 72px); }
+.ss-cover .cover-title { max-width: 22ch; margin: 0 auto; }
+.ss-cover .cover-lede { max-width: 50ch; margin-left: auto; margin-right: auto; }
+.ss-cover .cover-trust { margin-top: clamp(14px, 2.2vh, 22px); }
+
+/* ═══ 01 시험 고르기 ══════════════════════════════════════ */
+.ss-exams { padding-top: clamp(56px, 8vh, 100px); }
+
+.exam-groups { display: flex; flex-direction: column; gap: clamp(34px, 5vh, 56px); }
+
+.exam-group-head {
+  display: flex; align-items: baseline; gap: 12px;
+  border-bottom: 1px solid var(--line-dark);
+  padding-bottom: 12px;
+}
+.exam-group-no { color: var(--accent); }
+.exam-group-name {
+  font-family: var(--sans); font-size: 13px; font-weight: 600;
+  letter-spacing: .01em; color: var(--ink);
+}
+
+.exam-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px clamp(24px, 4vw, 56px);
+  align-items: center;
+  padding: clamp(22px, 3vw, 32px) 0;
+  border-bottom: 1px solid var(--line);
+}
+.exam-card:last-child { border-bottom-color: var(--line-dark); }
+
+.exam-no { display: block; color: var(--accent); margin-bottom: 8px; }
+.exam-name {
+  font-family: var(--kr-serif); font-weight: 700;
+  font-size: clamp(21px, 2.4vw, 29px); line-height: 1.38;
+  color: var(--ink); word-break: keep-all;
+}
+.exam-desc {
+  margin-top: 10px; max-width: 62ch;
+  font-size: 15px; line-height: 1.85; color: var(--text);
+  word-break: keep-all;
+}
+
+.exam-card-side {
+  display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+}
+.exam-go { padding: 14px 26px; font-size: 14.5px; white-space: nowrap; }
+.exam-hint {
+  font-size: 12px; line-height: 1.5; color: var(--soft); text-align: right;
+}
+
+.exam-note {
+  margin-top: clamp(20px, 3vh, 30px); max-width: 68ch;
+  font-size: 13px; line-height: 1.8; color: var(--soft);
+  word-break: keep-all;
+}
+
+/* ═══ 02 쓰는 법 ══════════════════════════════════════════ */
+.ss-how { border-top: 1px solid var(--line); }
+
+.how-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+.how-lead .lead {
+  font-family: var(--kr-serif); font-weight: 700;
+  font-size: clamp(19px, 1.9vw, 24px); line-height: 1.62;
+  color: var(--ink); word-break: keep-all;
+}
+.how-lead .body {
+  margin-top: 14px; font-size: 15px; line-height: 1.88;
+  color: var(--text); word-break: keep-all;
+}
+
+.how-steps { border-top: 1px solid var(--line-dark); }
+.how-steps li {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px;
+  padding: 18px 0; border-bottom: 1px solid var(--line);
+}
+.how-steps .mono { color: var(--accent); padding-top: 3px; }
+.how-steps strong {
+  display: block; font-family: var(--sans); font-weight: 600;
+  font-size: 15.5px; color: var(--ink);
+}
+.how-steps em {
+  display: block; margin-top: 4px; font-style: normal;
+  font-size: 14px; line-height: 1.8; color: var(--soft);
+  word-break: keep-all;
+}
+.how-note {
+  margin-top: 16px; font-size: 13px; line-height: 1.8;
+  color: var(--soft); word-break: keep-all;
+}
+
+/* ═══ 03 자주 묻는 것 ═════════════════════════════════════ */
+.ss-faq { border-top: 1px solid var(--line); }
+
+.faq-min { max-width: 760px; border-top: 1px solid var(--line-dark); }
+.faq-min-item { border-bottom: 1px solid var(--line); }
+.faq-min-item summary {
+  list-style: none; cursor: pointer; position: relative;
+  padding: 16px 30px 16px 0; font-size: 15.5px; font-weight: 600; color: var(--ink);
+  word-break: keep-all;
+}
+.faq-min-item summary::-webkit-details-marker { display: none; }
+.faq-min-item summary::after {
+  content: "+"; position: absolute; right: 2px; top: 12px;
+  font-family: var(--mono); font-size: 16px; color: var(--accent); line-height: 1;
+}
+.faq-min-item[open] summary::after { content: "–"; }
+.faq-min-item p {
+  padding: 0 30px 18px 0; font-size: 14.5px; line-height: 1.85; color: var(--soft);
+}
+
+/* ═══ CLOSING ═════════════════════════════════════════════ */
+.ss-closing { border-top: 1px solid var(--line); text-align: center; }
+.ss-closing .closing-line {
+  font-family: var(--kr-serif); font-weight: 400;
+  font-size: clamp(19px, 2.2vw, 26px); line-height: 1.55;
+  color: var(--ink); word-break: keep-all;
+  max-width: 40ch; margin: 0 auto;
+}
+.ss-closing .closing-line strong { font-weight: 700; }
+.ss-closing .closing-sub {
+  font-size: 14.5px; color: var(--soft);
+  margin: 12px auto 0; max-width: 46ch;
+}
+.ss-closing .btn-line { margin-top: clamp(20px, 3vh, 28px); }
+
+/* ═══ RESPONSIVE ══════════════════════════════════════════ */
+@media (max-width: 760px) {
+  .ss-cover .cover-title { max-width: none; }
+  .exam-card { grid-template-columns: 1fr; align-items: start; }
+  .exam-card-side { align-items: stretch; }
+  .exam-go { width: 100%; text-align: center; }
+  .exam-hint { text-align: left; }
+  .how-grid { grid-template-columns: 1fr; }
+  .ss-closing .btn-line { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
