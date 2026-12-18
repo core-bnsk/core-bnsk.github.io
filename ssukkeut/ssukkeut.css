@@ -72,6 +72,13 @@ a:focus-visible, summary:focus-visible {
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   backdrop-filter: saturate(180%) blur(20px);
   border-bottom: 1px solid var(--line);
+  transition: background-color .35s cubic-bezier(.22, 1, .36, 1),
+              box-shadow .35s cubic-bezier(.22, 1, .36, 1),
+              border-color .35s;
+}
+.site-head.is-scrolled {
+  background: rgba(255, 255, 255, .86);
+  box-shadow: 0 10px 30px -14px rgba(0, 0, 0, .12);
 }
 .head-inner {
   max-width: calc(var(--maxw) + 2 * var(--pad));
@@ -108,6 +115,8 @@ a:focus-visible, summary:focus-visible {
   transition: background .2s;
 }
 .head-cta:hover { background: var(--blue-hover); }
+.head-cta:active { transform: scale(.97); }
+.head-cta { transition: background .2s, transform .2s cubic-bezier(.22, 1, .36, 1); }
 
 /* ═══ HERO ═══════════════════════════════════════════════ */
 .hero {
@@ -124,6 +133,21 @@ a:focus-visible, summary:focus-visible {
   font-weight: 700; line-height: 1.08; letter-spacing: -0.045em;
   color: var(--ink);
 }
+.hero-accent {
+  color: var(--blue);
+  letter-spacing: -0.052em;
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hero-accent {
+    background: linear-gradient(180deg, #0A84FF 0%, #0071E3 56%, #0058B0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}
+.t-soft { color: var(--subtle); }
+.t-accent { color: var(--blue); }
 .hero-lede {
   margin: 26px auto 0;
   max-width: 44ch;
@@ -158,6 +182,12 @@ a:focus-visible, summary:focus-visible {
   box-shadow: inset 0 0 0 1px var(--hairline);
 }
 .pill-ghost:hover { background: var(--surface); }
+.pill:active { transform: scale(.98); transition-duration: .12s; }
+.pill .arrow {
+  display: inline-block;
+  margin-left: 7px;
+  transition: transform .3s cubic-bezier(.22, 1, .36, 1);
+}
 
 /* ═══ SECTION SHELL ══════════════════════════════════════ */
 .section { padding: clamp(76px, 11vw, 128px) var(--pad); }
@@ -174,8 +204,9 @@ a:focus-visible, summary:focus-visible {
 .sec-title {
   margin-top: 8px;
   font-size: clamp(30px, 4.2vw, 52px);
-  font-weight: 700; line-height: 1.16; letter-spacing: -0.035em;
+  font-weight: 700; line-height: 1.14; letter-spacing: -0.04em;
   color: var(--ink);
+  text-wrap: balance;
 }
 .sec-sub {
   margin-top: 16px;
@@ -190,6 +221,7 @@ a:focus-visible, summary:focus-visible {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
+  perspective: 1400px;
 }
 .exam-card {
   display: flex; flex-direction: column;
@@ -197,15 +229,22 @@ a:focus-visible, summary:focus-visible {
   border-radius: var(--radius);
   background: var(--surface);
   border: 1px solid transparent;
-  transition: transform .4s cubic-bezier(.22, 1, .36, 1),
-              box-shadow .4s cubic-bezier(.22, 1, .36, 1),
+  transform-origin: 50% 100%;
+  transition: transform .5s cubic-bezier(.22, 1, .36, 1),
+              box-shadow .5s cubic-bezier(.22, 1, .36, 1),
               border-color .3s;
 }
-.exam-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 44px rgba(0, 0, 0, .07);
-  border-color: rgba(210, 210, 215, .7);
+.exam-card.is-in:hover {
+  transform: translateY(-6px) scale(1.012) rotateX(1.4deg);
+  box-shadow: 0 26px 52px -18px rgba(0, 0, 0, .16), 0 8px 20px rgba(0, 0, 0, .05);
+  border-color: rgba(210, 210, 215, .8);
 }
+.exam-card.is-in:active {
+  transform: translateY(-1px) scale(.98);
+  transition-duration: .14s;
+}
+.exam-card:hover .exam-go .arrow,
+.exam-card:focus-within .exam-go .arrow { transform: translateX(4px); }
 .exam-tag {
   align-self: flex-start;
   padding: 6px 12px;
@@ -218,12 +257,16 @@ a:focus-visible, summary:focus-visible {
 .exam-name {
   margin-top: 18px;
   font-size: clamp(23px, 2.3vw, 29px);
-  font-weight: 700; line-height: 1.25; letter-spacing: -0.03em;
+  font-weight: 700; line-height: 1.22; letter-spacing: -0.035em;
   color: var(--ink);
+}
+.exam-brand {
+  font-weight: 500; letter-spacing: -0.02em;
+  color: var(--muted);
 }
 .exam-desc {
   margin-top: 10px;
-  font-size: 15px; line-height: 1.62; letter-spacing: -0.015em;
+  font-size: 15px; line-height: 1.66; letter-spacing: -0.012em;
   color: var(--muted);
 }
 .exam-foot {
@@ -257,7 +300,14 @@ a:focus-visible, summary:focus-visible {
   padding: clamp(24px, 2.6vw, 34px);
   border-radius: var(--radius);
   background: var(--bg);
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1),
+              box-shadow .45s cubic-bezier(.22, 1, .36, 1);
 }
+.step-card.is-in:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 38px -16px rgba(0, 0, 0, .12);
+}
+.step-card.is-in:active { transform: scale(.985); transition-duration: .14s; }
 .step-no {
   display: inline-flex; align-items: center; justify-content: center;
   width: 36px; height: 36px;
@@ -265,16 +315,18 @@ a:focus-visible, summary:focus-visible {
   background: var(--blue-soft);
   color: var(--blue);
   font-size: 15px; font-weight: 700; letter-spacing: 0;
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1), background .3s, color .3s;
 }
+.step-card:hover .step-no { transform: scale(1.06); }
 .step-title {
   margin-top: 20px;
   font-size: clamp(19px, 1.8vw, 22px);
-  font-weight: 700; line-height: 1.3; letter-spacing: -0.025em;
+  font-weight: 700; line-height: 1.28; letter-spacing: -0.03em;
   color: var(--ink);
 }
 .step-desc {
   margin-top: 8px;
-  font-size: 15px; line-height: 1.62; letter-spacing: -0.015em;
+  font-size: 15px; line-height: 1.66; letter-spacing: -0.012em;
   color: var(--muted);
 }
 .how-note {
@@ -301,7 +353,10 @@ a:focus-visible, summary:focus-visible {
   padding: 18px 56px 18px 24px;
   font-size: 17px; font-weight: 600; line-height: 1.45; letter-spacing: -0.02em;
   color: var(--ink);
+  transition: color .2s;
 }
+.faq-min-item summary:hover { color: var(--blue); }
+.faq-min-item[open] summary { color: var(--ink); }
 .faq-min-item summary::-webkit-details-marker { display: none; }
 .faq-min-item summary::after {
   content: "";
@@ -320,6 +375,11 @@ a:focus-visible, summary:focus-visible {
   margin-top: -4px;
   font-size: 15.5px; line-height: 1.7; letter-spacing: -0.015em;
   color: var(--muted);
+  animation: faq-in .4s cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes faq-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
 }
 
 /* ═══ CLOSING ════════════════════════════════════════════ */
@@ -385,9 +445,9 @@ a:focus-visible, summary:focus-visible {
 
 /* ═══ REVEAL ═════════════════════════════════════════════ */
 .reveal {
-  opacity: 0; transform: translateY(20px);
-  transition: opacity .8s cubic-bezier(.22, 1, .36, 1),
-              transform .8s cubic-bezier(.22, 1, .36, 1);
+  opacity: 0; transform: translateY(26px) scale(.985);
+  transition: opacity .9s cubic-bezier(.22, 1, .36, 1),
+              transform .9s cubic-bezier(.22, 1, .36, 1);
 }
 .reveal.is-in { opacity: 1; transform: none; }
 
@@ -424,5 +484,11 @@ a:focus-visible, summary:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .exam-card, .pill, .head-nav a, .head-cta, .skip-link { transition: none; }
+  .exam-card, .step-card, .pill, .head-nav a, .head-cta, .skip-link,
+  .step-no, .pill .arrow, .site-head { transition: none; }
+  .exam-card.is-in:hover, .exam-card.is-in:active,
+  .step-card.is-in:hover, .step-card.is-in:active,
+  .step-card:hover .step-no,
+  .exam-card:hover .exam-go .arrow { transform: none; }
+  .faq-min-item p { animation: none; }
 }
