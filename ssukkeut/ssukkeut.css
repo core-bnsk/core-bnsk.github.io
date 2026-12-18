@@ -116,18 +116,6 @@ a:focus-visible, summary:focus-visible {
   transition: color .2s, opacity .2s;
 }
 .head-nav a:hover { color: var(--blue); opacity: 1; }
-.head-cta {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 36px; padding: 0 16px;
-  border-radius: var(--pill);
-  background: var(--blue); color: #FFFFFF;
-  font-size: 13px; font-weight: 600; letter-spacing: -0.01em;
-  white-space: nowrap;
-  transition: background .2s;
-}
-.head-cta:hover { background: var(--blue-hover); }
-.head-cta:active { transform: scale(.97); }
-.head-cta { transition: background .2s, transform .2s cubic-bezier(.22, 1, .36, 1); }
 
 /* ═══ HERO ═══════════════════════════════════════════════ */
 .hero {
@@ -560,7 +548,6 @@ a:focus-visible, summary:focus-visible {
     border-top: 1px solid var(--line);
   }
   .head-nav a { min-height: 38px; font-size: 13px; }
-  .head-cta { min-height: 32px; padding: 0 14px; font-size: 12.5px; }
   .hero { padding-top: clamp(64px, 10vh, 96px); padding-bottom: clamp(56px, 9vh, 88px); }
   .hero-cta .pill { min-height: 46px; padding: 0 24px; }
   .foot-row { justify-content: center; text-align: center; }
@@ -576,7 +563,7 @@ a:focus-visible, summary:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .exam-card, .step-card, .pill, .head-nav a, .head-cta, .skip-link,
+  .exam-card, .step-card, .pill, .head-nav a, .skip-link,
   .step-no, .exam-icon, .pill .arrow, .site-head,
   .filter-tab, .filter-count, .filter-indicator { transition: none; }
   .exam-filter { scroll-behavior: auto; }
