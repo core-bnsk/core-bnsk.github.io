@@ -1122,6 +1122,14 @@ html.js .float-cta.is-avoid {
 .foot-legal span + span::before { content: "·"; margin-right: 10px; color: var(--line-dark); }
 .foot-legal a { text-decoration: underline; text-underline-offset: 3px; }
 .foot-legal a:hover { color: var(--accent); opacity: 1; }
+/* 개인정보처리방침·GA4 측정 안내 — 법정 표기 위 한 줄, 본문보다 작게 */
+.foot-privacy {
+  margin: 0 auto 14px; max-width: 760px; text-align: center;
+  font-family: var(--sans); font-size: 12px; line-height: 1.75; letter-spacing: .01em;
+  color: var(--soft); word-break: keep-all; text-wrap: balance;
+}
+.foot-privacy a { color: var(--ink); border-bottom: 1px solid var(--line-dark); padding-bottom: 1px; }
+.foot-privacy a:hover { color: var(--accent); border-color: var(--accent); }
 
 /* ═══ REVEAL ══════════════════════════════════════════════ */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1); }

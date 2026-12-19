@@ -265,6 +265,16 @@
   color: var(--subtle);
   text-wrap: balance;
 }
+.preview-privacy {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 12px; line-height: 1.7; letter-spacing: -0.01em;
+  color: var(--subtle);
+  word-break: keep-all;
+}
+.preview-privacy a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.preview-privacy a:hover { color: var(--blue); }
 .preview-noscript {
   margin-top: 12px;
   font-size: 13px; line-height: 1.6;
