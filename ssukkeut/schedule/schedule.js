@@ -33,13 +33,16 @@
     update();
   }
 
-  /* ── 3. 오늘 날짜와 D-Day ────────────────────────────────── */
-  const now = new Date();
-  const pad2 = (n) => (n < 10 ? "0" + n : "" + n);
-  const todayUTC = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  /* ── 3. 오늘 날짜(KST)와 D-Day ────────────────────────────
+     기기 시간대와 관계없이 한국 날짜(KST = UTC+9) 기준으로 판정한다. */
+  const KST_OFFSET_MS = 9 * 60 * 60 * 1000;
+  const kstNow = new Date(Date.now() + KST_OFFSET_MS);
+  const y = kstNow.getUTCFullYear();
+  const mo = kstNow.getUTCMonth();
+  const d = kstNow.getUTCDate();
+  const todayUTC = Date.UTC(y, mo, d);
   const WEEK = "일월화수목금토";
-  const todayText =
-    now.getFullYear() + ". " + (now.getMonth() + 1) + ". " + now.getDate() + ".(" + WEEK[now.getDay()] + ")";
+  const todayText = y + ". " + (mo + 1) + ". " + d + ".(" + WEEK[kstNow.getUTCDay()] + ")";
   document.querySelectorAll("[data-today]").forEach((el) => { el.textContent = todayText; });
 
   const parseISO = (iso) => {
@@ -48,6 +51,12 @@
   };
   const diffDays = (iso) => Math.round((parseISO(iso) - todayUTC) / DAY_MS);
   const ddayText = (n) => (n === 0 ? "D-DAY" : "D-" + n);
+  const rangeText = (startIso, endIso) => {
+    const a = String(startIso).split("-").map(Number);
+    const b = String(endIso).split("-").map(Number);
+    if (a[1] === b[1]) return a[1] + "/" + a[2] + "~" + b[2];
+    return a[1] + "/" + a[2] + "~" + b[1] + "/" + b[2];
+  };
 
   const cards = Array.from(document.querySelectorAll(".sched-card"));
   const upcoming = [];
@@ -61,27 +70,69 @@
     const kind = ddayEl.dataset.kind || ddayEl.getAttribute("data-kind");
 
     if (kind === "fixed") {
-      let events = [];
-      try { events = JSON.parse(ddayEl.dataset.events || "[]"); } catch (e) { events = []; }
-      events.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
-      const next = events.find((ev) => parseISO(ev[0]) >= todayUTC);
+      let raw = [];
+      try { raw = JSON.parse(ddayEl.dataset.events || "[]"); } catch (e) { raw = []; }
+      /* 이벤트: [시작일, 종료일(하루 일정은 ""), 시작 전 표시, 날짜 표기, 짧은 이름, 예정 여부] */
+      const events = raw.map((ev) => ({
+        start: ev[0],
+        end: ev[1] || ev[0],
+        label: ev[2],
+        date: ev[3],
+        short: ev[4] || ev[2],
+        tentative: !!ev[5],
+      })).sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : 0));
+      /* 종료일이 오늘( KST ) 이상인 첫 일정 = 지금 진행 중이거나 다음 일정 */
+      const next = events.find((ev) => parseISO(ev.end) >= todayUTC);
+      const flagEl = ddayEl.querySelector("[data-dday-flag]");
       if (next) {
-        const n = diffDays(next[0]);
-        if (valueEl) valueEl.textContent = ddayText(n);
-        if (nextEl) nextEl.textContent = next[1] + " · " + next[2];
-        ddayEl.classList.toggle("is-today", n === 0);
-        upcoming.push({
-          id: card.id,
-          name: card.dataset.name || "",
-          order: Number(card.dataset.order) || 99,
-          when: parseISO(next[0]),
-          days: n,
-          what: next[3] || next[1],
-        });
-      } else if (valueEl) {
-        valueEl.textContent = "2028 공고 전";
+        const startMs = parseISO(next.start);
+        const endMs = parseISO(next.end);
+        const isRange = endMs > startMs;
+        const n = Math.round((startMs - todayUTC) / DAY_MS);
+        const ongoing = isRange && todayUTC >= startMs && todayUTC <= endMs;
+        const onStartDay = ongoing && todayUTC === startMs;
+        if (ongoing) {
+          /* 기간형 시험: 시작일~종료일 동안 '진행 중', 종료 다음 날부터 다음 일정으로 넘어간다 */
+          const during = next.short.replace(/\s*시작$/, "") + " 진행 중";
+          const range = rangeText(next.start, next.end);
+          if (valueEl) valueEl.textContent = onStartDay ? "D-DAY" : "진행 중";
+          if (nextEl) nextEl.textContent = during + " · " + range;
+          ddayEl.classList.toggle("is-today", onStartDay);
+          ddayEl.classList.toggle("is-ongoing", !onStartDay);
+          upcoming.push({
+            id: card.id,
+            name: card.dataset.name || "",
+            order: Number(card.dataset.order) || 99,
+            when: startMs,
+            days: 0,
+            ongoing: true,
+            onStartDay: onStartDay,
+            tentative: next.tentative,
+            what: during + (next.tentative ? " 예정" : ""),
+          });
+        } else {
+          if (valueEl) valueEl.textContent = ddayText(n);
+          if (nextEl) nextEl.textContent = next.label + " · " + next.date + (next.tentative ? " 예정" : "");
+          ddayEl.classList.toggle("is-today", n === 0);
+          ddayEl.classList.remove("is-ongoing");
+          upcoming.push({
+            id: card.id,
+            name: card.dataset.name || "",
+            order: Number(card.dataset.order) || 99,
+            when: startMs,
+            days: n,
+            tentative: next.tentative,
+            what: next.short + (next.tentative ? " 예정" : ""),
+          });
+        }
+        if (flagEl) flagEl.hidden = !next.tentative;
+        ddayEl.classList.toggle("is-tentative", next.tentative);
+      } else {
+        if (valueEl) valueEl.textContent = "2028 공고 전";
         ddayEl.classList.add("is-done");
-        if (nextEl) nextEl.textContent = "2027년 일정이 끝났습니다 · 다음 일정은 공고 후 반영";
+        ddayEl.classList.remove("is-today", "is-ongoing", "is-tentative");
+        if (flagEl) flagEl.hidden = true;
+        if (nextEl) nextEl.textContent = "2027년 일정 종료 · 다음 일정은 공고 후 반영";
       }
       return;
     }
@@ -142,7 +193,9 @@
       nm.textContent = it.name;
       const dd = document.createElement("span");
       dd.className = "nextup-dday";
-      dd.textContent = ddayText(it.days);
+      if (it.ongoing) dd.classList.add("is-ongoing");
+      if (it.ongoing && !it.onStartDay) dd.textContent = "진행 중";
+      else dd.textContent = ddayText(it.days);
       topRow.append(nm, dd);
       const what = document.createElement("span");
       what.className = "nextup-what";
