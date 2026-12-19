@@ -1,0 +1,321 @@
+/* ═══════════════════════════════════════════════════════════
+   BNSK LABS — /ssukkeut/schedule/ 쓱끝 18종 시험일정 · D-Day
+   ../ssukkeut.css 의 토큰·헤더·알약·섹션·푸터·리빌을 그대로 쓰고,
+   이 페이지에서만 필요한 D-Day 배지·일정 카드·기준 안내만 얹는다.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ═══ HERO — 일정 도구라 여백을 조금 줄인다 ══════════════ */
+.sched-hero { padding-top: clamp(72px, 11vh, 132px); padding-bottom: clamp(44px, 7vh, 84px); }
+.sched-hero .hero-title { font-size: clamp(40px, 6.8vw, 84px); }
+.sched-hero .hero-note { max-width: 56ch; margin-left: auto; margin-right: auto; line-height: 1.6; }
+.today-mark { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); }
+
+/* ═══ 곧 다가오는 시험 — 4칸 미니 벤토 ═══════════════════ */
+.nextup { padding: 0 var(--pad) clamp(36px, 5vw, 68px); }
+.nextup-inner { max-width: var(--maxw); margin: 0 auto; }
+.nextup-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 4px 16px; margin-bottom: 14px;
+}
+.nextup-title {
+  font-size: clamp(18px, 1.7vw, 21px); font-weight: 700;
+  letter-spacing: -0.03em; line-height: 1.3; color: var(--ink);
+}
+.nextup-sub { font-size: 13.5px; letter-spacing: -0.01em; color: var(--subtle); white-space: nowrap; }
+.nextup-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.nextup-item { min-width: 0; }
+.nextup-chip {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+  min-height: 86px; padding: 16px 18px;
+  border-radius: 20px; background: var(--surface); border: 1px solid transparent;
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1), background .3s,
+              box-shadow .35s cubic-bezier(.22, 1, .36, 1), border-color .3s;
+}
+.nextup-chip:hover {
+  transform: translateY(-3px); background: #EFEFF2;
+  border-color: rgba(210, 210, 215, .8);
+  box-shadow: 0 16px 30px -20px rgba(0, 0, 0, .22);
+}
+.nextup-chip:active { transform: scale(.985); transition-duration: .12s; }
+.nextup-chip:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.nextup-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; }
+.nextup-name {
+  min-width: 0; font-size: 14.5px; font-weight: 600; letter-spacing: -0.02em;
+  color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.nextup-dday {
+  flex: 0 0 auto; font-size: 15px; font-weight: 700; letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums; color: var(--blue); white-space: nowrap;
+}
+.nextup-what {
+  font-size: 13px; letter-spacing: -0.01em; color: var(--muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* ═══ 시험일정 — 2열 카드 ════════════════════════════════ */
+.schedule .sec-head { margin-bottom: clamp(28px, 3.6vw, 44px); }
+.sched-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.sched-card[hidden] { display: none; }
+.sched-card {
+  display: flex; flex-direction: column; min-width: 0;
+  padding: clamp(22px, 2.4vw, 32px);
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid transparent;
+  transition: transform .5s cubic-bezier(.22, 1, .36, 1),
+              box-shadow .5s cubic-bezier(.22, 1, .36, 1),
+              border-color .3s;
+}
+.sched-card.is-in:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 46px -20px rgba(0, 0, 0, .16), 0 8px 18px rgba(0, 0, 0, .04);
+  border-color: rgba(210, 210, 215, .8);
+}
+.sched-card.is-in:active {
+  transform: translateY(-1px) scale(.99);
+  transition-duration: .14s;
+}
+.sched-card:hover .sched-go .arrow,
+.sched-card:focus-within .sched-go .arrow { transform: translateX(4px); }
+.sched-card:hover .sched-icon,
+.sched-card:focus-within .sched-icon {
+  transform: scale(1.04);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .08), 0 10px 20px -8px rgba(0, 0, 0, .22);
+}
+
+.sched-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.sched-tag {
+  padding: 6px 12px; border-radius: var(--pill);
+  background: var(--blue-soft); color: var(--blue);
+  font-size: 13px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2;
+  white-space: nowrap;
+}
+.sched-dday {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 30px; padding: 0 13px;
+  border-radius: var(--pill);
+  background: var(--blue); color: #FFFFFF;
+  transition: background .3s, color .3s, box-shadow .3s;
+}
+.sched-dday[data-kind="rolling"],
+.sched-dday[data-kind="pending"] {
+  background: #FFFFFF; color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.sched-dday.is-today { background: var(--ink); }
+.dday-value {
+  font-size: 15px; font-weight: 700; letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.sched-dday[data-kind="rolling"] .dday-value,
+.sched-dday[data-kind="pending"] .dday-value {
+  font-size: 13.5px; font-weight: 600; color: var(--ink);
+}
+
+.sched-title-row { margin-top: 16px; display: flex; align-items: center; gap: 12px; }
+.sched-icon {
+  flex: 0 0 44px; width: 44px; height: 44px;
+  border-radius: 12px; object-fit: cover;
+  background: #FFFFFF; border: 1px solid rgba(0, 0, 0, .06);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 6px 14px -6px rgba(0, 0, 0, .18);
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1), box-shadow .45s cubic-bezier(.22, 1, .36, 1);
+}
+.sched-name {
+  flex: 1 1 auto; min-width: 0;
+  font-size: clamp(21px, 2vw, 25px);
+  font-weight: 700; line-height: 1.22; letter-spacing: -0.035em;
+  color: var(--ink);
+}
+.sched-brand { font-weight: 500; letter-spacing: -0.02em; color: var(--muted); }
+.sched-org {
+  margin-top: 8px;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px;
+  font-size: 13px; letter-spacing: -0.01em; color: var(--subtle);
+}
+.sched-org .tok { white-space: nowrap; }
+.sched-org .tok + .tok::before { content: "·"; margin-right: 8px; color: var(--hairline); }
+
+/* ── 다음 일정 한 줄 ─────────────────────────────────────── */
+.sched-next {
+  margin-top: 16px;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, .05);
+}
+.sched-next-k {
+  flex: 0 0 auto;
+  font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em;
+  color: var(--blue); white-space: nowrap;
+}
+.sched-next-text {
+  font-size: 14.5px; font-weight: 600; letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.sched-next .tok {
+  font-size: 14px; font-weight: 500; letter-spacing: -0.015em;
+  color: var(--ink); white-space: nowrap;
+}
+.dday-inline {
+  font-size: 13px; font-weight: 700; letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums; color: var(--blue); white-space: nowrap;
+}
+.dday-inline[hidden] { display: none; }
+
+/* ── 회차별 일정 ─────────────────────────────────────────── */
+.rounds { margin-top: 14px; display: flex; flex-direction: column; }
+.round {
+  display: grid; grid-template-columns: 40px minmax(0, 1fr);
+  column-gap: 10px; align-items: start;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+.round:first-child { border-top: 0; }
+.round-no {
+  padding-top: 2px;
+  font-size: 13px; font-weight: 700; letter-spacing: -0.01em;
+  color: var(--muted); white-space: nowrap;
+}
+.round-body { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.round-main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.round-date {
+  font-size: 15px; font-weight: 700; letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap;
+}
+.round-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.rl-k { font-size: 12.5px; font-weight: 600; color: var(--subtle); white-space: nowrap; }
+.rl-v {
+  font-size: 15px; font-weight: 700; letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap;
+}
+.round-main .tok,
+.round-line .tok { font-size: 12.5px; letter-spacing: -0.01em; color: var(--muted); white-space: nowrap; }
+.sched-next .tok:not(:last-child)::after,
+.fact-v .tok:not(:last-child)::after,
+.round-main .tok:not(:last-child)::after,
+.round-line .tok:not(:last-child)::after { content: "·"; margin-left: 6px; color: var(--hairline); }
+.round-line .rl-v::after { content: "·"; margin-left: 6px; color: var(--hairline); }
+
+/* ── 상시·발표 전 시험의 안내 사실 ───────────────────────── */
+.facts { margin-top: 14px; display: flex; flex-direction: column; }
+.fact {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.fact:first-child { border-top: 0; }
+.fact-k {
+  flex: 0 0 auto;
+  font-size: 12.5px; font-weight: 600; letter-spacing: -0.01em;
+  color: var(--subtle); white-space: nowrap;
+}
+.fact-v { flex: 1 1 160px; min-width: 0; display: flex; flex-wrap: wrap; gap: 2px 8px; }
+.fact-v .tok { font-size: 13.5px; letter-spacing: -0.015em; color: var(--ink); white-space: nowrap; }
+
+/* ── 카드 하단: 쓱끝 풀기 + 출처 ─────────────────────────── */
+.sched-foot {
+  margin-top: auto; padding-top: 20px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px 14px;
+}
+.sched-go { min-height: 44px; padding: 0 22px; font-size: 15px; }
+.sched-src {
+  font-size: 12.5px; letter-spacing: -0.01em; color: var(--subtle);
+  text-decoration: underline; text-underline-offset: 3px;
+  white-space: nowrap; transition: color .2s;
+}
+.sched-src:hover { color: var(--blue); }
+
+.sched-note {
+  max-width: 640px;
+  margin: clamp(32px, 4vw, 48px) auto 0;
+  text-align: center;
+  font-size: 13px; line-height: 1.7; letter-spacing: -0.015em;
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+/* ═══ 일정 기준 — 라이트 그레이 밴드 + 화이트 카드 ══════════ */
+.basis { background: var(--surface); }
+.basis-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.basis-card {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 22px 24px;
+  border-radius: 22px;
+  background: var(--bg);
+  min-width: 0;
+}
+.basis-org { font-size: 13px; font-weight: 600; letter-spacing: -0.01em; color: var(--blue); }
+.basis-doc {
+  font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.basis-date { font-size: 12.5px; letter-spacing: -0.01em; color: var(--subtle); }
+.basis-covers { display: flex; flex-direction: column; gap: 3px; }
+.basis-line {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px;
+  font-size: 13.5px; line-height: 1.55; letter-spacing: -0.015em; color: var(--muted);
+}
+.basis-line .tok { white-space: nowrap; }
+.basis-line .tok:not(:last-child)::after { content: "·"; margin-left: 6px; color: var(--hairline); }
+.basis-line .tok:first-child { color: var(--ink); font-weight: 600; }
+.basis-link {
+  margin-top: 6px; align-self: flex-start;
+  font-size: 13px; font-weight: 600; letter-spacing: -0.01em;
+  color: var(--blue); white-space: nowrap;
+  transition: opacity .2s;
+}
+.basis-link:hover { opacity: .72; text-decoration: underline; text-underline-offset: 3px; }
+
+.basis-notes {
+  max-width: 820px;
+  margin: clamp(28px, 3.4vw, 40px) auto 0;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.basis-notes li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 13px; line-height: 1.65; letter-spacing: -0.015em;
+  color: var(--muted);
+}
+.basis-notes li::before {
+  content: ""; position: absolute; left: 0; top: .68em;
+  width: 4px; height: 4px; border-radius: 50%; background: var(--hairline);
+}
+
+/* ═══ RESPONSIVE ═════════════════════════════════════════ */
+@media (max-width: 980px) {
+  .sched-grid { grid-template-columns: 1fr; }
+  .nextup-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .nextup-sub { white-space: normal; }
+  .basis-grid { grid-template-columns: 1fr; }
+  .basis-card { padding: 20px 22px; }
+}
+
+@media (max-width: 400px) {
+  .nextup-chip { padding: 14px 16px; }
+  .sched-next { padding: 11px 12px; }
+  .round { grid-template-columns: 36px minmax(0, 1fr); column-gap: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nextup-chip, .sched-card, .sched-dday, .sched-icon, .sched-go .arrow,
+  .sched-src, .basis-link { transition: none; }
+  .nextup-chip:hover, .nextup-chip:active,
+  .sched-card.is-in:hover, .sched-card.is-in:active,
+  .sched-card:hover .sched-icon, .sched-card:focus-within .sched-icon,
+  .sched-card:hover .sched-go .arrow { transform: none; }
+  .nextup-chip:hover { box-shadow: none; }
+}
