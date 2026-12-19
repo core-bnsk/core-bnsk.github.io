@@ -92,7 +92,7 @@
     <h1 class="page-title">개인정보처리방침</h1>
     <p class="page-lead">반석랩스(BNSK LABS)가 운영하는 <strong>bnsklabs.com</strong>에서 방문자의 정보를 어떻게 다루는지 이 페이지 하나로 안내합니다. 회원가입도, 이름·전화번호를 받는 입력 칸도 없습니다.</p>
     <div class="answer">
-      <b>이 사이트는 Google 애널리틱스로 페이지 방문과 버튼 사용을 측정합니다.</b> 응원 카드에 적은 한 줄의 원문은 전송하지 않고 글자 수만 셉니다. 측정을 원하지 않으면 브라우저 설정이나 Google의 차단 도구로 끌 수 있고, 그래도 페이지 기능은 그대로 동작합니다.
+      <b>이 사이트는 Google 애널리틱스로 페이지 방문과 버튼 사용을 측정합니다.</b> 응원 카드에 적은 한 줄의 원문은 전송하지 않고 글자 수만 셉니다. 측정을 원하지 않으면 브라우저에서 쿠키를 지우거나 Google의 차단 도구로 데이터 전송을 막을 수 있고, 그래도 페이지 기능은 그대로 동작합니다.
     </div>
     <p class="page-meta"><span>시행일 2026. 12. 19</span><span>적용 사이트 bnsklabs.com</span><span>Google 애널리틱스 4</span><span>문의 bnsklabs@gmail.com</span></p>
   </div>
@@ -163,22 +163,31 @@
           <tr>
             <th scope="row">_ga</th>
             <td>방문자와 방문을 구분하는 무작위 식별자</td>
-            <td>Google 애널리틱스 설정에 따름(현재 약 13개월)</td>
+            <td>브라우저·태그 설정에 따름(Google 기본값 2년, 확인한 Chrome 사례 약 13개월)</td>
           </tr>
           <tr>
             <th scope="row">_ga_EB3V25Y1VH</th>
             <td>이 사이트(G-EB3V25Y1VH)의 방문 상태를 기억</td>
-            <td>Google 애널리틱스 설정에 따름(현재 약 13개월)</td>
+            <td>브라우저·태그 설정에 따름(Google 기본값 2년, 확인한 Chrome 사례 약 13개월)</td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p class="num-note">쿠키는 <code>.bnsklabs.com</code> 도메인에 저장된 것을 2026. 12. 19 직접 확인한 결과입니다. 분석 데이터의 보존 기간은 Google 애널리틱스 속성의 이벤트 데이터 보존 설정(기본 14개월)을 따릅니다.</p>
+    <p class="num-note">쿠키는 <code>.bnsklabs.com</code> 도메인에 저장된 것을 2026. 12. 19 직접 확인한 결과입니다. 쿠키가 남는 기간은 브라우저와 Google 태그 설정에 따라 달라집니다. Google의 기본 만료 기간은 2년이지만 브라우저가 저장 기간을 제한하므로(Chrome 최대 400일, Safari 7일) 확인한 Chrome에서는 약 13개월로 저장되었습니다. <a href="https://support.google.com/analytics/answer/11397207?hl=ko" target="_blank" rel="noopener">Google 애널리틱스의 웹사이트 쿠키 사용 안내</a></p>
+
+    <h3>분석 데이터는 얼마나 보관되나요?</h3>
+    <p>2026. 12. 19 Google 애널리틱스 관리 화면에서 확인한 <strong>bnsklabs.com</strong> 속성(측정 ID G-EB3V25Y1VH)의 데이터 보관 설정은 아래와 같습니다.</p>
+    <ul>
+      <li><strong>이벤트 데이터 — 2개월</strong> — 이벤트 수준 데이터를 2개월 동안 보관합니다.</li>
+      <li><strong>사용자 데이터 — 14개월, 새 사용자 활동 발생 시 재설정 켜짐</strong> — 방문자가 새 이벤트를 일으킬 때마다 그 시점부터 14개월로 다시 계산되고, 그동안 방문하지 않으면 보관 기간 뒤 삭제됩니다.</li>
+    </ul>
+    <p>보관 기간이 끝난 데이터는 월 단위로 자동 삭제됩니다. 이 보관 기간은 탐색 분석과 유입경로 보고서에 적용됩니다. <a href="https://support.google.com/analytics/answer/7667196?hl=ko" target="_blank" rel="noopener">Google 애널리틱스 데이터 보관 안내</a></p>
 
     <h3>측정을 거부하는 방법</h3>
+    <p>측정을 거부하는 방법은 <strong>브라우저에 저장된 쿠키를 지우거나 막는 것</strong>과 <strong>분석 데이터가 Google로 전송되는 것 자체를 차단하는 것</strong>으로 나뉩니다. 두 방법은 하는 일이 다르므로 함께 쓰면 더 확실합니다.</p>
     <ul>
-      <li><strong>브라우저 설정</strong> — 사용하는 브라우저의 개인정보·사이트 설정에서 쿠키를 차단하거나, 이미 저장된 <code>_ga</code>·<code>_ga_EB3V25Y1VH</code> 쿠키를 지웁니다.</li>
-      <li><strong>Google 차단 도구</strong> — <a href="https://tools.google.com/dlpage/gaoptout?hl=ko" target="_blank" rel="noopener">Google 애널리틱스 차단 브라우저 부가기능</a>을 설치하면 이 사이트를 포함한 모든 사이트의 Google 애널리틱스 측정을 거부할 수 있습니다.</li>
+      <li><strong>쿠키 삭제·차단 — 브라우저 설정</strong> — 사용하는 브라우저의 개인정보·사이트 설정에서 <code>bnsklabs.com</code>의 쿠키를 차단하거나, 이미 저장된 <code>_ga</code>·<code>_ga_EB3V25Y1VH</code> 쿠키를 지웁니다. 브라우저에 남아 있던 방문 식별자는 없어지지만, 쿠키를 막는 것만으로는 Google 애널리틱스 스크립트의 데이터 전송이 모두 막히지는 않을 수 있습니다.</li>
+      <li><strong>분석 데이터 송신 차단 — Google 애널리틱스 차단 브라우저 부가기능</strong> — <a href="https://tools.google.com/dlpage/gaoptout?hl=ko" target="_blank" rel="noopener">Google 애널리틱스 차단 브라우저 부가기능</a>을 설치하면 이 사이트를 포함한 모든 사이트에서 Google 애널리틱스 측정 데이터의 전송을 거부할 수 있습니다.</li>
     </ul>
     <p>측정을 거부해도 시험일정 확인, 응원 카드 만들기처럼 페이지의 기능은 모두 그대로 동작합니다.</p>
 
@@ -191,7 +200,7 @@
 
     <h2 id="rights"><span class="q-no">06 — YOUR CHOICE</span>이용자는 어떤 권리가 있나요?</h2>
     <ul>
-      <li>방문자는 언제든 쿠키 차단·삭제 또는 차단 부가기능으로 측정을 거부할 수 있습니다.</li>
+      <li>방문자는 언제든 쿠키 삭제·차단(브라우저 설정) 또는 분석 데이터 송신 차단(차단 부가기능)으로 측정을 거부할 수 있습니다.</li>
       <li>본인이 보낸 이메일·카카오톡 문의 내용의 확인이나 삭제를 원하면 아래 문의처로 알려 주세요. 지체 없이 처리합니다.</li>
       <li>사이트에는 회원 계정이 없으므로, 가입이나 로그인으로 보관하는 개인정보는 없습니다.</li>
     </ul>
