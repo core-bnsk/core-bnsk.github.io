@@ -34,7 +34,7 @@
    "@type": "ExerciseGym",
    "@id": "https://bnsklabs.com/standard-bnsk-labs/sites/05-corporate-park-geonwoo/#studio",
    "name": "반석 필라테스",
-   "description": "모니터 앞 8시간이 만든 자세는 퇴근길 스트레칭으로 안 풀립니다. SK하이닉스 사내 피트니스에서 직장인들을 지도해 온 강사가, 목·어깨·골반의 균형을 되돌리는 현실적인 루틴을 제안합니다.",
+   "description": "모니터 앞 8시간이 만든 자세는 퇴근길 스트레칭으로 안 풀립니다. 글로벌 제조 기업 사내 피트니스에서 직장인들을 지도해 온 강사가, 목·어깨·골반의 균형을 되돌리는 현실적인 루틴을 제안합니다.",
    "url": "https://bnsklabs.com/standard-bnsk-labs/sites/05-corporate-park-geonwoo/",
    "telephone": "",
    "address": {
@@ -173,6 +173,41 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
   <link rel="stylesheet" href="assets/css/bnsk.css?v=1442c5c8">
+  <!-- 회사 출강 두 버튼 파일럿 (2026-12-16 미리보기 전용 스타일) -->
+  <style>
+    .corp-facts { margin-top: 4px; }
+    .corp-facts-list { display: grid; gap: 0; grid-template-columns: 1fr; }
+    .corp-fact { display: flex; gap: 14px; padding: 13px 0; border-bottom: 1px solid #f3f4f6; }
+    .corp-fact dt { flex: none; width: 44px; padding-top: 3px; font-size: 11px; font-weight: 800; letter-spacing: .06em; color: var(--brand, #4f46e5); }
+    .corp-fact dd { font-size: 14px; font-weight: 700; line-height: 1.55; color: #1f2937; }
+    .corp-fact dd em { display: block; margin-top: 2px; font-style: normal; font-size: 12px; font-weight: 500; line-height: 1.6; color: #6b7280; }
+    .corp-fact dd a { color: var(--brand, #4f46e5); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+    .corp-tabs { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; max-width: 560px; margin-top: 30px; padding: 5px; border-radius: 999px; background: #f3f4f6; }
+    .corp-tab { min-height: 46px; padding: 8px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; line-height: 1.35; color: #6b7280; transition: background .18s, color .18s; }
+    .corp-tab:hover { color: #111827; }
+    .corp-tab[aria-selected="true"] { background: #fff; color: var(--brand, #4f46e5); box-shadow: 0 1px 2px rgba(17, 24, 39, .08); }
+    .corp-tab:focus-visible { outline: 2px solid var(--brand, #4f46e5); outline-offset: 3px; }
+    .corp-panel { margin-top: 18px; padding: clamp(18px, 3vw, 26px); border: 1px solid #e7e5e4; border-radius: 20px; background: #fff; }
+    .corp-panel[hidden] { display: none; }
+    .corp-lead { font-size: 15px; font-weight: 700; line-height: 1.7; color: #111827; }
+    .corp-list { display: grid; gap: 12px; margin-top: 16px; }
+    .corp-list li { position: relative; padding-left: 14px; font-size: 14px; line-height: 1.75; color: #4b5563; }
+    .corp-list li::before { content: ""; position: absolute; left: 0; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--brand, #4f46e5); }
+    .corp-list b { display: block; margin-bottom: 2px; font-size: 13px; font-weight: 800; color: #111827; }
+    .corp-cond { margin-top: 16px; }
+    .corp-cond > div { display: flex; gap: 14px; padding: 10px 0; border-bottom: 1px solid #f3f4f6; }
+    .corp-cond dt { flex: none; width: 44px; padding-top: 3px; font-size: 11px; font-weight: 800; letter-spacing: .06em; color: var(--brand, #4f46e5); }
+    .corp-cond dd { font-size: 14px; line-height: 1.6; color: #374151; }
+    .corp-cta { margin-top: 18px; }
+    .corp-note { margin-top: 14px; font-size: 12px; line-height: 1.7; color: #9ca3af; }
+    @media (min-width: 640px) {
+      .corp-facts-list { grid-template-columns: 1fr 1fr; column-gap: 28px; }
+    }
+    @media (max-width: 479px) {
+      .corp-tabs { grid-template-columns: 1fr; border-radius: 18px; }
+      .corp-tab { border-radius: 14px; }
+    }
+  </style>
 </head>
 <body id="top" class="antialiased">
   <a href="#profile" class="skip-link">본문 바로가기</a>
@@ -236,7 +271,7 @@
         거북목은 의지가 아니라, 되돌리는 훈련입니다
       </h1>
       <p class="mt-4 text-[15px] leading-relaxed text-gray-500 sm:text-base" data-reveal>
-        모니터 앞 8시간이 만든 자세는 퇴근길 스트레칭으로 안 풀립니다. SK하이닉스 사내 피트니스에서 직장인들을 지도해 온 강사가, 목·어깨·골반의 균형을 되돌리는 현실적인 루틴을 제안합니다.
+        모니터 앞 8시간이 만든 자세는 퇴근길 스트레칭으로 안 풀립니다. 글로벌 제조 기업 사내 피트니스에서 직장인들을 지도해 온 강사가, 목·어깨·골반의 균형을 되돌리는 현실적인 루틴을 제안합니다.
       </p>
 
       <!-- 핵심 3줄 슬로건 -->
@@ -299,7 +334,7 @@
       <p class="text-[clamp(15px,4.2vw,28px)] font-black leading-tight tracking-tight brand-text">
         <span class="whitespace-nowrap"><span data-count="3년반">3년반</span></span>
       </p>
-      <p class="mt-1.5 text-[11px] leading-snug font-semibold text-gray-500 sm:text-xs">SK하이닉스 사내 전임</p>
+      <p class="mt-1.5 text-[11px] leading-snug font-semibold text-gray-500 sm:text-xs">글로벌 제조 기업 사내 전임</p>
     </div>
     
     <div class="card flex flex-col items-center justify-center px-2 py-5 text-center sm:py-6" data-reveal>
@@ -390,7 +425,7 @@
             
             <li class="flex items-start gap-2.5 rounded-2xl bg-gray-50 px-4 py-3 text-sm text-gray-600">
               <span class="mt-0.5 chip brand-bg shrink-0 px-2 py-0.5 text-[11px] text-white" style="color:var(--brand-ink)">근거1</span>
-              <span class="font-medium">SK하이닉스 사내 피트니스 필라테스 전임 3년 반(2020~2023, 기관명 공개 허용) — 직장인 대상 수업 운영 경험</span>
+              <span class="font-medium">글로벌 제조 기업 사내 피트니스 필라테스 전임 3년 반(2020~2023) — 직장인 대상 수업 운영 경험</span>
             </li>
             
             <li class="flex items-start gap-2.5 rounded-2xl bg-gray-50 px-4 py-3 text-sm text-gray-600">
@@ -535,8 +570,8 @@
             <li class="rounded-2xl bg-gray-50 px-4 py-3.5">
               <div class="flex items-start justify-between gap-3">
                 <div class="min-w-0">
-                  <p class="text-sm font-bold text-gray-900">필라테스 전임 강사 <span class="font-semibold text-gray-400">· SK하이닉스 사내 피트니스</span></p>
-                  <p class="mt-0.5 text-xs leading-relaxed text-gray-500">임직원 체형 관리 수업 운영 (기관명 공개 허용)</p>
+                  <p class="text-sm font-bold text-gray-900">필라테스 전임 강사 <span class="font-semibold text-gray-400">· 글로벌 제조 기업 사내 피트니스</span></p>
+                  <p class="mt-0.5 text-xs leading-relaxed text-gray-500">임직원 체형 관리 수업 운영</p>
                 </div>
                 <span class="shrink-0 text-xs font-bold text-gray-400">2020.03~2023.08</span>
               </div>
@@ -577,7 +612,7 @@
         <span class="tl-dot " aria-hidden="true"></span>
         <div class="flex flex-wrap items-center gap-2">
           <span class="chip brand-bg text-[11px] text-white" style="color:var(--brand-ink)">2020.03</span>
-          <h3 class="text-[15px] font-black text-gray-900">SK하이닉스 사내 피트니스 전임 강사</h3>
+          <h3 class="text-[15px] font-black text-gray-900">글로벌 제조 기업 사내 피트니스 전임 강사</h3>
         </div>
         <p class="mt-1.5 text-sm leading-relaxed text-gray-500">직장인 임직원 대상 체형 관리 수업을 운영했습니다.</p>
       </li>
@@ -779,6 +814,76 @@
 </section>
 
     <!-- ============================================================
+  BNSK [15] CORPORATE CLASSES — 두 독자 버튼 파일럿 (2026-12-16 미리보기)
+  같은 출강 수업을 '참여하는 직원'과 '여는 회사 담당자' 두 독자로 나눔.
+  버튼을 누르지 않아도 읽히는 핵심(수업·인원·공간·시간·비용·문의)은 버튼 밖 facts에 둔다.
+  가격은 새 숫자를 만들지 않고 '상담 후 안내(가상 샘플)'로만 표기(다니엘 94점 정정).
+============================================================ -->
+
+<section id="corporate" class="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20">
+  <div class="mb-8" data-reveal>
+    <p class="text-xs font-bold uppercase tracking-[.2em] brand-text">For Office Classes</p>
+    <h2 class="mt-1 text-2xl font-black tracking-tight text-gray-900 sm:text-3xl">회사에서 여는 출강 수업</h2>
+    <p class="mt-2 text-sm text-gray-500">판교의 직장인을 대상으로 회사 안에서 진행하는 수업입니다. 보시는 위치에 따라 아래 안내가 달라집니다. 버튼을 누르지 않아도 수업 대상·인원·공간·시간·비용·문의는 아래에 그대로 적어 두었습니다.</p>
+  </div>
+
+  <div class="card corp-facts px-5 py-2 sm:px-6" data-reveal>
+    <dl class="corp-facts-list">
+      <div class="corp-fact">
+        <dt>수업</dt>
+        <dd>직장인 대상 출강 수업<em>사무실·회의실에서 진행하는 그룹 수업</em></dd>
+      </div>
+      <div class="corp-fact">
+        <dt>인원</dt>
+        <dd>최소 5명 ~ 최대 30명<em>프로그램에 따라 12명·20명 단위로 나눠 진행</em></dd>
+      </div>
+      <div class="corp-fact">
+        <dt>공간</dt>
+        <dd>사무실·회의실<em>요가 매트 20장·소도구 지참, 비대면(ZOOM) 가능</em></dd>
+      </div>
+      <div class="corp-fact">
+        <dt>시간</dt>
+        <dd>점심 40~45분 · 퇴근 후 50분<em>아침 30분, 60분 강연형도 가능</em></dd>
+      </div>
+      <div class="corp-fact">
+        <dt>비용</dt>
+        <dd>출강 비용은 인원·시간에 따라 상담 후 안내(가상 샘플)</dd>
+      </div>
+      <div class="corp-fact">
+        <dt>문의</dt>
+        <dd><a href="https://pf.kakao.com/_GVxlaX/chat" target="_blank" rel="noopener">카카오톡 채널로 문의 ↗</a><em>이 샘플에서는 반석랩스 문의 채널로 연결됩니다</em></dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="corp-tabs" data-tabs role="tablist" aria-label="보시는 위치 선택" data-reveal>
+    <button type="button" class="corp-tab" role="tab" data-tab="first" id="corp-tab-first" aria-controls="corp-panel-first" aria-selected="true">처음 오신 분</button>
+    <button type="button" class="corp-tab" role="tab" data-tab="staff" id="corp-tab-staff" aria-controls="corp-panel-staff" aria-selected="false">출강을 준비하는 회사 담당자</button>
+  </div>
+
+  <div class="tab-panel corp-panel" id="corp-panel-first" role="tabpanel" aria-labelledby="corp-tab-first" data-panel="first" data-reveal>
+    <p class="corp-lead">점심이나 퇴근 후, 회사 안에서 바로 시작해요. 처음에는 자세와 호흡부터 천천히 확인합니다.</p>
+    <ul class="corp-list">
+      <li><b>첫 수업에서 하는 일</b>앉은 자세와 서 있는 모습, 호흡을 보고 그날 할 동작을 정합니다. 잘 따라 하는 것보다 어디가 굳어 있는지 아는 데 시간을 씁니다.</li>
+      <li><b>참여 조건</b>같은 회사에서 열리는 수업이면 참여할 수 있습니다. 준비물과 복장은 회사 담당자와 상의해 안내합니다.</li>
+    </ul>
+  </div>
+
+  <div class="tab-panel corp-panel" id="corp-panel-staff" role="tabpanel" aria-labelledby="corp-tab-staff" data-panel="staff" hidden data-reveal>
+    <p class="corp-lead">인원·공간·시간만 정하면 출강 수업으로 열 수 있어요. 운영 방식과 비용 안내는 아래에서 바로 확인하실 수 있습니다.</p>
+    <dl class="corp-cond">
+      <div><dt>인원</dt><dd>최소 5명 ~ 최대 30명</dd></div>
+      <div><dt>공간</dt><dd>사무실·회의실 (매트 20장 지참, 비대면 가능)</dd></div>
+      <div><dt>시간</dt><dd>점심 40~45분 · 퇴근 후 50분 · 아침 30분</dd></div>
+      <div><dt>비용</dt><dd>출강 비용은 인원·시간에 따라 상담 후 안내(가상 샘플)</dd></div>
+    </dl>
+    <a class="btn btn-md btn-brand corp-cta" href="https://pf.kakao.com/_GVxlaX/chat" target="_blank" rel="noopener">출강 문의하기</a>
+  </div>
+
+  <p class="corp-note" data-reveal>표시된 비용은 인원과 시간에 따라 달라지며, 이 페이지의 금액은 모두 가상 샘플입니다. 반석랩스의 사이트 제작비와는 별개입니다.</p>
+</section>
+
+    <!-- ============================================================
   BNSK [14] PARTNERS — 채용·협업 조건 (센터 원장님 · 기업 담당자용)
   강사 사이트의 '두 번째 언어': 채용자가 30초 안에 확인하는 팩트·조건표.
   (근거: docs/community-research-needs-checklist.md Gap 2·3 — 구인 공고는
@@ -824,7 +929,7 @@
         
         <div class="flex items-start gap-3 border-b border-gray-100 py-3">
           <dt class="w-24 shrink-0 text-xs font-bold brand-text sm:w-28">희망 회당 단가</dt>
-          <dd class="text-sm leading-relaxed text-gray-700">기구 5만원~ · 기업 출강 별도 견적</dd>
+          <dd class="text-sm leading-relaxed text-gray-700">기구 5만원~(가상 샘플) · 기업 출강 별도 견적</dd>
         </div>
         
         <div class="flex items-start gap-3 border-b border-gray-100 py-3">
@@ -866,7 +971,7 @@
         <li class="flex items-start gap-2.5 rounded-2xl bg-gray-50 px-4 py-3 text-sm text-gray-600">
           <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full brand-bg text-white" aria-hidden="true">
             <svg class="h-3 w-3" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.5 5 9l4.5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>SK하이닉스 사내 피트니스 필라테스 전임 — 3년 반 · 임직원 그룹 수업 운영
+          </span>글로벌 제조 기업 사내 피트니스 필라테스 전임 — 3년 반 · 임직원 그룹 수업 운영
         </li>
         
       </ul>
@@ -962,7 +1067,7 @@
     <div class="mt-10 border-t border-gray-100 pt-6">
       <p class="text-[11px] leading-relaxed text-gray-400">
         본 사이트는 운동 지도 서비스를 소개하는 페이지이며 의료 행위를 제공하지 않습니다. 통증·질환 관련 내용은 반드시 의료기관과 상담하신 후 운동을 시작하세요.
-        본 데모 사이트의 후기·수치는 가상 예시입니다.
+        본 데모 사이트의 후기·수치는 가상 예시이며, 표시된 수업료·단가는 반석랩스의 사이트 제작비와 별개입니다.
       </p>
       <p class="mt-3 flex flex-wrap items-center gap-x-2 text-xs font-semibold text-gray-400">
         <span>© <span data-year>2026</span> 박건우 <span class="font-normal text-gray-300">(PARK GEONWOO)</span></span><span aria-hidden="true">·</span>
