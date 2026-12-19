@@ -82,7 +82,7 @@
           "name": "D-Day는 어떻게 계산되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "이 기기의 오늘 날짜를 기준으로 다음 시험일까지 남은 날을 계산합니다. 시험이 끝난 회차는 건너뛰고 다음 회차로 넘어가며, 페이지를 열 때마다 다시 계산합니다."
+            "text": "한국 날짜(KST) 기준 오늘을 기준으로 다음 시험일까지 남은 날을 계산합니다. 시험 기간이 있는 일정은 기간 동안 '진행 중'으로 표시하고 기간이 끝난 다음 날부터 다음 단계로 넘어가며, 페이지를 열 때마다 다시 계산합니다."
           }
         },
         {
@@ -141,7 +141,7 @@
   <div class="hero-cta reveal">
     <a class="pill pill-primary" href="#exams">시험일정 보기</a>
   </div>
-  <p class="hero-note reveal">오늘 <span class="today-mark" data-today>2026. 12. 19.(토)</span> 기준 · 주관 기관 공고 확인일 2026. 12. 19.</p>
+  <p class="hero-note reveal">오늘 <span class="today-mark" data-today>2026. 12. 19.(토)</span> 한국 날짜(KST) 기준 · 주관 기관 공고 확인일 2026. 12. 19.</p>
 </section>
 
 <!-- ═══════════ 곧 다가오는 시험 ═══════════ -->
@@ -149,7 +149,7 @@
   <div class="nextup-inner">
     <div class="nextup-head">
       <h2 class="nextup-title" id="nextup-title">곧 다가오는 시험</h2>
-      <p class="nextup-sub">오늘 날짜 기준으로 자동 정렬</p>
+      <p class="nextup-sub">한국 날짜(KST) 기준 오늘로 자동 정렬</p>
     </div>
     <ol class="nextup-list" id="nextup-list" aria-label="가까운 시험 4개">
         <li class="nextup-item">
@@ -186,7 +186,7 @@
     <header class="sec-head reveal">
       <p class="sec-eyebrow">18종 시험일정</p>
       <h2 class="sec-title" id="exams-title">시험마다 <span class="t-soft">다음 회차 D-Day</span></h2>
-      <p class="sec-sub">카드마다 오늘 날짜로 남은 날을 계산합니다. 시험을 고르고 쓱끝 풀기를 누르면 토스 앱에서 바로 열립니다.</p>
+      <p class="sec-sub">카드마다 한국 날짜(KST) 기준으로 남은 날을 계산하고, 시험 기간 중에는 '진행 중'으로 표시합니다. 시험을 고르고 쓱끝 풀기를 누르면 토스 앱에서 바로 열립니다.</p>
     </header>
 
     <div class="exam-filter reveal" role="group" aria-label="쓱끝 시험 카테고리">
@@ -250,7 +250,7 @@
       <li class="sched-card reveal" id="sched-sqld" data-category="it-data" data-exam="sqld" data-order="3" data-name="SQLD">
         <div class="sched-top">
           <span class="sched-tag">IT·데이터</span>
-          <span class="sched-dday" data-dday data-kind="fixed" data-events='[["2027-03-13","제64회 시험","3.13(토)","64회 시험"],["2027-05-29","제65회 시험","5.29(토)","65회 시험"],["2027-08-28","제66회 시험","8.28(토)","66회 시험"],["2027-11-14","제67회 시험","11.14(일)","67회 시험"]]'><span class="dday-value" data-dday-value>D-84</span></span>
+          <span class="sched-dday" data-dday data-kind="fixed" data-events='[["2027-03-13","","제64회 시험","3.13(토)","64회 시험"],["2027-05-29","","제65회 시험","5.29(토)","65회 시험"],["2027-08-28","","제66회 시험","8.28(토)","66회 시험"],["2027-11-14","","제67회 시험","11.14(일)","67회 시험"]]'><span class="dday-value" data-dday-value>D-84</span><span class="dday-flag" data-dday-flag hidden>예정</span></span>
         </div>
         <div class="sched-title-row">
           <img class="sched-icon" src="../icons/sqld.png" width="44" height="44" alt="" loading="lazy" decoding="async">
@@ -297,7 +297,7 @@
       <li class="sched-card reveal" id="sched-eip" data-category="it-data" data-exam="eip" data-order="5" data-name="정보처리기사">
         <div class="sched-top">
           <span class="sched-tag">IT·데이터</span>
-          <span class="sched-dday" data-dday data-kind="fixed" data-events='[["2027-02-12","제1회 필기 시작","2.12(금)","1회 필기 시작"],["2027-04-17","제1회 실기 시작","4.17(토)","1회 실기 시작"],["2027-05-07","제2회 필기 시작","5.7(금)","2회 필기 시작"],["2027-07-10","제2회 실기 시작","7.10(토)","2회 실기 시작"],["2027-08-13","제3회 필기 시작","8.13(금)","3회 필기 시작"],["2027-10-30","제3회 실기 시작","10.30(토)","3회 실기 시작"]]'><span class="dday-value" data-dday-value>D-55</span></span>
+          <span class="sched-dday" data-dday data-kind="fixed" data-events='[["2027-02-12","2027-03-02","제1회 필기 시작","2.12(금)","1회 필기 시작"],["2027-04-17","2027-05-04","제1회 실기 시작","4.17(토)","1회 실기 시작"],["2027-05-07","2027-05-26","제2회 필기 시작","5.7(금)","2회 필기 시작"],["2027-07-10","2027-07-28","제2회 실기 시작","7.10(토)","2회 실기 시작"],["2027-08-13","2027-09-01","제3회 필기 시작","8.13(금)","3회 필기 시작"],["2027-10-30","2027-11-19","제3회 실기 시작","10.30(토)","3회 실기 시작"]]'><span class="dday-value" data-dday-value>D-55</span><span class="dday-flag" data-dday-flag hidden>예정</span></span>
         </div>
         <div class="sched-title-row">
           <img class="sched-icon" src="../icons/eip.png" width="44" height="44" alt="" loading="lazy" decoding="async">
@@ -319,7 +319,7 @@
       <li class="sched-card reveal" id="sched-adsp" data-category="it-data" data-exam="adsp" data-order="6" data-name="ADsP">
         <div class="sched-top">
           <span class="sched-tag">IT·데이터</span>
-          <span class="sched-dday" data-dday data-kind="fixed" data-events='[["2027-02-27","제52회 시험","2.27(토)","52회 시험"],["2027-05-15","제53회 시험","5.15(토)","53회 시험"],["2027-08-14","제54회 시험","8.14(토)","54회 시험"],["2027-10-31","제55회 시험","10.31(일)","55회 시험"]]'><span class="dday-value" data-dday-value>D-70</span></span>
+          <span class="sched-dday" data-dday data-kind="fixed" data-events='[["2027-02-27","","제52회 시험","2.27(토)","52회 시험"],["2027-05-15","","제53회 시험","5.15(토)","53회 시험"],["2027-08-14","","제54회 시험","8.14(토)","54회 시험"],["2027-10-31","","제55회 시험","10.31(일)","55회 시험"]]'><span class="dday-value" data-dday-value>D-70</span><span class="dday-flag" data-dday-flag hidden>예정</span></span>
         </div>
         <div class="sched-title-row">
           <img class="sched-icon" src="../icons/adsp.png" width="44" height="44" alt="" loading="lazy" decoding="async">
@@ -342,7 +342,7 @@
       <li class="sched-card reveal" id="sched-elec-eng" data-category="elec-safety" data-exam="elec-eng" data-order="7" data-name="전기기사">
         <div class="sched-top">
           <span class="sched-tag">전기·안전</span>
-          <span class="sched-dday" data-dday data-kind="fixed" data-events='[["2027-02-12","제1회 필기 시작","2.12(금)","1회 필기 시작"],["2027-04-17","제1회 실기 시작","4.17(토)","1회 실기 시작"],["2027-05-07","제2회 필기 시작","5.7(금)","2회 필기 시작"],["2027-07-10","제2회 실기 시작","7.10(토)","2회 실기 시작"],["2027-08-13","제3회 필기 시작","8.13(금)","3회 필기 시작"],["2027-10-30","제3회 실기 시작","10.30(토)","3회 실기 시작"]]'><span class="dday-value" data-dday-value>D-55</span></span>
+          <span class="sched-dday" data-dday data-kind="fixed" data-events='[["2027-02-12","2027-03-02","제1회 필기 시작","2.12(금)","1회 필기 시작"],["2027-04-17","2027-05-04","제1회 실기 시작","4.17(토)","1회 실기 시작"],["2027-05-07","2027-05-26","제2회 필기 시작","5.7(금)","2회 필기 시작"],["2027-07-10","2027-07-28","제2회 실기 시작","7.10(토)","2회 실기 시작"],["2027-08-13","2027-09-01","제3회 필기 시작","8.13(금)","3회 필기 시작"],["2027-10-30","2027-11-19","제3회 실기 시작","10.30(토)","3회 실기 시작"]]'><span class="dday-value" data-dday-value>D-55</span><span class="dday-flag" data-dday-flag hidden>예정</span></span>
         </div>
         <div class="sched-title-row">
           <img class="sched-icon" src="../icons/elec-eng.png" width="44" height="44" alt="" loading="lazy" decoding="async">
@@ -364,7 +364,7 @@
       <li class="sched-card reveal" id="sched-elec-func" data-category="elec-safety" data-exam="elec-func" data-order="8" data-name="전기기능사">
         <div class="sched-top">
           <span class="sched-tag">전기·안전</span>
-          <span class="sched-dday" data-dday data-kind="fixed" data-events='[["2027-01-19","제1회 필기 시작","1.19(화)","1회 필기 시작"],["2027-03-13","제1회 실기 시작","3.13(토)","1회 실기 시작"],["2027-04-03","제2회 필기 시작","4.3(토)","2회 필기 시작"],["2027-05-29","제2회 실기 시작","5.29(토)","2회 실기 시작"],["2027-06-26","제3회 필기 시작","6.26(토)","3회 필기 시작"],["2027-08-28","제3회 실기 시작","8.28(토)","3회 실기 시작"],["2027-09-21","제4회 필기 시작","9.21(화)","4회 필기 시작"],["2027-11-27","제4회 실기 시작","11.27(토)","4회 실기 시작"]]'><span class="dday-value" data-dday-value>D-31</span></span>
+          <span class="sched-dday" data-dday data-kind="fixed" data-events='[["2027-01-19","2027-01-23","제1회 필기 시작","1.19(화)","1회 필기 시작"],["2027-03-13","2027-03-31","제1회 실기 시작","3.13(토)","1회 실기 시작"],["2027-04-03","2027-04-08","제2회 필기 시작","4.3(토)","2회 필기 시작"],["2027-05-29","2027-06-13","제2회 실기 시작","5.29(토)","2회 실기 시작"],["2027-06-26","2027-06-30","제3회 필기 시작","6.26(토)","3회 필기 시작"],["2027-08-28","2027-09-17","제3회 실기 시작","8.28(토)","3회 실기 시작"],["2027-09-21","2027-09-25","제4회 필기 시작","9.21(화)","4회 필기 시작"],["2027-11-27","2027-12-15","제4회 실기 시작","11.27(토)","4회 실기 시작"]]'><span class="dday-value" data-dday-value>D-31</span><span class="dday-flag" data-dday-flag hidden>예정</span></span>
         </div>
         <div class="sched-title-row">
           <img class="sched-icon" src="../icons/elec-func.png" width="44" height="44" alt="" loading="lazy" decoding="async">
@@ -387,7 +387,7 @@
       <li class="sched-card reveal" id="sched-isa" data-category="elec-safety" data-exam="isa" data-order="9" data-name="산업안전기사">
         <div class="sched-top">
           <span class="sched-tag">전기·안전</span>
-          <span class="sched-dday" data-dday data-kind="fixed" data-events='[["2027-02-12","제1회 필기 시작","2.12(금)","1회 필기 시작"],["2027-04-17","제1회 실기 시작","4.17(토)","1회 실기 시작"],["2027-05-07","제2회 필기 시작","5.7(금)","2회 필기 시작"],["2027-07-10","제2회 실기 시작","7.10(토)","2회 실기 시작"],["2027-08-13","제3회 필기 시작","8.13(금)","3회 필기 시작"],["2027-10-30","제3회 실기 시작","10.30(토)","3회 실기 시작"]]'><span class="dday-value" data-dday-value>D-55</span></span>
+          <span class="sched-dday" data-dday data-kind="fixed" data-events='[["2027-02-12","2027-03-02","제1회 필기 시작","2.12(금)","1회 필기 시작"],["2027-04-17","2027-05-04","제1회 실기 시작","4.17(토)","1회 실기 시작"],["2027-05-07","2027-05-26","제2회 필기 시작","5.7(금)","2회 필기 시작"],["2027-07-10","2027-07-28","제2회 실기 시작","7.10(토)","2회 실기 시작"],["2027-08-13","2027-09-01","제3회 필기 시작","8.13(금)","3회 필기 시작"],["2027-10-30","2027-11-19","제3회 실기 시작","10.30(토)","3회 실기 시작"]]'><span class="dday-value" data-dday-value>D-55</span><span class="dday-flag" data-dday-flag hidden>예정</span></span>
         </div>
         <div class="sched-title-row">
           <img class="sched-icon" src="../icons/isa.png" width="44" height="44" alt="" loading="lazy" decoding="async">
@@ -409,7 +409,7 @@
       <li class="sched-card reveal" id="sched-fire-elec" data-category="elec-safety" data-exam="fire-elec" data-order="10" data-name="소방전기">
         <div class="sched-top">
           <span class="sched-tag">전기·안전</span>
-          <span class="sched-dday" data-dday data-kind="fixed" data-events='[["2027-02-12","제1회 필기 시작","2.12(금)","1회 필기 시작"],["2027-04-17","제1회 실기 시작","4.17(토)","1회 실기 시작"],["2027-05-07","제2회 필기 시작","5.7(금)","2회 필기 시작"],["2027-07-10","제2회 실기 시작","7.10(토)","2회 실기 시작"],["2027-08-13","제3회 필기 시작","8.13(금)","3회 필기 시작"],["2027-10-30","제3회 실기 시작","10.30(토)","3회 실기 시작"]]'><span class="dday-value" data-dday-value>D-55</span></span>
+          <span class="sched-dday" data-dday data-kind="fixed" data-events='[["2027-02-12","2027-03-02","제1회 필기 시작","2.12(금)","1회 필기 시작"],["2027-04-17","2027-05-04","제1회 실기 시작","4.17(토)","1회 실기 시작"],["2027-05-07","2027-05-26","제2회 필기 시작","5.7(금)","2회 필기 시작"],["2027-07-10","2027-07-28","제2회 실기 시작","7.10(토)","2회 실기 시작"],["2027-08-13","2027-09-01","제3회 필기 시작","8.13(금)","3회 필기 시작"],["2027-10-30","2027-11-19","제3회 실기 시작","10.30(토)","3회 실기 시작"]]'><span class="dday-value" data-dday-value>D-55</span><span class="dday-flag" data-dday-flag hidden>예정</span></span>
         </div>
         <div class="sched-title-row">
           <img class="sched-icon" src="../icons/fire-elec.png" width="44" height="44" alt="" loading="lazy" decoding="async">
@@ -431,7 +431,7 @@
       <li class="sched-card reveal" id="sched-hazmat" data-category="elec-safety" data-exam="hazmat" data-order="11" data-name="위험물기능사">
         <div class="sched-top">
           <span class="sched-tag">전기·안전</span>
-          <span class="sched-dday" data-dday data-kind="fixed" data-events='[["2027-01-19","제1회 필기 시작","1.19(화)","1회 필기 시작"],["2027-03-13","제1회 실기 시작","3.13(토)","1회 실기 시작"],["2027-04-03","제2회 필기 시작","4.3(토)","2회 필기 시작"],["2027-05-29","제2회 실기 시작","5.29(토)","2회 실기 시작"],["2027-06-26","제3회 필기 시작","6.26(토)","3회 필기 시작"],["2027-08-28","제3회 실기 시작","8.28(토)","3회 실기 시작"],["2027-09-21","제4회 필기 시작","9.21(화)","4회 필기 시작"],["2027-11-27","제4회 실기 시작","11.27(토)","4회 실기 시작"]]'><span class="dday-value" data-dday-value>D-31</span></span>
+          <span class="sched-dday" data-dday data-kind="fixed" data-events='[["2027-01-19","2027-01-23","제1회 필기 시작","1.19(화)","1회 필기 시작"],["2027-03-13","2027-03-31","제1회 실기 시작","3.13(토)","1회 실기 시작"],["2027-04-03","2027-04-08","제2회 필기 시작","4.3(토)","2회 필기 시작"],["2027-05-29","2027-06-13","제2회 실기 시작","5.29(토)","2회 실기 시작"],["2027-06-26","2027-06-30","제3회 필기 시작","6.26(토)","3회 필기 시작"],["2027-08-28","2027-09-17","제3회 실기 시작","8.28(토)","3회 실기 시작"],["2027-09-21","2027-09-25","제4회 필기 시작","9.21(화)","4회 필기 시작"],["2027-11-27","2027-12-15","제4회 실기 시작","11.27(토)","4회 실기 시작"]]'><span class="dday-value" data-dday-value>D-31</span><span class="dday-flag" data-dday-flag hidden>예정</span></span>
         </div>
         <div class="sched-title-row">
           <img class="sched-icon" src="../icons/hazmat.png" width="44" height="44" alt="" loading="lazy" decoding="async">
@@ -589,7 +589,7 @@
       <li class="sched-card reveal" id="sched-kbs-korean" data-category="life" data-exam="kbs-korean" data-order="18" data-name="KBS한국어">
         <div class="sched-top">
           <span class="sched-tag">조리·미용·생활</span>
-          <span class="sched-dday" data-dday data-kind="fixed" data-events='[["2026-12-20","제94회 시험","12.20(일)","94회 시험"],["2027-02-20","제95회 시험","2.20(토)","95회 시험"],["2027-04-18","제96회 시험","4.18(일)","96회 시험"],["2027-06-20","제97회 시험","6.20(일)","97회 시험"],["2027-08-22","제98회 시험","8.22(일)","98회 시험"],["2027-10-17","제99회 시험","10.17(일)","99회 시험"],["2027-12-19","제100회 시험","12.19(일)","100회 시험"]]'><span class="dday-value" data-dday-value>D-1</span></span>
+          <span class="sched-dday" data-dday data-kind="fixed" data-events='[["2026-12-20","","제94회 시험","12.20(일)","94회 시험"],["2027-02-20","","제95회 시험","2.20(토)","95회 시험",1],["2027-04-18","","제96회 시험","4.18(일)","96회 시험",1],["2027-06-20","","제97회 시험","6.20(일)","97회 시험",1],["2027-08-22","","제98회 시험","8.22(일)","98회 시험",1],["2027-10-17","","제99회 시험","10.17(일)","99회 시험",1],["2027-12-19","","제100회 시험","12.19(일)","100회 시험",1]]'><span class="dday-value" data-dday-value>D-1</span><span class="dday-flag" data-dday-flag hidden>예정</span></span>
         </div>
         <div class="sched-title-row">
           <img class="sched-icon" src="../icons/kbs-korean.png" width="44" height="44" alt="" loading="lazy" decoding="async">
@@ -599,12 +599,12 @@
 <p class="sched-next"><span class="sched-next-k">다음 일정</span><span class="sched-next-text" data-next-text>제94회 시험 · 12.20(일)</span></p>
         <ol class="rounds" aria-label="회차별 일정">
           <li class="round"><span class="round-no">94회</span><div class="round-body"><p class="round-main"><span class="round-date">12.20(일)</span><span class="tok">접수 11.2~12.4</span><span class="tok">추가 12.5~12.13</span><span class="tok">발표 12.31</span></p></div></li>
-          <li class="round"><span class="round-no">95회</span><div class="round-body"><p class="round-main"><span class="round-date">2.20(토)</span><span class="tok">접수 1.11~1.29</span><span class="tok">추가 1.30~2.14</span><span class="tok">발표 3.4</span></p></div></li>
-          <li class="round"><span class="round-no">96회</span><div class="round-body"><p class="round-main"><span class="round-date">4.18(일)</span><span class="tok">접수 3.15~4.2</span><span class="tok">추가 4.3~4.11</span><span class="tok">발표 4.29</span></p></div></li>
-          <li class="round"><span class="round-no">97회</span><div class="round-body"><p class="round-main"><span class="round-date">6.20(일)</span><span class="tok">접수 5.10~6.4</span><span class="tok">추가 6.5~6.13</span><span class="tok">발표 7.1</span></p></div></li>
-          <li class="round"><span class="round-no">98회</span><div class="round-body"><p class="round-main"><span class="round-date">8.22(일)</span><span class="tok">접수 7.12~8.6</span><span class="tok">추가 8.7~8.15</span><span class="tok">발표 9.2</span></p></div></li>
-          <li class="round"><span class="round-no">99회</span><div class="round-body"><p class="round-main"><span class="round-date">10.17(일)</span><span class="tok">접수 9.6~10.1</span><span class="tok">추가 10.2~10.10</span><span class="tok">발표 10.28</span></p></div></li>
-          <li class="round"><span class="round-no">100회</span><div class="round-body"><p class="round-main"><span class="round-date">12.19(일)</span><span class="tok">접수 11.8~12.3</span><span class="tok">추가 12.4~12.12</span><span class="tok">발표 12.30</span></p></div></li>
+          <li class="round"><span class="round-no">95회</span><div class="round-body"><p class="round-main"><span class="round-date">2.20(토)</span><span class="round-flag">예정</span><span class="tok">접수 1.11~1.29</span><span class="tok">추가 1.30~2.14</span><span class="tok">발표 3.4</span></p></div></li>
+          <li class="round"><span class="round-no">96회</span><div class="round-body"><p class="round-main"><span class="round-date">4.18(일)</span><span class="round-flag">예정</span><span class="tok">접수 3.15~4.2</span><span class="tok">추가 4.3~4.11</span><span class="tok">발표 4.29</span></p></div></li>
+          <li class="round"><span class="round-no">97회</span><div class="round-body"><p class="round-main"><span class="round-date">6.20(일)</span><span class="round-flag">예정</span><span class="tok">접수 5.10~6.4</span><span class="tok">추가 6.5~6.13</span><span class="tok">발표 7.1</span></p></div></li>
+          <li class="round"><span class="round-no">98회</span><div class="round-body"><p class="round-main"><span class="round-date">8.22(일)</span><span class="round-flag">예정</span><span class="tok">접수 7.12~8.6</span><span class="tok">추가 8.7~8.15</span><span class="tok">발표 9.2</span></p></div></li>
+          <li class="round"><span class="round-no">99회</span><div class="round-body"><p class="round-main"><span class="round-date">10.17(일)</span><span class="round-flag">예정</span><span class="tok">접수 9.6~10.1</span><span class="tok">추가 10.2~10.10</span><span class="tok">발표 10.28</span></p></div></li>
+          <li class="round"><span class="round-no">100회</span><div class="round-body"><p class="round-main"><span class="round-date">12.19(일)</span><span class="round-flag">예정</span><span class="tok">접수 11.8~12.3</span><span class="tok">추가 12.4~12.12</span><span class="tok">발표 12.30</span></p></div></li>
         </ol>
         <div class="sched-foot">
           <a class="pill pill-primary sched-go" href="https://tossminiapp.com/s/pa3HWV0D" target="_blank" rel="noopener" aria-label="쓱끝 KBS한국어 풀어보기">쓱끝 풀기 <span class="arrow" aria-hidden="true">→</span></a>
@@ -681,7 +681,8 @@
     <ul class="basis-notes">
         <li>Q-Net 시험일은 회차별 시행 기간입니다. CBT 필기와 작업형 실기의 종목별 일시는 원서접수 때 확인합니다.</li>
         <li>기능사 제2회 필기 접수는 3.18(목)을 제외하고 진행됩니다. Q-Net 원서접수는 첫날 10:00부터 마지막 날 18:00까지입니다.</li>
-        <li>KBS한국어능력시험 2027년 일정은 '예정' 공지이며, 회차별 시행 안내로 최종 확정됩니다.</li>
+        <li>KBS한국어능력시험 95~100회(2027년) 일정은 '예정' 공지이며, 회차별 시행 안내로 최종 확정됩니다.</li>
+        <li>D-Day와 '진행 중' 판정은 한국 날짜(KST) 기준입니다. 시험 기간이 있는 Q-Net 일정은 종료일 다음 날부터 다음 단계로 넘어갑니다.</li>
         <li>2027년 10월 8일 18:00 ~ 10월 18일 09:00 Q-Net 서비스가 중단됩니다 (차세대 전산 시스템 구축).</li>
     </ul>
   </div>
@@ -698,7 +699,7 @@
     <div class="faq-min reveal">
       <details class="faq-min-item" open>
         <summary>D-Day는 어떻게 계산되나요?</summary>
-        <p>이 기기의 오늘 날짜를 기준으로 다음 시험일까지 남은 날을 계산합니다. 시험이 끝난 회차는 건너뛰고 다음 회차로 넘어가며, 페이지를 열 때마다 다시 계산합니다.</p>
+        <p>한국 날짜(KST) 기준 오늘을 기준으로 다음 시험일까지 남은 날을 계산합니다. 시험 기간이 있는 일정은 기간 동안 '진행 중'으로 표시하고 기간이 끝난 다음 날부터 다음 단계로 넘어가며, 페이지를 열 때마다 다시 계산합니다.</p>
       </details>
       <details class="faq-min-item">
         <summary>'발표 전'은 무슨 뜻인가요?</summary>

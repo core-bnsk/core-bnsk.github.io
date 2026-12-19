@@ -47,6 +47,7 @@
   flex: 0 0 auto; font-size: 15px; font-weight: 700; letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums; color: var(--blue); white-space: nowrap;
 }
+.nextup-dday.is-ongoing { color: var(--ink); }
 .nextup-what {
   font-size: 13px; letter-spacing: -0.01em; color: var(--muted);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -95,7 +96,7 @@
   white-space: nowrap;
 }
 .sched-dday {
-  display: inline-flex; align-items: center; justify-content: center;
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
   min-height: 30px; padding: 0 13px;
   border-radius: var(--pill);
   background: var(--blue); color: #FFFFFF;
@@ -106,7 +107,15 @@
   background: #FFFFFF; color: var(--ink);
   box-shadow: inset 0 0 0 1px var(--hairline);
 }
-.sched-dday.is-today { background: var(--ink); }
+.sched-dday.is-today,
+.sched-dday.is-ongoing { background: var(--ink); }
+.dday-flag {
+  padding: 2px 6px; border-radius: var(--pill);
+  background: rgba(255, 255, 255, .24); color: #FFFFFF;
+  font-size: 11px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.35;
+  white-space: nowrap;
+}
+.dday-flag[hidden] { display: none; }
 .dday-value {
   font-size: 15px; font-weight: 700; letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums; white-space: nowrap;
@@ -195,6 +204,12 @@
 }
 .round-main .tok,
 .round-line .tok { font-size: 12.5px; letter-spacing: -0.01em; color: var(--muted); white-space: nowrap; }
+.round-flag {
+  padding: 2px 7px; border-radius: var(--pill);
+  background: var(--blue-soft); color: var(--blue);
+  font-size: 11px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.35;
+  white-space: nowrap;
+}
 .sched-next .tok:not(:last-child)::after,
 .fact-v .tok:not(:last-child)::after,
 .round-main .tok:not(:last-child)::after,
