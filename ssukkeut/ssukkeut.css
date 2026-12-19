@@ -362,6 +362,45 @@ a:focus-visible, summary:focus-visible {
   text-wrap: balance;
 }
 
+/* ═══ 시험 전날 한 줄 — 응원 카드 진입 배너 ═══════════════
+   시험 목록 아래 조용한 1줄 링크. 새 CTA 버튼을 늘리지 않고
+   문장 끝의 파란 제목("시험 전날 한 줄")이 목적지를 가리킨다. */
+.cheer-entry {
+  margin-top: clamp(28px, 3.4vw, 44px);
+  display: flex; justify-content: center;
+}
+.cheer-entry-link {
+  display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  column-gap: 10px; row-gap: 2px;
+  max-width: 100%; min-height: 52px;
+  padding: 14px 26px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid transparent;
+  font-size: clamp(14.5px, 1.15vw, 16px); line-height: 1.5; letter-spacing: -0.015em;
+  text-align: center;
+  transition: background .3s, border-color .3s,
+              transform .25s cubic-bezier(.22, 1, .36, 1), box-shadow .3s;
+}
+.cheer-entry-link:hover {
+  background: #EFEFF2;
+  border-color: rgba(210, 210, 215, .8);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -18px rgba(0, 0, 0, .18);
+}
+.cheer-entry-link:active { transform: scale(.985); transition-duration: .12s; }
+.cheer-entry-copy { color: var(--ink); font-weight: 500; }
+.cheer-entry-name {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--blue); font-weight: 600;
+}
+.cheer-entry-arrow {
+  display: inline-block;
+  transition: transform .3s cubic-bezier(.22, 1, .36, 1);
+}
+.cheer-entry-link:hover .cheer-entry-arrow,
+.cheer-entry-link:focus-visible .cheer-entry-arrow { transform: translateX(4px); }
+
 /* ═══ 쓰는 법 — 라이트 그레이 밴드 + 3열 카드 ══════════════ */
 .how { background: var(--surface); }
 .step-grid {
@@ -553,11 +592,13 @@ a:focus-visible, summary:focus-visible {
   .foot-row { justify-content: center; text-align: center; }
   .foot-legal { flex-direction: column; align-items: center; gap: 2px; }
   .foot-legal span + span::before { content: none; }
+  .cheer-entry-link { padding: 13px 22px; }
 }
 
 @media (max-width: 400px) {
   .mark-kr { display: none; }
   .head-nav { gap: 18px; }
+  .cheer-entry-link { padding: 12px 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -565,7 +606,8 @@ a:focus-visible, summary:focus-visible {
   .reveal { opacity: 1; transform: none; transition: none; }
   .exam-card, .step-card, .pill, .head-nav a, .skip-link,
   .step-no, .exam-icon, .pill .arrow, .site-head,
-  .filter-tab, .filter-count, .filter-indicator { transition: none; }
+  .filter-tab, .filter-count, .filter-indicator,
+  .cheer-entry-link, .cheer-entry-arrow { transition: none; }
   .exam-filter { scroll-behavior: auto; }
   .exam-card.is-in:hover, .exam-card.is-in:active,
   .step-card.is-in:hover, .step-card.is-in:active,
@@ -573,5 +615,8 @@ a:focus-visible, summary:focus-visible {
   .exam-icon,
   .exam-card.is-in:hover .exam-icon, .exam-card:focus-within .exam-icon,
   .exam-card:hover .exam-go .arrow { transform: none; }
+  .cheer-entry-link:hover, .cheer-entry-link:active,
+  .cheer-entry-link:hover .cheer-entry-arrow,
+  .cheer-entry-link:focus-visible .cheer-entry-arrow { transform: none; }
   .faq-min-item p { animation: none; }
 }
