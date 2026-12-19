@@ -62,6 +62,20 @@
 
   const state = { exam: "driver", to: "나", line: "" };
 
+  /* ═══ GA4 계측 ═══════════════════════════════════════════════
+     공용 assets/ga4-events.js의 bnskGa.track으로 이벤트를 보낸다.
+     적은 문구·이름은 보내지 않고, 시험 id·대상·글자 수만 보낸다. */
+  const PAGE_PATH = window.location.pathname;
+  const track = (name, params) => {
+    if (window.bnskGa && typeof window.bnskGa.track === "function") {
+      window.bnskGa.track(name, params);
+    }
+  };
+  const trackBase = () => {
+    const exam = byId.get(state.exam) || EXAMS[0];
+    return { exam_id: exam.id, to_who: state.to, line_length: state.line.trim().length, page_path: PAGE_PATH };
+  };
+
   /* ═══ 텍스트 줄바꿈 (한국어 어절 단위) ═══════════════════ */
   const setFont = (weight, size) => { ctx.font = `${weight} ${size}px ${FONT_STACK}`; };
 
@@ -240,6 +254,7 @@
 
   const syncMeta = () => {
     const exam = byId.get(state.exam) || EXAMS[0];
+    examLink.dataset.exam = exam.id;
     examLink.href = exam.shareUrl;
     examLink.setAttribute("aria-label", `쓱끝 ${exam.name} 공식 링크 열기`);
     examLink.innerHTML = `쓱끝 ${exam.name} 바로 풀기 <span class="arrow" aria-hidden="true">→</span>`;
@@ -365,8 +380,29 @@
     scheduleDraw();
   };
 
+  /* GA4 — 빈 문구가 아닌 한 줄로 카드가 만들어졌을 때 한 번 보낸다.
+     타이핑 중에는 쉬고, 입력이 멈추거나 준비 문구를 누르면 그 카드에 대해 1회.
+     같은 (시험·대상·문구) 카드는 다시 세지 않는다. */
+  let generateTimer = 0;
+  let lastGeneratedKey = "";
+  const queueGenerate = (source) => {
+    window.clearTimeout(generateTimer);
+    generateTimer = window.setTimeout(() => {
+      const line = state.line.trim();
+      if (!line) return;
+      const exam = byId.get(state.exam) || EXAMS[0];
+      const key = `${exam.id}|${state.to}|${line}`;
+      if (key === lastGeneratedKey) return;
+      lastGeneratedKey = key;
+      track("ssukkeut_cheer_generate", Object.assign(trackBase(), { line_source: source }));
+    }, 800);
+  };
+
   if (lineInput) {
-    lineInput.addEventListener("input", () => setLine(lineInput.value));
+    lineInput.addEventListener("input", () => {
+      setLine(lineInput.value);
+      queueGenerate("custom");
+    });
     lineInput.addEventListener("change", () => setLine(lineInput.value));
   }
   if (presetRow) {
@@ -374,6 +410,7 @@
       const btn = ev.target.closest(".preset");
       if (!btn) return;
       setLine(btn.dataset.preset || "");
+      queueGenerate("preset");
       if (lineInput) lineInput.focus({ preventScroll: true });
     });
   }
@@ -416,6 +453,7 @@
         a.remove();
         if (revoke) window.setTimeout(() => URL.revokeObjectURL(url), 1500);
         flash(saveBtn, "저장했습니다");
+        track("ssukkeut_cheer_download", trackBase());
       };
       if (canvas.toBlob) {
         canvas.toBlob((blob) => {
@@ -454,7 +492,10 @@
     copyBtn.dataset.label = copyBtn.textContent;
     copyBtn.addEventListener("click", () => {
       const text = shareText();
-      const ok = () => flash(copyBtn, "복사했습니다");
+      const ok = () => {
+        flash(copyBtn, "복사했습니다");
+        track("ssukkeut_cheer_copy", trackBase());
+      };
       const fail = () => {
         if (legacyCopy(text)) ok();
         else {
