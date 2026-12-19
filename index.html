@@ -819,6 +819,7 @@ html:not(.js) .more-wrap{display:none}
     <a href="#price">가격</a>
     <a href="#making">제작 안내</a>
     <a href="#contact">문의</a>
+    <a href="/ssukkeut/">쓱끝 · 기출 앱</a>
   </nav>
   <a class="head-cta" href="https://pf.kakao.com/_GVxlaX" target="_blank" rel="noopener">카톡 상담 ↗</a>
 </header>
@@ -1533,6 +1534,7 @@ html:not(.js) .more-wrap{display:none}
       <a href="/check/">5분 자가진단표</a>
       <a href="/tools/3lines/">무료 도구 · 3줄 소개</a>
       <a href="/tools/jobpost/">도구 02 · 공고 조건 점검기</a>
+      <a href="/ssukkeut/">쓱끝 · 기출 앱</a>
       <a href="#top">맨 위로 ↑</a>
     </nav>
     <p class="foot-legal">
@@ -1775,7 +1777,7 @@ html:not(.js) .more-wrap{display:none}
   pickBtns.forEach(function(b){ b.addEventListener('click',function(){ pickGo(b.getAttribute('data-pick')); }); });
 
   /* ── 8. 현재 섹션 표시 ────────────────────── */
-  var navA=[].slice.call(document.querySelectorAll('.head-nav a'));
+  var navA=[].slice.call(document.querySelectorAll('.head-nav a[href^="#"]'));
   var targets=navA.map(function(a){ return document.querySelector(a.getAttribute('href')); });
   if('IntersectionObserver' in window){
     var vis={};
