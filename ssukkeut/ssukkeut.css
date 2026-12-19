@@ -557,6 +557,15 @@ a:focus-visible, summary:focus-visible {
 }
 .foot-legal a { text-decoration: underline; text-underline-offset: 3px; }
 .foot-legal a:hover { color: var(--blue); }
+.foot-privacy {
+  max-width: var(--maxw);
+  margin: 14px auto 0;
+  font-size: 12.5px; line-height: 1.7; letter-spacing: -0.01em;
+  color: var(--subtle);
+  word-break: keep-all; text-wrap: pretty;
+}
+.foot-privacy a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.foot-privacy a:hover { color: var(--blue); }
 
 /* ═══ REVEAL ═════════════════════════════════════════════ */
 .reveal {
@@ -592,6 +601,7 @@ a:focus-visible, summary:focus-visible {
   .foot-row { justify-content: center; text-align: center; }
   .foot-legal { flex-direction: column; align-items: center; gap: 2px; }
   .foot-legal span + span::before { content: none; }
+  .foot-privacy { text-align: center; }
   .cheer-entry-link { padding: 13px 22px; }
 }
 
