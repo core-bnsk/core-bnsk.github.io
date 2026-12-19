@@ -1,0 +1,497 @@
+/* BNSK LABS — /ssukkeut/cheer/ 「시험 전날 한 줄」
+   0원 · 전부 브라우저 안에서 끝나는 카드 생성기.
+   - 입력값은 어디로도 보내지 않는다(서버 요청 0, 쿠키·저장소 0).
+   - 카드는 Canvas 1080×1350 로 그려 미리보기와 저장본을 같게 유지한다.
+   - 바깥으로 나가는 링크는 쓱끝 18종 공식 토스 공유 링크(단방향 유입)뿐이다. */
+(() => {
+  "use strict";
+
+  /* ── 18종 SSOT (11-18 공식 공유 링크, ssukkeut/index.html 과 동일) ── */
+  const EXAMS = [
+    { id: "driver", name: "운전면허", shareUrl: "https://tossminiapp.com/s/zUBTdn73" },
+    { id: "com2", name: "컴활 2급", shareUrl: "https://tossminiapp.com/s/xLme1iW" },
+    { id: "sqld", name: "SQLD", shareUrl: "https://tossminiapp.com/s/HJnCJzka" },
+    { id: "com1", name: "컴활 1급", shareUrl: "https://tossminiapp.com/s/RI3LgDkA" },
+    { id: "eip", name: "정보처리기사", shareUrl: "https://tossminiapp.com/s/ZHGHPQke" },
+    { id: "adsp", name: "ADsP", shareUrl: "https://tossminiapp.com/s/laeO6oX6" },
+    { id: "elec-eng", name: "전기기사", shareUrl: "https://tossminiapp.com/s/5BZmjYJx" },
+    { id: "elec-func", name: "전기기능사", shareUrl: "https://tossminiapp.com/s/fRGcEQq6" },
+    { id: "isa", name: "산업안전기사", shareUrl: "https://tossminiapp.com/s/1tgyO5ix" },
+    { id: "fire-elec", name: "소방전기", shareUrl: "https://tossminiapp.com/s/PCcFjKE7" },
+    { id: "hazmat", name: "위험물기능사", shareUrl: "https://tossminiapp.com/s/l7DP2Q9f" },
+    { id: "forklift", name: "지게차기능사", shareUrl: "https://tossminiapp.com/s/7OX3AZ1p" },
+    { id: "drone", name: "드론", shareUrl: "https://tossminiapp.com/s/FeC1B10z" },
+    { id: "hansik", name: "한식조리기능사", shareUrl: "https://tossminiapp.com/s/bVpzqwV5" },
+    { id: "baking", name: "제과·제빵기능사", shareUrl: "https://tossminiapp.com/s/VhLNo5Lr" },
+    { id: "hair", name: "미용사·일반", shareUrl: "https://tossminiapp.com/s/1d8Xfa5B" },
+    { id: "sports2", name: "생체2급", shareUrl: "https://tossminiapp.com/s/F3nJ3WqC" },
+    { id: "kbs-korean", name: "KBS한국어", shareUrl: "https://tossminiapp.com/s/pa3HWV0D" }
+  ];
+
+  const byId = new Map(EXAMS.map((e) => [e.id, e]));
+  const PLACEHOLDER = "한 줄을 적어 주세요.";
+  const DEFAULT_LINE = "내일은 아는 것만 나오길.";
+
+  const picker = document.getElementById("exam-picker");
+  const pickStatus = document.getElementById("exam-pick-status");
+  const search = document.getElementById("exam-search");
+  const emptyNote = document.getElementById("exam-empty");
+  const toPicker = document.getElementById("to-picker");
+  const lineInput = document.getElementById("cheer-line");
+  const lineCount = document.getElementById("line-count-num");
+  const presetRow = document.querySelector(".preset-row");
+  const canvas = document.getElementById("cheer-canvas");
+  const saveBtn = document.getElementById("save-card");
+  const copyBtn = document.getElementById("copy-text");
+  const actionStatus = document.getElementById("action-status");
+  const examLink = document.getElementById("exam-link");
+  const shareBody = document.getElementById("share-body");
+  const form = document.getElementById("cheer-form");
+
+  if (!picker || !canvas) return;
+
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width;
+  const H = canvas.height;
+
+  const FONT_STACK = '-apple-system, BlinkMacSystemFont, "Pretendard Variable", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
+  const INK = "#1D1D1F";
+  const MUTED = "#6E6E73";
+  const SUBTLE = "#86868B";
+  const HAIRLINE = "#E4E4E9";
+
+  const state = { exam: "driver", to: "나", line: "" };
+
+  /* ═══ 텍스트 줄바꿈 (한국어 어절 단위) ═══════════════════ */
+  const setFont = (weight, size) => { ctx.font = `${weight} ${size}px ${FONT_STACK}`; };
+
+  const breakWord = (word, maxWidth) => {
+    const out = [];
+    let cur = "";
+    for (const ch of word) {
+      if (cur && ctx.measureText(cur + ch).width > maxWidth) { out.push(cur); cur = ch; }
+      else cur += ch;
+    }
+    if (cur) out.push(cur);
+    return out;
+  };
+
+  const greedyLines = (text, maxWidth) => {
+    const words = text.trim().split(/\s+/).filter(Boolean);
+    const lines = [];
+    let cur = "";
+    for (const word of words) {
+      const next = cur ? cur + " " + word : word;
+      if (ctx.measureText(next).width <= maxWidth) { cur = next; continue; }
+      if (cur) lines.push(cur);
+      if (ctx.measureText(word).width <= maxWidth) { cur = word; }
+      else { const parts = breakWord(word, maxWidth); lines.push(...parts.slice(0, -1)); cur = parts[parts.length - 1]; }
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  };
+
+  /* 같은 줄 수를 유지하는 가장 좁은 폭을 찾아 줄 길이를 고르게 맞춘다 */
+  const balancedLines = (text, maxWidth) => {
+    const base = greedyLines(text, maxWidth);
+    if (base.length <= 1) return base;
+    let lo = 0;
+    let hi = maxWidth;
+    for (let i = 0; i < 14; i++) {
+      const mid = (lo + hi) / 2;
+      if (greedyLines(text, mid).length <= base.length) hi = mid;
+      else lo = mid;
+    }
+    const tuned = greedyLines(text, hi);
+    return tuned.length === base.length ? tuned : base;
+  };
+
+  const sizeFor = (len) => {
+    if (len <= 12) return 104;
+    if (len <= 20) return 92;
+    if (len <= 30) return 80;
+    if (len <= 42) return 70;
+    return 60;
+  };
+
+  /* ═══ 카드 그리기 ═════════════════════════════════════════ */
+  const iconCache = new Map();
+  const getIcon = (id) => {
+    if (iconCache.has(id)) return iconCache.get(id);
+    const img = new Image();
+    img.decoding = "async";
+    const entry = { img, ready: false };
+    img.addEventListener("load", () => { entry.ready = true; draw(); });
+    img.src = `../icons/${id}.png`;
+    iconCache.set(id, entry);
+    return entry;
+  };
+
+  const roundRect = (x, y, w, h, r) => {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  };
+
+  const hairline = (x1, y1, x2) => {
+    ctx.save();
+    ctx.strokeStyle = HAIRLINE;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1 + 0.5);
+    ctx.lineTo(x2, y1 + 0.5);
+    ctx.stroke();
+    ctx.restore();
+  };
+
+  const draw = () => {
+    const exam = byId.get(state.exam) || EXAMS[0];
+    const pad = 96;
+    const right = W - pad;
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0, 0, W, H);
+
+    /* 상단 — 브랜드 + 눈썹 */
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    setFont(700, 32);
+    ctx.fillStyle = INK;
+    ctx.fillText("쓱끝", pad, 118);
+    const brandW = ctx.measureText("쓱끝").width;
+    setFont(500, 30);
+    ctx.fillStyle = SUBTLE;
+    ctx.fillText("시험 전날 한 줄", pad + brandW + 22, 118);
+    hairline(pad, 168, right);
+
+    /* 시험 — 아이콘 + 이름 */
+    const iconBox = 108;
+    const iconY = 224;
+    const entry = getIcon(exam.id);
+    ctx.save();
+    roundRect(pad, iconY, iconBox, iconBox, 26);
+    ctx.clip();
+    ctx.fillStyle = "#F5F5F7";
+    ctx.fillRect(pad, iconY, iconBox, iconBox);
+    if (entry.ready) ctx.drawImage(entry.img, pad, iconY, iconBox, iconBox);
+    ctx.restore();
+    ctx.save();
+    ctx.strokeStyle = "rgba(0,0,0,.06)";
+    ctx.lineWidth = 2;
+    roundRect(pad + 1, iconY + 1, iconBox - 2, iconBox - 2, 25);
+    ctx.stroke();
+    ctx.restore();
+
+    const nameX = pad + iconBox + 32;
+    ctx.textAlign = "left";
+    setFont(700, 42);
+    ctx.fillStyle = INK;
+    ctx.fillText(exam.name, nameX, iconY + 52);
+    setFont(500, 27);
+    ctx.fillStyle = MUTED;
+    ctx.fillText("쓱끝에서 한 문제씩", nameX, iconY + 96);
+
+    /* 한 줄 — 인사말 + 메시지 */
+    const raw = state.line.trim();
+    const body = raw || PLACEHOLDER;
+    const size = sizeFor(body.length);
+    const maxWidth = right - pad;
+
+    setFont(700, size);
+    ctx.fillStyle = raw ? INK : "#C7C7CC";
+    const lines = balancedLines(body, maxWidth);
+    const lineH = size * 1.32;
+    const blockH = lines.length * lineH;
+    const centerY = 862;
+    const firstBaseline = centerY - blockH / 2 + size * 0.86;
+
+    setFont(600, 30);
+    ctx.textAlign = "center";
+    ctx.fillStyle = MUTED;
+    ctx.fillText(`TO. ${state.to}에게`, W / 2, centerY - blockH / 2 - 54);
+
+    setFont(700, size);
+    ctx.fillStyle = raw ? INK : "#C7C7CC";
+    lines.forEach((line, i) => {
+      ctx.fillText(line, W / 2, firstBaseline + i * lineH);
+    });
+
+    /* 하단 — 링크 + 시험 이름 */
+    hairline(pad, 1192, right);
+    ctx.textAlign = "left";
+    setFont(500, 26);
+    ctx.fillStyle = SUBTLE;
+    ctx.fillText("bnsklabs.com/ssukkeut", pad, 1254);
+    ctx.textAlign = "right";
+    ctx.fillText(`쓱끝 · ${exam.name}`, right, 1254);
+  };
+
+  /* ═══ 상태 → 화면 ═════════════════════════════════════════ */
+  let raf = 0;
+  const scheduleDraw = () => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => { raf = 0; draw(); });
+  };
+
+  const syncMeta = () => {
+    const exam = byId.get(state.exam) || EXAMS[0];
+    examLink.href = exam.shareUrl;
+    examLink.setAttribute("aria-label", `쓱끝 ${exam.name} 공식 링크 열기`);
+    examLink.innerHTML = `쓱끝 ${exam.name} 바로 풀기 <span class="arrow" aria-hidden="true">→</span>`;
+    canvas.setAttribute("aria-label", `${exam.name} 시험 전날 한 줄 카드 미리보기`);
+    if (shareBody) shareBody.textContent = shareText();
+  };
+
+  const syncPickedClass = (group, isActive) => {
+    group.querySelectorAll("[role=radio]").forEach((el) => {
+      const active = isActive(el);
+      el.classList.toggle("is-selected", active);
+      el.setAttribute("aria-checked", active ? "true" : "false");
+      el.tabIndex = active ? 0 : -1;
+    });
+  };
+
+  /* ═══ 1. 시험 고르기 ═════════════════════════════════════ */
+  const selectExam = (id, focus) => {
+    if (!byId.has(id)) return;
+    state.exam = id;
+    syncPickedClass(picker, (el) => el.dataset.exam === id);
+    const exam = byId.get(id);
+    pickStatus.textContent = `${exam.name}를 골랐습니다.`;
+    if (focus) {
+      const el = picker.querySelector(`[data-exam="${id}"]`);
+      if (el) el.focus({ preventScroll: true });
+    }
+    syncMeta();
+    scheduleDraw();
+  };
+
+  const categoryFilter = { value: "all", query: "" };
+  const applyFilter = () => {
+    const q = categoryFilter.query.trim().toLowerCase();
+    let visible = 0;
+    picker.querySelectorAll(".exam-chip").forEach((el) => {
+      const okCat = categoryFilter.value === "all" || el.dataset.category === categoryFilter.value;
+      const name = (el.textContent || "").trim().toLowerCase();
+      const okQ = !q || name.includes(q);
+      const show = okCat && okQ;
+      el.hidden = !show;
+      if (show) visible++;
+    });
+    if (emptyNote) emptyNote.hidden = visible !== 0;
+    const exam = byId.get(state.exam);
+    pickStatus.textContent = `${exam ? exam.name + "를 골랐습니다. " : ""}${visible}종 표시 중.`;
+  };
+
+  const tabs = Array.from(document.querySelectorAll(".maker .filter-tab"));
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      categoryFilter.value = tab.dataset.filter || "all";
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.classList.toggle("is-active", on);
+        t.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      applyFilter();
+    });
+  });
+
+  if (search) {
+    search.addEventListener("input", () => {
+      categoryFilter.query = search.value || "";
+      applyFilter();
+    });
+  }
+
+  const bindRadioGroup = (group, onSelect) => {
+    group.addEventListener("click", (ev) => {
+      const btn = ev.target.closest("[role=radio]");
+      if (!btn || !group.contains(btn)) return;
+      onSelect(btn, true);
+    });
+    group.addEventListener("keydown", (ev) => {
+      const keys = ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"];
+      if (!keys.includes(ev.key)) return;
+      const items = Array.from(group.querySelectorAll("[role=radio]")).filter((el) => !el.hidden);
+      if (!items.length) return;
+      const cur = items.findIndex((el) => el.getAttribute("aria-checked") === "true");
+      let next = cur;
+      if (ev.key === "Home") next = 0;
+      else if (ev.key === "End") next = items.length - 1;
+      else if (ev.key === "ArrowRight" || ev.key === "ArrowDown") next = (cur + 1 + items.length) % items.length;
+      else next = (cur - 1 + items.length) % items.length;
+      ev.preventDefault();
+      onSelect(items[next], true);
+    });
+  };
+
+  bindRadioGroup(picker, (btn) => { selectExam(btn.dataset.exam, true); });
+  picker.querySelectorAll(".exam-chip").forEach((el) => {
+    el.addEventListener("focus", () => {
+      const id = el.dataset.exam;
+      if (id && id !== state.exam) {
+        syncPickedClass(picker, (x) => x.dataset.exam === id);
+        state.exam = id;
+        syncMeta();
+        scheduleDraw();
+      }
+    });
+  });
+
+  /* ═══ 2. 누구에게 ════════════════════════════════════════ */
+  const selectTo = (value, focus) => {
+    state.to = value;
+    syncPickedClass(toPicker, (el) => el.dataset.to === value);
+    if (focus) {
+      const el = toPicker.querySelector(`[data-to="${value}"]`);
+      if (el) el.focus({ preventScroll: true });
+    }
+    syncMeta();
+    scheduleDraw();
+  };
+  bindRadioGroup(toPicker, (btn) => selectTo(btn.dataset.to, true));
+
+  /* ═══ 3. 한 줄 ══════════════════════════════════════════ */
+  const setLine = (value) => {
+    state.line = value.slice(0, 60);
+    if (lineInput.value !== state.line) lineInput.value = state.line;
+    if (lineCount) lineCount.textContent = String(state.line.length);
+    syncMeta();
+    scheduleDraw();
+  };
+
+  if (lineInput) {
+    lineInput.addEventListener("input", () => setLine(lineInput.value));
+    lineInput.addEventListener("change", () => setLine(lineInput.value));
+  }
+  if (presetRow) {
+    presetRow.addEventListener("click", (ev) => {
+      const btn = ev.target.closest(".preset");
+      if (!btn) return;
+      setLine(btn.dataset.preset || "");
+      if (lineInput) lineInput.focus({ preventScroll: true });
+    });
+  }
+
+  if (form) form.addEventListener("submit", (ev) => ev.preventDefault());
+
+  /* ═══ 4. 이미지 저장 ════════════════════════════════════ */
+  const stamp = () => {
+    const d = new Date();
+    const p = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}`;
+  };
+
+  const announce = (msg) => { if (actionStatus) actionStatus.textContent = msg; };
+
+  const flash = (btn, label, ms = 2200) => {
+    const original = btn.dataset.label || btn.textContent;
+    btn.dataset.label = original;
+    btn.classList.add("is-done");
+    btn.textContent = label;
+    announce(label);
+    window.setTimeout(() => {
+      btn.classList.remove("is-done");
+      btn.textContent = btn.dataset.label;
+    }, ms);
+  };
+
+  if (saveBtn) {
+    saveBtn.dataset.label = saveBtn.textContent;
+    saveBtn.addEventListener("click", () => {
+      const exam = byId.get(state.exam) || EXAMS[0];
+      const name = `ssukkeut-cheer-${exam.id}-${stamp()}.png`;
+      const done = (url, revoke) => {
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = name;
+        a.rel = "noopener";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        if (revoke) window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+        flash(saveBtn, "저장했습니다");
+      };
+      if (canvas.toBlob) {
+        canvas.toBlob((blob) => {
+          if (!blob) { done(canvas.toDataURL("image/png"), false); return; }
+          done(URL.createObjectURL(blob), true);
+        }, "image/png");
+      } else {
+        done(canvas.toDataURL("image/png"), false);
+      }
+    });
+  }
+
+  /* ═══ 5. 공유 문구 복사 ═════════════════════════════════ */
+  function shareText() {
+    const exam = byId.get(state.exam) || EXAMS[0];
+    const body = state.line.trim() || DEFAULT_LINE;
+    return `${body}\n\n${state.to}에게 건네는 시험 전날 한 줄.\n쓱끝 ${exam.name}: ${exam.shareUrl}`;
+  }
+
+  const legacyCopy = (text) => {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    ta.remove();
+    return ok;
+  };
+
+  if (copyBtn) {
+    copyBtn.dataset.label = copyBtn.textContent;
+    copyBtn.addEventListener("click", () => {
+      const text = shareText();
+      const ok = () => flash(copyBtn, "복사했습니다");
+      const fail = () => {
+        if (legacyCopy(text)) ok();
+        else {
+          announce("복사하지 못했습니다. 공유 문구를 길게 눌러 직접 복사해 주세요.");
+          copyBtn.classList.remove("is-done");
+          copyBtn.textContent = copyBtn.dataset.label;
+        }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(ok, fail);
+      } else {
+        fail();
+      }
+    });
+  }
+
+  /* ═══ 6. 시작 ═══════════════════════════════════════════ */
+  syncPickedClass(picker, (el) => el.dataset.exam === state.exam);
+  syncPickedClass(toPicker, (el) => el.dataset.to === state.to);
+  syncMeta();
+  applyFilter();
+  draw();
+
+  const redrawOnFonts = () => {
+    if (!document.fonts) { draw(); return; }
+    const sample = '700 84px "Pretendard Variable"';
+    if (document.fonts.load) {
+      document.fonts.load(sample).then(() => {
+        if (document.fonts.ready) return document.fonts.ready.then(draw).catch(draw);
+        draw();
+      }).catch(draw);
+    } else {
+      draw();
+    }
+  };
+  redrawOnFonts();
+  window.addEventListener("load", draw);
+  /* 아이콘·폰트가 늦게 떠도 미리보기가 비지 않도록 한 번 더 */
+  window.setTimeout(draw, 1200);
+})();
