@@ -165,6 +165,29 @@ a:focus-visible, summary:focus-visible {
   color: var(--subtle);
   text-wrap: balance;
 }
+/* 간판 2종 바로 풀기 — 첫 화면에서 토스 공유 링크로 1탭 */
+.hero-quick {
+  margin-top: 14px;
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 8px;
+}
+.quick-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 0 16px 0 12px;
+  border-radius: var(--pill);
+  background: var(--surface);
+  font-size: 14.5px; font-weight: 600; letter-spacing: -0.015em;
+  color: var(--ink);
+  white-space: nowrap;
+  transition: background .25s, transform .25s;
+}
+.quick-pill:hover { background: #EBEBED; }
+.quick-pill:active { transform: scale(.98); transition-duration: .12s; }
+.quick-pill img { width: 22px; height: 22px; border-radius: 6px; }
+.quick-pill .arrow {
+  display: inline-block; color: var(--blue);
+  transition: transform .3s cubic-bezier(.22, 1, .36, 1);
+}
+.quick-pill:hover .arrow, .quick-pill:focus-visible .arrow { transform: translateX(3px); }
 
 /* ═══ PILL BUTTONS ═══════════════════════════════════════ */
 .pill {
@@ -614,10 +637,11 @@ a:focus-visible, summary:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .exam-card, .step-card, .pill, .head-nav a, .skip-link,
-  .step-no, .exam-icon, .pill .arrow, .site-head,
+  .exam-card, .step-card, .pill, .quick-pill, .head-nav a, .skip-link,
+  .step-no, .exam-icon, .pill .arrow, .quick-pill .arrow, .site-head,
   .filter-tab, .filter-count, .filter-indicator,
   .cheer-entry-link, .cheer-entry-arrow { transition: none; }
+  .quick-pill:hover .arrow, .quick-pill:focus-visible .arrow { transform: none; }
   .exam-filter { scroll-behavior: auto; }
   .exam-card.is-in:hover, .exam-card.is-in:active,
   .step-card.is-in:hover, .step-card.is-in:active,

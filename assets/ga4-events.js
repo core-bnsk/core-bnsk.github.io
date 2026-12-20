@@ -3,7 +3,7 @@
 
    gtag 스니펫은 각 페이지 <head>에 있고, 이 파일은 클릭을 이벤트로 옮겨 담는다.
    - ssukkeut_exam_click : 시험 '풀어보기' 클릭 (exam_id, page_path)
-       /ssukkeut/ .exam-go · /ssukkeut/schedule/ .sched-go · /ssukkeut/cheer/ #exam-link
+       /ssukkeut/ .exam-go · .quick-pill(data-exam) · /ssukkeut/schedule/ .sched-go · /ssukkeut/cheer/ #exam-link
    - ssukkeut_entry_click : 쓱끝 밖(메인)에서 /ssukkeut/… 로 들어가는 클릭
        (placement: header|footer|banner|content, link_url, link_text, page_path)
    - ssukkeut_cheer_generate / _copy / _download : cheer.js 안에서 직접 보낸다.
@@ -31,6 +31,9 @@
 
   /* 시험 '풀어보기' 링크에서 exam_id(18종 slug)를 읽는다 */
   var examIdOf = function (a) {
+    /* 링크에 data-exam을 직접 단 경우(히어로 간판 2종 .quick-pill 등) */
+    var direct = a.getAttribute("data-exam");
+    if (direct) return direct;
     if (a.classList.contains("exam-go")) {
       var card = a.closest(".exam-card");
       if (card && card.id.indexOf("exam-") === 0) return card.id.slice(5);
