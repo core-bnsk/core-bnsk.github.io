@@ -1,5 +1,7 @@
-/* BNSK LABS — /ssukkeut/cheer/ 「시험 전날 한 줄」
+/* BNSK LABS — /ssukkeut/cheer/ 「시험 전날·시험 끝난 날 한 줄」
    0원 · 전부 브라우저 안에서 끝나는 카드 생성기.
+   - 시점 2가지(시험 전날 / 시험 끝난 날) 모드를 전환하면 카드 라벨·안내 문구·
+     준비 문구가 그 장면으로 바뀐다. (?mode=after 로 곧바로 열 수도 있다)
    - 입력값은 어디로도 보내지 않는다(서버 요청 0, 쿠키·저장소 0).
    - 카드는 Canvas 1080×1350 로 그려 미리보기와 저장본을 같게 유지한다.
    - 바깥으로 나가는 링크는 쓱끝 18종 공식 토스 공유 링크(단방향 유입)뿐이다. */
@@ -30,9 +32,26 @@
 
   const byId = new Map(EXAMS.map((e) => [e.id, e]));
   const PLACEHOLDER = "한 줄을 적어 주세요.";
-  const DEFAULT_LINE = "내일은 아는 것만 나오길.";
+
+  /* ── 2가지 시점 모드 — 카드 라벨·안내 문구·기본 공유 문구 ── */
+  const MODES = {
+    before: {
+      cardLabel: "시험 전날 한 줄",
+      canvasLabel: "시험 전날 한 줄 카드 미리보기",
+      shareScene: "시험 전날 한 줄",
+      defaultLine: "내일은 아는 것만 나오길."
+    },
+    after: {
+      cardLabel: "시험 끝난 날 한 줄",
+      canvasLabel: "시험 끝난 날 한 줄 카드 미리보기",
+      shareScene: "시험 끝난 날 한 줄",
+      defaultLine: "오늘은 여기까지."
+    }
+  };
 
   const picker = document.getElementById("exam-picker");
+  const daySwitch = document.getElementById("day-switch");
+  const dayStatus = document.getElementById("day-status");
   const pickStatus = document.getElementById("exam-pick-status");
   const search = document.getElementById("exam-search");
   const emptyNote = document.getElementById("exam-empty");
@@ -60,11 +79,19 @@
   const SUBTLE = "#86868B";
   const HAIRLINE = "#E4E4E9";
 
-  const state = { exam: "driver", to: "나", line: "" };
+  const initialMode = (() => {
+    try {
+      return new URLSearchParams(window.location.search).get("mode") === "after" ? "after" : "before";
+    } catch (err) {
+      return "before";
+    }
+  })();
+  const state = { exam: "driver", to: "나", line: "", mode: initialMode };
 
   /* ═══ GA4 계측 ═══════════════════════════════════════════════
      공용 assets/ga4-events.js의 bnskGa.track으로 이벤트를 보낸다.
-     적은 문구·이름은 보내지 않고, 시험 id·대상·글자 수만 보낸다. */
+     적은 문구·이름은 보내지 않고, 시험 id·대상·시점·글자 수만 보낸다.
+     ssukkeut_cheer_mode 는 시점 전환 시 cheer_mode(before|after)만 보낸다. */
   const PAGE_PATH = window.location.pathname;
   const track = (name, params) => {
     if (window.bnskGa && typeof window.bnskGa.track === "function") {
@@ -73,7 +100,7 @@
   };
   const trackBase = () => {
     const exam = byId.get(state.exam) || EXAMS[0];
-    return { exam_id: exam.id, to_who: state.to, line_length: state.line.trim().length, page_path: PAGE_PATH };
+    return { exam_id: exam.id, to_who: state.to, cheer_mode: state.mode, line_length: state.line.trim().length, page_path: PAGE_PATH };
   };
 
   /* ═══ 텍스트 줄바꿈 (한국어 어절 단위) ═══════════════════ */
@@ -180,7 +207,7 @@
     const brandW = ctx.measureText("쓱끝").width;
     setFont(500, 30);
     ctx.fillStyle = SUBTLE;
-    ctx.fillText("시험 전날 한 줄", pad + brandW + 22, 118);
+    ctx.fillText(MODES[state.mode].cardLabel, pad + brandW + 22, 118);
     hairline(pad, 168, right);
 
     /* 시험 — 아이콘 + 이름 */
@@ -254,11 +281,12 @@
 
   const syncMeta = () => {
     const exam = byId.get(state.exam) || EXAMS[0];
+    const scene = MODES[state.mode];
     examLink.dataset.exam = exam.id;
     examLink.href = exam.shareUrl;
     examLink.setAttribute("aria-label", `쓱끝 ${exam.name} 공식 링크 열기`);
     examLink.innerHTML = `쓱끝 ${exam.name} 바로 풀기 <span class="arrow" aria-hidden="true">→</span>`;
-    canvas.setAttribute("aria-label", `${exam.name} 시험 전날 한 줄 카드 미리보기`);
+    canvas.setAttribute("aria-label", `${exam.name} ${scene.canvasLabel}`);
     if (shareBody) shareBody.textContent = shareText();
   };
 
@@ -346,6 +374,61 @@
   };
 
   bindRadioGroup(picker, (btn) => { selectExam(btn.dataset.exam, true); });
+
+  /* ═══ 0. 언제 건넬까요 — 시점 모드 전환 ═══════════════════ */
+  /* data-before / data-after 속성을 가진 문구는 모드에 따라 바뀐다. */
+  const applyModeCopy = () => {
+    const m = state.mode === "after" ? "after" : "before";
+    document.querySelectorAll("[data-before][data-after]").forEach((el) => {
+      el.textContent = el.dataset[m];
+    });
+    document.querySelectorAll("[data-before-placeholder]").forEach((el) => {
+      el.placeholder = m === "after" ? el.dataset.afterPlaceholder : el.dataset.beforePlaceholder;
+    });
+    document.querySelectorAll(".preset").forEach((btn) => {
+      btn.dataset.preset = btn.dataset[m] || "";
+    });
+    document.body.dataset.cheerMode = m;
+  };
+
+  const presetValuesOf = (mode) => Array.from(document.querySelectorAll(".preset"))
+    .map((btn) => (btn.dataset[mode] || "").trim())
+    .filter(Boolean);
+
+  const syncModeUrl = () => {
+    try {
+      const url = new URL(window.location.href);
+      if (state.mode === "after") url.searchParams.set("mode", "after");
+      else url.searchParams.delete("mode");
+      window.history.replaceState(null, "", url.toString());
+    } catch (err) { /* URL을 만질 수 없는 환경이면 그냥 둔다 */ }
+  };
+
+  const selectMode = (mode, focus) => {
+    if (!MODES[mode] || state.mode === mode) {
+      if (focus && daySwitch) {
+        const el = daySwitch.querySelector(`[data-day="${mode}"]`);
+        if (el) el.focus({ preventScroll: true });
+      }
+      return;
+    }
+    const prev = state.mode;
+    state.mode = mode;
+    /* 이전 장면의 준비 문구가 그대로 남아 있으면 비운다 — 직접 적은 문구는 유지 */
+    if (presetValuesOf(prev).includes(state.line.trim())) setLine("");
+    applyModeCopy();
+    if (daySwitch) syncPickedClass(daySwitch, (el) => el.dataset.day === mode);
+    if (dayStatus) dayStatus.textContent = mode === "after" ? "시험 끝난 날 장면으로 바꿨습니다." : "시험 전날 장면으로 바꿨습니다.";
+    track("ssukkeut_cheer_mode", { cheer_mode: mode, page_path: PAGE_PATH });
+    syncModeUrl();
+    syncMeta();
+    scheduleDraw();
+    if (focus && daySwitch) {
+      const el = daySwitch.querySelector(`[data-day="${mode}"]`);
+      if (el) el.focus({ preventScroll: true });
+    }
+  };
+  if (daySwitch) bindRadioGroup(daySwitch, (btn) => selectMode(btn.dataset.day, true));
   picker.querySelectorAll(".exam-chip").forEach((el) => {
     el.addEventListener("focus", () => {
       const id = el.dataset.exam;
@@ -391,7 +474,7 @@
       const line = state.line.trim();
       if (!line) return;
       const exam = byId.get(state.exam) || EXAMS[0];
-      const key = `${exam.id}|${state.to}|${line}`;
+      const key = `${state.mode}|${exam.id}|${state.to}|${line}`;
       if (key === lastGeneratedKey) return;
       lastGeneratedKey = key;
       track("ssukkeut_cheer_generate", Object.assign(trackBase(), { line_source: source }));
@@ -469,8 +552,9 @@
   /* ═══ 5. 공유 문구 복사 ═════════════════════════════════ */
   function shareText() {
     const exam = byId.get(state.exam) || EXAMS[0];
-    const body = state.line.trim() || DEFAULT_LINE;
-    return `${body}\n\n${state.to}에게 건네는 시험 전날 한 줄.\n쓱끝 ${exam.name}: ${exam.shareUrl}`;
+    const scene = MODES[state.mode] || MODES.before;
+    const body = state.line.trim() || scene.defaultLine;
+    return `${body}\n\n${state.to}에게 건네는 ${scene.shareScene}.\n쓱끝 ${exam.name}: ${exam.shareUrl}`;
   }
 
   const legacyCopy = (text) => {
@@ -513,6 +597,8 @@
   }
 
   /* ═══ 6. 시작 ═══════════════════════════════════════════ */
+  applyModeCopy();
+  if (daySwitch) syncPickedClass(daySwitch, (el) => el.dataset.day === state.mode);
   syncPickedClass(picker, (el) => el.dataset.exam === state.exam);
   syncPickedClass(toPicker, (el) => el.dataset.to === state.to);
   syncMeta();
