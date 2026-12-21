@@ -1,0 +1,630 @@
+/* BNSK LABS — /ssukkeut/first/ 「새해 첫 문제」
+   0원 · 전부 브라우저 안에서 끝나는 정적 페이지.
+   - 문항 데이터는 first-data.js (core-bnsk/ssukkeut 공개 버전 데이터에서 한 글자도 바꾸지 않고 옮겼다).
+   - 정답·해설은 이 웹페이지에서만 보여 주고, 카드(1080×1350)와 공유 문구에는
+     정답을 싣지 않는다.
+   - 바깥으로 나가는 링크는 그 시험의 쓱끝 공식 토스 공유 링크(단방향 유입)뿐이다.
+   - ?exam=driver|com2 로 같은 시험의 같은 문항을 바로 연다. 시험을 바꾸면 주소도 바뀐다.
+   - 서버 요청 0 · 입력값 없음. GA4에는 시험 id·고른 보기 번호·정답 여부·버튼 사용만
+     보낸다. 토스 이동 클릭(ssukkeut_first_toss_click)은 assets/ga4-events.js가 보낸다. */
+(() => {
+  "use strict";
+
+  const DATA = window.SSUKKEUT_FIRST_DATA;
+  if (!DATA) return;
+  const ORDER = ["driver", "com2"];
+  const byId = (id) => (ORDER.includes(id) ? DATA[id] : DATA.driver);
+
+  const switchEl = document.getElementById("exam-switch");
+  const qCategory = document.getElementById("q-category");
+  const qExamName = document.getElementById("q-exam-name");
+  const qTitle = document.getElementById("q-title");
+  const qOptions = document.getElementById("q-options");
+  const revealBtn = document.getElementById("reveal-btn");
+  const pickHint = document.getElementById("pick-hint");
+  const answerPanel = document.getElementById("answer-panel");
+  const answerText = document.getElementById("answer-text");
+  const answerPicked = document.getElementById("answer-picked");
+  const tipSummary = document.getElementById("tip-summary");
+  const tipTrap = document.getElementById("tip-trap");
+  const tipMnemonic = document.getElementById("tip-mnemonic");
+  const basisText = document.getElementById("q-basis-text");
+  const canvas = document.getElementById("first-canvas");
+  const saveBtn = document.getElementById("save-card");
+  const copyBtn = document.getElementById("copy-text");
+  const actionStatus = document.getElementById("action-status");
+  const shareBody = document.getElementById("share-body");
+  const tossLink = document.getElementById("first-toss");
+  const firstStatus = document.getElementById("first-status");
+
+  if (!switchEl || !qOptions || !canvas) return;
+
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width;
+  const H = canvas.height;
+
+  const FONT_STACK = '-apple-system, BlinkMacSystemFont, "Pretendard Variable", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
+  const INK = "#1D1D1F";
+  const MUTED = "#6E6E73";
+  const SUBTLE = "#86868B";
+  const HAIRLINE = "#E4E4E9";
+  const BLUE = "#0071E3";
+
+  const HINT_DEFAULT = "보기를 고르지 않아도 정답과 해설을 바로 볼 수 있습니다.";
+  const HINT_PICKED = "다른 보기를 누르면 답을 바꿀 수 있습니다. 정답 보기를 누르면 해설이 펼쳐집니다.";
+  const HINT_REVEALED = "다시 풀기를 누르면 처음 상태로 돌아갑니다.";
+
+  const state = { exam: "driver", picked: null, revealed: false };
+
+  try {
+    const param = new URLSearchParams(window.location.search).get("exam");
+    if (param && ORDER.includes(param)) state.exam = param;
+  } catch (err) { /* 주소를 읽지 못하면 운전면허로 시작 */ }
+
+  /* ═══ GA4 계측 ═══════════════════════════════════════════════
+     공용 assets/ga4-events.js의 bnskGa.track으로 이벤트를 보낸다.
+     보기 원문·질문 텍스트는 보내지 않고, 시험 id·고른 보기 번호(1~4, 없으면 0)·
+     정답 여부(correct|wrong|none)·버튼 사용 여부만 보낸다. */
+  const PAGE_PATH = window.location.pathname;
+  const track = (name, params) => {
+    if (window.bnskGa && typeof window.bnskGa.track === "function") {
+      window.bnskGa.track(name, params);
+    }
+  };
+  const examBase = () => ({ exam_id: state.exam, page_path: PAGE_PATH });
+
+  /* ═══ 텍스트 줄바꿈 (한국어 어절 단위) ═══════════════════════ */
+  const setFont = (weight, size) => { ctx.font = `${weight} ${size}px ${FONT_STACK}`; };
+
+  const breakWord = (word, maxWidth) => {
+    const out = [];
+    let cur = "";
+    for (const ch of word) {
+      if (cur && ctx.measureText(cur + ch).width > maxWidth) { out.push(cur); cur = ch; }
+      else cur += ch;
+    }
+    if (cur) out.push(cur);
+    return out;
+  };
+
+  const greedyLines = (text, maxWidth) => {
+    const words = String(text).trim().split(/\s+/).filter(Boolean);
+    const lines = [];
+    let cur = "";
+    for (const word of words) {
+      const next = cur ? cur + " " + word : word;
+      if (ctx.measureText(next).width <= maxWidth) { cur = next; continue; }
+      if (cur) lines.push(cur);
+      if (ctx.measureText(word).width <= maxWidth) { cur = word; }
+      else { const parts = breakWord(word, maxWidth); lines.push(...parts.slice(0, -1)); cur = parts[parts.length - 1]; }
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  };
+
+  /* 같은 줄 수를 유지하는 가장 좁은 폭을 찾아 줄 길이를 고르게 맞춘다 */
+  const balancedLines = (text, maxWidth) => {
+    const base = greedyLines(text, maxWidth);
+    if (base.length <= 1) return base;
+    let lo = 0;
+    let hi = maxWidth;
+    for (let i = 0; i < 14; i++) {
+      const mid = (lo + hi) / 2;
+      if (greedyLines(text, mid).length <= base.length) hi = mid;
+      else lo = mid;
+    }
+    const tuned = greedyLines(text, hi);
+    return tuned.length === base.length ? tuned : base;
+  };
+
+  /* ═══ 카드 그리기 (정답·해설 없음) ═══════════════════════════ */
+  const iconCache = new Map();
+  const getIcon = (id) => {
+    if (iconCache.has(id)) return iconCache.get(id);
+    const img = new Image();
+    img.decoding = "async";
+    const entry = { img, ready: false };
+    img.addEventListener("load", () => { entry.ready = true; draw(); });
+    img.src = `../icons/${id}.png`;
+    iconCache.set(id, entry);
+    return entry;
+  };
+
+  const roundRect = (x, y, w, h, r) => {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  };
+
+  const hairline = (x1, y1, x2) => {
+    ctx.save();
+    ctx.strokeStyle = HAIRLINE;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1 + 0.5);
+    ctx.lineTo(x2, y1 + 0.5);
+    ctx.stroke();
+    ctx.restore();
+  };
+
+  const draw = () => {
+    const exam = byId(state.exam);
+    const pad = 96;
+    const right = W - pad;
+    const maxWidth = right - pad;
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0, 0, W, H);
+    ctx.textBaseline = "alphabetic";
+
+    /* 상단 — 브랜드 + 새해 첫 문제 */
+    ctx.textAlign = "left";
+    setFont(700, 32);
+    ctx.fillStyle = INK;
+    ctx.fillText("쓱끝", pad, 118);
+    const brandW = ctx.measureText("쓱끝").width;
+    setFont(500, 30);
+    ctx.fillStyle = SUBTLE;
+    ctx.fillText("2027 새해 첫 문제", pad + brandW + 22, 118);
+    hairline(pad, 168, right);
+
+    /* 시험 — 아이콘 + 이름 + 기준 */
+    const iconBox = 104;
+    const iconY = 212;
+    const entry = getIcon(exam.id);
+    ctx.save();
+    roundRect(pad, iconY, iconBox, iconBox, 26);
+    ctx.clip();
+    ctx.fillStyle = "#F5F5F7";
+    ctx.fillRect(pad, iconY, iconBox, iconBox);
+    if (entry.ready) ctx.drawImage(entry.img, pad, iconY, iconBox, iconBox);
+    ctx.restore();
+    ctx.save();
+    ctx.strokeStyle = "rgba(0,0,0,.06)";
+    ctx.lineWidth = 2;
+    roundRect(pad + 1, iconY + 1, iconBox - 2, iconBox - 2, 25);
+    ctx.stroke();
+    ctx.restore();
+
+    const nameX = pad + iconBox + 30;
+    ctx.textAlign = "left";
+    setFont(700, 42);
+    ctx.fillStyle = INK;
+    ctx.fillText(exam.name, nameX, iconY + 48);
+    setFont(500, 25);
+    ctx.fillStyle = MUTED;
+    ctx.fillText(exam.exam, nameX, iconY + 90);
+
+    /* 문제 — 정답·해설은 싣지 않는다 */
+    let qSize = 58;
+    let qLines = [];
+    for (const size of [58, 54, 50, 46, 42]) {
+      setFont(700, size);
+      const lines = balancedLines(exam.question, maxWidth);
+      if (lines.length <= 2) { qSize = size; qLines = lines; break; }
+      qSize = size; qLines = lines;
+    }
+    setFont(700, qSize);
+    ctx.fillStyle = INK;
+    const qLineH = qSize * 1.32;
+    const qFirst = 470;
+    qLines.forEach((line, i) => {
+      ctx.fillText(line, pad, qFirst + i * qLineH);
+    });
+
+    /* 보기 — 4지선다, 정답 표시 없음 */
+    const optionsTop = Math.max(636, qFirst + (qLines.length - 1) * qLineH + 86);
+    const optH = 84;
+    const optGap = 14;
+    let optSize = 34;
+    for (const text of exam.options) {
+      let s = 34;
+      while (s > 24) {
+        setFont(500, s);
+        if (ctx.measureText(text).width <= right - pad - 122) break;
+        s -= 2;
+      }
+      optSize = Math.min(optSize, s);
+    }
+    exam.options.forEach((text, i) => {
+      const y = optionsTop + i * (optH + optGap);
+      ctx.fillStyle = "#F5F5F7";
+      roundRect(pad, y, right - pad, optH, 24);
+      ctx.fill();
+
+      ctx.textAlign = "left";
+      setFont(700, 25);
+      ctx.fillStyle = BLUE;
+      ctx.fillText(String(i + 1), pad + 30, y + optH / 2 + 9);
+
+      setFont(500, optSize);
+      ctx.fillStyle = INK;
+      ctx.fillText(text, pad + 76, y + optH / 2 + 12);
+    });
+
+    /* 하단 — 역할 분리 문구 + 같은 문항을 다시 여는 웹 주소 */
+    hairline(pad, 1126, right);
+    ctx.textAlign = "left";
+    setFont(600, 32);
+    ctx.fillStyle = INK;
+    ctx.fillText("정답·해설은 웹의 '새해 첫 문제'에서.", pad, 1194);
+    ctx.fillText(`토스에서는 쓱끝 ${exam.name} 문제를 더 풀어 보세요.`, pad, 1248);
+    setFont(500, 25);
+    ctx.fillStyle = BLUE;
+    ctx.fillText(`bnsklabs.com/ssukkeut/first/?exam=${exam.id}`, pad, 1306);
+  };
+
+  let raf = 0;
+  const scheduleDraw = () => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => { raf = 0; draw(); });
+  };
+
+  /* ═══ 공유 문구 (정답·해설 없음) ═════════════════════════════ */
+  const shareText = () => {
+    const exam = byId(state.exam);
+    const opts = exam.options.map((o, i) => `${i + 1}. ${o}`);
+    return [
+      `새해 첫 문제 — ${exam.cardName}`,
+      "",
+      exam.question,
+      ...opts,
+      "",
+      "정답·해설은 웹의 '새해 첫 문제'에서.",
+      exam.webUrl,
+      "",
+      `토스에서는 쓱끝 ${exam.name} 문제를 더 풀어 보세요.`,
+      exam.shareUrl
+    ].join("\n");
+  };
+
+  /* ═══ 상태 → 화면 ═════════════════════════════════════════ */
+  const setPickedClass = (group, isActive) => {
+    group.querySelectorAll("[role=radio]").forEach((el) => {
+      const active = isActive(el);
+      el.classList.toggle("is-selected", active);
+      el.setAttribute("aria-checked", active ? "true" : "false");
+      el.tabIndex = active ? 0 : -1;
+    });
+  };
+
+  const renderOptions = () => {
+    const exam = byId(state.exam);
+    qOptions.innerHTML = "";
+    exam.options.forEach((text, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt";
+      btn.dataset.index = String(i);
+      btn.setAttribute("role", "radio");
+      btn.setAttribute("aria-checked", "false");
+      btn.tabIndex = i === 0 ? 0 : -1;
+
+      const no = document.createElement("span");
+      no.className = "opt-no";
+      no.setAttribute("aria-hidden", "true");
+      no.textContent = String(i + 1);
+
+      const txt = document.createElement("span");
+      txt.className = "opt-text";
+      txt.textContent = text;
+
+      const mark = document.createElement("span");
+      mark.className = "opt-mark";
+      mark.setAttribute("aria-hidden", "true");
+
+      btn.append(no, txt, mark);
+      qOptions.appendChild(btn);
+    });
+  };
+
+  const syncUrl = () => {
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set("exam", state.exam);
+      window.history.replaceState(null, "", url.toString());
+    } catch (err) { /* 주소를 만질 수 없는 환경이면 그냥 둔다 */ }
+  };
+
+  const announce = (msg) => { if (firstStatus) firstStatus.textContent = msg; };
+
+  const syncMeta = () => {
+    const exam = byId(state.exam);
+    document.querySelectorAll(".first-exam").forEach((btn) => {
+      const on = btn.dataset.exam === state.exam;
+      btn.classList.toggle("is-selected", on);
+      btn.setAttribute("aria-checked", on ? "true" : "false");
+      btn.tabIndex = on ? 0 : -1;
+    });
+    qCategory.textContent = exam.category;
+    qExamName.textContent = exam.name;
+    qTitle.textContent = exam.question;
+    basisText.textContent = exam.basis;
+
+    if (shareBody) shareBody.textContent = shareText();
+    if (tossLink) {
+      tossLink.href = exam.shareUrl;
+      tossLink.dataset.firstToss = exam.id;
+      tossLink.setAttribute("aria-label", `토스에서 쓱끝 ${exam.name} 문제 더 풀기`);
+      tossLink.innerHTML = `토스에서 쓱끝 ${exam.name} 문제 더 풀기 <span class="arrow" aria-hidden="true">→</span>`;
+    }
+    canvas.setAttribute("aria-label", `${exam.name} 새해 첫 문제 카드 미리보기`);
+  };
+
+  const render = () => {
+    const exam = byId(state.exam);
+    syncMeta();
+
+    document.querySelectorAll("#q-options .opt").forEach((btn) => {
+      const i = Number(btn.dataset.index);
+      const mark = btn.querySelector(".opt-mark");
+      const on = state.picked === i;
+      btn.classList.toggle("is-selected", on && !state.revealed);
+      btn.setAttribute("aria-checked", on ? "true" : "false");
+      btn.tabIndex = on || (state.picked === null && i === 0) ? 0 : -1;
+      btn.removeAttribute("aria-disabled");
+
+      if (state.revealed) {
+        const correct = i === exam.answerIndex;
+        const wrongPicked = on && i !== exam.answerIndex;
+        btn.classList.toggle("is-correct", correct);
+        btn.classList.toggle("is-wrong", wrongPicked);
+        btn.classList.toggle("is-dim", !correct && !wrongPicked);
+        if (mark) mark.textContent = correct ? "정답" : wrongPicked ? "내 선택" : "";
+        btn.setAttribute("aria-disabled", "true");
+      } else {
+        btn.classList.remove("is-correct", "is-wrong", "is-dim");
+        if (mark) mark.textContent = "";
+      }
+    });
+
+    if (state.revealed) {
+      answerText.textContent = `${exam.answerIndex + 1}. ${exam.options[exam.answerIndex]}`;
+      const wrongPicked = state.picked !== null && state.picked !== exam.answerIndex;
+      if (wrongPicked) {
+        answerPicked.textContent = `내가 고른 답 · ${state.picked + 1}. ${exam.options[state.picked]}`;
+        answerPicked.hidden = false;
+      } else {
+        answerPicked.textContent = "";
+        answerPicked.hidden = true;
+      }
+      tipSummary.textContent = exam.summary;
+      tipTrap.textContent = exam.trap;
+      tipMnemonic.textContent = exam.mnemonic;
+      answerPanel.hidden = false;
+      answerPanel.classList.remove("is-revealed");
+      void answerPanel.offsetWidth;
+      answerPanel.classList.add("is-revealed");
+      pickHint.textContent = HINT_REVEALED;
+    } else {
+      answerPanel.hidden = true;
+      answerPanel.classList.remove("is-revealed");
+      pickHint.textContent = state.picked === null ? HINT_DEFAULT : HINT_PICKED;
+    }
+  };
+
+  /* ═══ 1. 시험 고르기 ═══════════════════════════════════════ */
+  const selectExam = (id, focus) => {
+    if (!ORDER.includes(id) || state.exam === id) {
+      if (focus) {
+        const el = switchEl.querySelector(`[data-exam="${id}"]`);
+        if (el) el.focus({ preventScroll: true });
+      }
+      return;
+    }
+    state.exam = id;
+    state.picked = null;
+    state.revealed = false;
+    revealBtn.textContent = "정답 보기";
+    revealBtn.classList.add("pill-primary");
+    revealBtn.classList.remove("pill-ghost");
+    renderOptions();
+    render();
+    syncUrl();
+    scheduleDraw();
+    track("ssukkeut_first_exam", examBase());
+    announce(`${byId(id).name}로 바꿨습니다.`);
+    if (focus) {
+      const el = switchEl.querySelector(`[data-exam="${id}"]`);
+      if (el) el.focus({ preventScroll: true });
+    }
+  };
+
+  switchEl.addEventListener("click", (ev) => {
+    const btn = ev.target.closest("[data-exam]");
+    if (!btn || !switchEl.contains(btn)) return;
+    selectExam(btn.dataset.exam, true);
+  });
+  switchEl.addEventListener("keydown", (ev) => {
+    const keys = ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"];
+    if (!keys.includes(ev.key)) return;
+    const items = Array.from(switchEl.querySelectorAll("[role=radio]"));
+    const cur = items.findIndex((el) => el.getAttribute("aria-checked") === "true");
+    let next = cur;
+    if (ev.key === "Home") next = 0;
+    else if (ev.key === "End") next = items.length - 1;
+    else if (ev.key === "ArrowRight" || ev.key === "ArrowDown") next = (cur + 1 + items.length) % items.length;
+    else next = (cur - 1 + items.length) % items.length;
+    ev.preventDefault();
+    selectExam(items[next].dataset.exam, true);
+  });
+
+  /* ═══ 2. 보기 고르기 ═══════════════════════════════════════ */
+  const selectOption = (index, focus) => {
+    if (state.revealed) return;
+    if (index < 0 || index > 3) return;
+    state.picked = index;
+    render();
+    announce(`${index + 1}번 보기를 골랐습니다.`);
+    if (focus) {
+      const el = qOptions.querySelector(`[data-index="${index}"]`);
+      if (el) el.focus({ preventScroll: true });
+    }
+  };
+
+  qOptions.addEventListener("click", (ev) => {
+    const btn = ev.target.closest(".opt");
+    if (!btn || !qOptions.contains(btn)) return;
+    selectOption(Number(btn.dataset.index), false);
+  });
+  qOptions.addEventListener("keydown", (ev) => {
+    const keys = ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"];
+    if (!keys.includes(ev.key)) return;
+    if (state.revealed) return;
+    const items = Array.from(qOptions.querySelectorAll(".opt"));
+    const cur = Math.max(0, items.findIndex((el) => el.getAttribute("aria-checked") === "true"));
+    let next = cur;
+    if (ev.key === "Home") next = 0;
+    else if (ev.key === "End") next = items.length - 1;
+    else if (ev.key === "ArrowRight" || ev.key === "ArrowDown") next = (cur + 1) % items.length;
+    else next = (cur - 1 + items.length) % items.length;
+    ev.preventDefault();
+    selectOption(next, true);
+  });
+
+  /* ═══ 3. 정답 보기 / 다시 풀기 ═════════════════════════════ */
+  revealBtn.addEventListener("click", () => {
+    const exam = byId(state.exam);
+    if (!state.revealed) {
+      state.revealed = true;
+      revealBtn.textContent = "다시 풀기";
+      revealBtn.classList.remove("pill-primary");
+      revealBtn.classList.add("pill-ghost");
+      render();
+      track("ssukkeut_first_answer", {
+        exam_id: state.exam,
+        picked_option: state.picked === null ? 0 : state.picked + 1,
+        answer_result: state.picked === null ? "none" : state.picked === exam.answerIndex ? "correct" : "wrong",
+        page_path: PAGE_PATH
+      });
+      if (state.picked === null) announce(`정답은 ${exam.answerIndex + 1}번입니다. 해설을 펼쳤습니다.`);
+      else if (state.picked === exam.answerIndex) announce("정답입니다. 해설을 펼쳤습니다.");
+      else announce(`아쉽지만 정답은 ${exam.answerIndex + 1}번입니다. 해설을 펼쳤습니다.`);
+      const panelTop = answerPanel.getBoundingClientRect().top;
+      if (panelTop > window.innerHeight * 0.86) {
+        answerPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    } else {
+      state.revealed = false;
+      state.picked = null;
+      revealBtn.textContent = "정답 보기";
+      revealBtn.classList.add("pill-primary");
+      revealBtn.classList.remove("pill-ghost");
+      render();
+      announce("처음 상태로 돌아갔습니다.");
+    }
+  });
+
+  /* ═══ 4. 이미지 저장 ═══════════════════════════════════════ */
+  const stamp = () => {
+    const d = new Date();
+    const p = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}`;
+  };
+
+  const flash = (btn, label, ms = 2200) => {
+    const original = btn.dataset.label || btn.textContent;
+    btn.dataset.label = original;
+    btn.classList.add("is-done");
+    btn.textContent = label;
+    if (actionStatus) actionStatus.textContent = label;
+    window.setTimeout(() => {
+      btn.classList.remove("is-done");
+      btn.textContent = btn.dataset.label;
+    }, ms);
+  };
+
+  if (saveBtn) {
+    saveBtn.dataset.label = saveBtn.textContent;
+    saveBtn.addEventListener("click", () => {
+      const exam = byId(state.exam);
+      const name = `ssukkeut-first-${exam.id}-${stamp()}.png`;
+      const done = (url, revoke) => {
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = name;
+        a.rel = "noopener";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        if (revoke) window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+        flash(saveBtn, "저장했습니다");
+        track("ssukkeut_first_download", examBase());
+      };
+      if (canvas.toBlob) {
+        canvas.toBlob((blob) => {
+          if (!blob) { done(canvas.toDataURL("image/png"), false); return; }
+          done(URL.createObjectURL(blob), true);
+        }, "image/png");
+      } else {
+        done(canvas.toDataURL("image/png"), false);
+      }
+    });
+  }
+
+  /* ═══ 5. 공유 문구 복사 ═══════════════════════════════════ */
+  const legacyCopy = (text) => {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    ta.remove();
+    return ok;
+  };
+
+  if (copyBtn) {
+    copyBtn.dataset.label = copyBtn.textContent;
+    copyBtn.addEventListener("click", () => {
+      const text = shareText();
+      const ok = () => {
+        flash(copyBtn, "복사했습니다");
+        track("ssukkeut_first_copy", examBase());
+      };
+      const fail = () => {
+        if (legacyCopy(text)) ok();
+        else {
+          if (actionStatus) actionStatus.textContent = "복사하지 못했습니다. 공유 문구를 길게 눌러 직접 복사해 주세요.";
+          copyBtn.classList.remove("is-done");
+          copyBtn.textContent = copyBtn.dataset.label;
+        }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(ok, fail);
+      } else {
+        fail();
+      }
+    });
+  }
+
+  /* ═══ 6. 시작 ═════════════════════════════════════════════ */
+  renderOptions();
+  render();
+  draw();
+
+  const redrawOnFonts = () => {
+    if (!document.fonts) { draw(); return; }
+    if (document.fonts.load) {
+      document.fonts.load('700 58px "Pretendard Variable"').then(() => {
+        if (document.fonts.ready) return document.fonts.ready.then(draw).catch(draw);
+        draw();
+      }).catch(draw);
+    } else {
+      draw();
+    }
+  };
+  redrawOnFonts();
+  window.addEventListener("load", draw);
+  /* 아이콘·폰트가 늦게 떠도 미리보기가 비지 않도록 한 번 더 */
+  window.setTimeout(draw, 1200);
+})();
