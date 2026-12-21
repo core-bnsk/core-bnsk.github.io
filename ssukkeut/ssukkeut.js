@@ -37,7 +37,7 @@
 
   /* ── 3. 시험 카테고리 필터 탭 ─────────────────────────────
      5개 탭(전체·IT·데이터·전기·안전·운전·조종·조리·미용·생활)으로
-     18종 카드를 거르고, 활성 탭 밑줄 인디케이터를 새 탭 위치로 민다. */
+     20종 카드를 거르고, 활성 탭 밑줄 인디케이터를 새 탭 위치로 민다. */
   const filterBar = document.querySelector(".exam-filter");
   if (filterBar) {
     const tabs = Array.from(filterBar.querySelectorAll(".filter-tab"));
