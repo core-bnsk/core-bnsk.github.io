@@ -188,6 +188,13 @@ a:focus-visible, summary:focus-visible {
   transition: transform .3s cubic-bezier(.22, 1, .36, 1);
 }
 .quick-pill:hover .arrow, .quick-pill:focus-visible .arrow { transform: translateX(3px); }
+/* 2027 새해 첫 문제 — 첫 화면에서 바로 보이는 히어로 칩 */
+.quick-pill-first {
+  padding-left: 16px;
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+.quick-pill-first:hover { background: rgba(0, 113, 227, .14); }
 
 /* ═══ PILL BUTTONS ═══════════════════════════════════════ */
 .pill {
