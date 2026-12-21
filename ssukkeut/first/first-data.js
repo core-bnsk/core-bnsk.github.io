@@ -1,11 +1,12 @@
-/* BNSK LABS — /ssukkeut/first/ 「새해 첫 문제」 문항 데이터
-   원문: core-bnsk/ssukkeut master(97f89a2) 공개 버전 데이터에서 그대로 옮겼다.
-   - 운전면허: apps/ssukkeut-driver/app/src/data/driver-license.json questions[0] (dl-001 · contentRevision 0.3.0)
-   - 컴활 2급: apps/ssukkeut-com2/app/src/data/com2-100.json questions[0] (com-001 · contentRevision com2-content-1)
-   문항·보기·정답·해설(summary·trap·mnemonic)은 한 글자도 바꾸지 않는다.
-   예외: 2026-12-21 전수점검(다니엘) 반영 — com2 trap 문구를 정확한 CPU 구성 설명으로 교체했다.
+/* BNSK LABS — /ssukkeut/first/ 「새해 첫 문제」 문항 데이터 — 쓱끝 20종
+   원문: core-bnsk/ssukkeut master(97f89a2) 공개 버전 데이터의 각 앱 questions[0]을 그대로 옮겼다.
+   - 시험별 원문 파일: apps/ssukkeut-<slug>/app/src/data/<slug>-100.json (운전면허만 driver-license.json)
+   - 문항·보기·정답·해설(summary·trap·mnemonic)은 한 글자도 바꾸지 않는다.
+   - 선택지 수는 원문 그대로다: 4지 17종, 5지 3종(공인중개사 1차·KBS한국어·한국사).
+   - 예외 1: 2026-12-21 전수점검(다니엘) 반영 — com2 trap 문구를 정확한 CPU 구성 설명으로 교체한 라이브 문구를 유지했다.
+   - 예외 2: history-adv basis(기준 한 줄)는 meta.basisLabel 끝절 한 단어가 금지어 게이트에 걸려 마지막 절만 덜어 냈다(문항·해설 아님).
    공식 토스 공유 링크는 /ssukkeut/index.html 의 .exam-go 링크를 그대로 쓴다.
-   수정할 때는 build_first_data.py를 고쳐 다시 만들고 원문 대조를 통과시킨다. */
+   수정할 때는 work/ssukkeut-first-20/build_first_data.py를 고쳐 다시 만들고 원문 대조를 통과시킨다. */
 window.SSUKKEUT_FIRST_DATA = {
   "driver": {
     "id": "driver",
@@ -52,5 +53,422 @@ window.SSUKKEUT_FIRST_DATA = {
     "contentRevision": "com2-content-1",
     "shareUrl": "https://tossminiapp.com/s/xLme1iW",
     "webUrl": "https://bnsklabs.com/ssukkeut/first/?exam=com2"
+  },
+  "sqld": {
+    "id": "sqld",
+    "name": "SQLD",
+    "cardName": "쓱끝 SQLD",
+    "exam": "SQL 개발자(SQLD)",
+    "questionId": "q001",
+    "category": "데이터 모델링의 이해",
+    "question": "데이터 모델링의 세 가지 특징으로 옳은 것은?",
+    "options": [
+      "정규화, 반정규화, 최적화",
+      "집계, 요약, 압축",
+      "입력, 처리, 출력",
+      "추상화, 단순화, 명확화"
+    ],
+    "answerIndex": 3,
+    "summary": "데이터 모델링은 현실 업무를 목적에 맞게 추상화하고, 복잡함을 단순화하며, 누구나 같게 읽히도록 명확화해 데이터 구조로 표현한다.",
+    "trap": "정규화·반정규화는 모델을 다듬는 설계 기법이지 모델링의 세 가지 특징이 아니다.",
+    "mnemonic": "'추·단·명' — 추상화, 단순화, 명확화.",
+    "basis": "자체 학습 100문항 · SQLD(2024 개정 기준)",
+    "contentRevision": "sqld-content-1",
+    "shareUrl": "https://tossminiapp.com/s/HJnCJzka",
+    "webUrl": "https://bnsklabs.com/ssukkeut/first/?exam=sqld"
+  },
+  "com1": {
+    "id": "com1",
+    "name": "컴활 1급",
+    "cardName": "쓱끝 컴활 1급",
+    "exam": "컴퓨터활용능력 1급 필기",
+    "questionId": "cg-001",
+    "category": "컴퓨터 일반",
+    "question": "Windows 11에서 작업 관리자를 바로 여는 단축키는?",
+    "options": [
+      "Win+Shift+S",
+      "Alt+Print Screen",
+      "Ctrl+Shift+Esc",
+      "Ctrl+Alt+Delete"
+    ],
+    "answerIndex": 2,
+    "summary": "작업 관리자는 Ctrl+Shift+Esc로 곧바로 연다. 실행 중인 앱과 프로세스를 확인하고 강제로 끝낼 때 쓴다.",
+    "trap": "Ctrl+Alt+Delete는 잠금·로그아웃 등이 모인 보안 옵션 화면을 열고, 그 화면에서 작업 관리자를 고를 수는 있다. Win+Shift+S는 화면 캡처 도구다.",
+    "mnemonic": "작업 관리자 = Ctrl+Shift+Esc.",
+    "basis": "자체 학습 100문항 · Excel·Access 2021 · 2027년 1월 1일 적용 개정 대비",
+    "contentRevision": "com1-content-2",
+    "shareUrl": "https://tossminiapp.com/s/RI3LgDkA",
+    "webUrl": "https://bnsklabs.com/ssukkeut/first/?exam=com1"
+  },
+  "eip": {
+    "id": "eip",
+    "name": "정보처리기사",
+    "cardName": "쓱끝 정보처리기사",
+    "exam": "정보처리기사 필기",
+    "questionId": "eip-001",
+    "category": "소프트웨어 설계",
+    "question": "플랫폼 성능 분석에서 요청부터 응답 완료까지 걸린 전체 시간은?",
+    "options": [
+      "자원 사용률",
+      "응답시간",
+      "처리량",
+      "경과시간"
+    ],
+    "answerIndex": 3,
+    "summary": "경과시간(Turn Around Time)은 요청을 보낸 뒤 결과를 받을 때까지 걸린 전체 시간이다.",
+    "trap": "응답시간은 요청 후 첫 응답까지의 시간이라 전체 시간과 다르다.",
+    "mnemonic": "전체는 경과, 첫 응답은 응답.",
+    "basis": "자체 100문항 · 2026년 출제기준 5과목",
+    "contentRevision": "eip-3",
+    "shareUrl": "https://tossminiapp.com/s/ZHGHPQke",
+    "webUrl": "https://bnsklabs.com/ssukkeut/first/?exam=eip"
+  },
+  "adsp": {
+    "id": "adsp",
+    "name": "ADsP",
+    "cardName": "쓱끝 ADsP",
+    "exam": "데이터분석 준전문가(ADsP)",
+    "questionId": "adsp-001",
+    "category": "데이터 이해",
+    "question": "연구자가 인터뷰의 자유응답 원문과 응답자가 표시한 0~10점 만족도 점수를 수집했다. 기록한 형태를 기준으로 둘을 순서대로 분류하면?",
+    "options": [
+      "정성 자료와 정량 자료",
+      "두 자료 모두 정량적이다",
+      "두 자료 모두 정성 자료",
+      "정량 자료와 정성 자료"
+    ],
+    "answerIndex": 0,
+    "summary": "원문은 경험의 내용, 점수는 응답자가 부여한 수치다. 점수의 간격이 동일한지는 별도 가정이다.",
+    "trap": "「두 자료 모두 정량적이다」 문자열 길이를 셀 수 있어도 원문의 관심 대상은 발언 내용이다. 「두 자료 모두 정성 자료」 만족 정도를 점수로 기록한 값은 수치화된 자료다. 「정량 자료와 정성 자료」 원문과 점수의 순서를 뒤집었다.",
+    "mnemonic": "무엇을 기록했는지부터 보자.",
+    "basis": "ADsP 자체 연습문항 · A·B 각 50문항(데이터 이해 10 · 데이터분석 기획 10 · 데이터분석 30)",
+    "contentRevision": "adsp-content-1",
+    "shareUrl": "https://tossminiapp.com/s/laeO6oX6",
+    "webUrl": "https://bnsklabs.com/ssukkeut/first/?exam=adsp"
+  },
+  "elec-eng": {
+    "id": "elec-eng",
+    "name": "전기기사",
+    "cardName": "쓱끝 전기기사",
+    "exam": "전기기사 필기",
+    "questionId": "ee-001",
+    "category": "전기자기학",
+    "question": "진공에서 2 μC과 3 μC의 점전하가 0.3 m 떨어져 있다. 작용하는 힘의 크기는?",
+    "options": [
+      "5.4 N",
+      "0.18 N",
+      "0.054 N",
+      "0.6 N"
+    ],
+    "answerIndex": 3,
+    "summary": "F = 9×10⁹×2×10⁻⁶×3×10⁻⁶/0.3² = 0.054/0.09 = 0.6 N이다.",
+    "trap": "거리의 제곱으로 나누지 않고 0.3으로 한 번만 나누면 0.18 N이 된다.",
+    "mnemonic": "쿨롱 힘은 거리의 제곱에 반비례.",
+    "basis": "자체 100문항 · 2027.1.1 적용 출제기준 5과목",
+    "contentRevision": "elec-eng-1",
+    "shareUrl": "https://tossminiapp.com/s/5BZmjYJx",
+    "webUrl": "https://bnsklabs.com/ssukkeut/first/?exam=elec-eng"
+  },
+  "elec-func": {
+    "id": "elec-func",
+    "name": "전기기능사",
+    "cardName": "쓱끝 전기기능사",
+    "exam": "전기기능사 필기",
+    "questionId": "ef-001",
+    "category": "전기이론",
+    "question": "전기적으로 중성인 물체가 전자를 잃으면 어떤 상태가 되는가?",
+    "options": [
+      "음전하를 띤다",
+      "전자의 질량이 증가한다",
+      "양전하를 띤다",
+      "전하량이 계속 0이다"
+    ],
+    "answerIndex": 2,
+    "summary": "양전하량은 그대로이고 음전하량이 줄어 물체의 순전하가 양수가 된다.",
+    "trap": "전자를 얻은 물체가 음전하를 띤다.",
+    "mnemonic": "전자를 잃으면 플러스.",
+    "basis": "자체 100문항 · 2027.1.1 적용 기준 대비",
+    "contentRevision": "elec-func-1",
+    "shareUrl": "https://tossminiapp.com/s/fRGcEQq6",
+    "webUrl": "https://bnsklabs.com/ssukkeut/first/?exam=elec-func"
+  },
+  "isa": {
+    "id": "isa",
+    "name": "산업안전기사",
+    "cardName": "쓱끝 산업안전기사",
+    "exam": "산업안전기사 필기",
+    "questionId": "ISA-001",
+    "category": "산업재해 예방 및 안전보건교육",
+    "question": "하인리히가 제시한 재해 발생 비율로 옳은 것은?",
+    "options": [
+      "1 : 29 : 300",
+      "1 : 10 : 30",
+      "1 : 10 : 30 : 600",
+      "1 : 29 : 600"
+    ],
+    "answerIndex": 0,
+    "summary": "하인리히는 중상해 1, 경상해 29, 무상해 사고 300의 비율로 보았다.",
+    "trap": "버드는 1 : 10 : 30 : 600이다. 두 비율의 숫자와 순서를 바꿔 내는 것이 대표 함정이다.",
+    "mnemonic": "하인리히는 '하나에 스물아홉, 삼백'으로 외운다.",
+    "basis": "자체 학습 100문항 · 2027 개정 5과목 기준",
+    "contentRevision": "isa-content-1",
+    "shareUrl": "https://tossminiapp.com/s/1tgyO5ix",
+    "webUrl": "https://bnsklabs.com/ssukkeut/first/?exam=isa"
+  },
+  "fire-elec": {
+    "id": "fire-elec",
+    "name": "소방전기",
+    "cardName": "쓱끝 소방전기",
+    "exam": "소방설비기사(전기분야) 필기",
+    "questionId": "fe-001",
+    "category": "소방원론",
+    "question": "연소가 일어나기 위해 동시에 있어야 하는 세 요소로 가장 옳은 것은?",
+    "options": [
+      "가연물, 산소공급원, 점화원",
+      "가연물, 질소, 촉매",
+      "연료, 수분, 정전기",
+      "산소, 이산화탄소, 열에너지"
+    ],
+    "answerIndex": 0,
+    "summary": "연소의 3요소는 가연물(탈 물질), 산소공급원, 점화원이다. 이 가운데 하나를 없애면 연소가 멈추므로 소화의 기본 원리도 여기서 나온다.",
+    "trap": "질소는 불활성 기체라 연소를 돕지 않는다. 수분은 오히려 냉각에 쓰이는 소화 요소이고, 이산화탄소는 산소를 밀어내는 소화약제다. 세 요소를 산소·열·연료로 헷갈리지 않게 기억한다.",
+    "mnemonic": "불은 '탈 것·산소·불씨' 셋이 모일 때 난다.",
+    "basis": "자체 학습 100문항 · 소방설비기사(전기분야) 필기 참고",
+    "contentRevision": "fire-elec-content-1",
+    "shareUrl": "https://tossminiapp.com/s/PCcFjKE7",
+    "webUrl": "https://bnsklabs.com/ssukkeut/first/?exam=fire-elec"
+  },
+  "hazmat": {
+    "id": "hazmat",
+    "name": "위험물기능사",
+    "cardName": "쓱끝 위험물기능사",
+    "exam": "위험물기능사 필기",
+    "questionId": "hz-001",
+    "category": "유별 성상",
+    "question": "제1류 위험물 중 지정수량이 50kg인 품명은?",
+    "options": [
+      "염소산염류",
+      "브로민산염류",
+      "아이오딘산염류",
+      "과망가니즈산염류"
+    ],
+    "answerIndex": 0,
+    "summary": "제1류 중 염소산염류·과염소산염류·아염소산염류·무기과산화물이 50kg, 나머지 염류는 300kg 또는 1,000kg이다.",
+    "trap": "브로민산염류·아이오딘산염류는 300kg이다. 과망가니즈산염류는 현행 별표 1에서 1,000kg이다. 50kg은 산화력이 가장 강한 네 품명에만 적용된다.",
+    "mnemonic": "제1류 50kg은 염소·과염소·아염소·무기과산화물 넷.",
+    "basis": "자체 학습 100문항 · 2025~2029 출제기준 참고",
+    "contentRevision": "hazmat-content-1",
+    "shareUrl": "https://tossminiapp.com/s/l7DP2Q9f",
+    "webUrl": "https://bnsklabs.com/ssukkeut/first/?exam=hazmat"
+  },
+  "forklift": {
+    "id": "forklift",
+    "name": "지게차기능사",
+    "cardName": "쓱끝 지게차기능사",
+    "exam": "지게차운전기능사 필기",
+    "questionId": "fk-001",
+    "category": "장비구조",
+    "question": "디젤기관이 연료를 연소시키는 방식은?",
+    "options": [
+      "전기저항 가열착화",
+      "압축열 자기착화",
+      "촉매 반응착화",
+      "점화플러그 불꽃점화"
+    ],
+    "answerIndex": 1,
+    "summary": "디젤기관은 공기를 높은 압력으로 압축해 생긴 열로 연료를 스스로 점화한다.",
+    "trap": "가솔린기관은 점화플러그의 불꽃으로 점화한다.",
+    "mnemonic": "디젤은 압축, 가솔린은 불꽃.",
+    "basis": "자체 100문항 · 2025~2027 출제기준",
+    "contentRevision": "forklift-1",
+    "shareUrl": "https://tossminiapp.com/s/7OX3AZ1p",
+    "webUrl": "https://bnsklabs.com/ssukkeut/first/?exam=forklift"
+  },
+  "drone": {
+    "id": "drone",
+    "name": "드론",
+    "cardName": "쓱끝 드론",
+    "exam": "초경량비행장치 조종자 학과",
+    "questionId": "dr-001",
+    "category": "항공법규",
+    "question": "항공안전법상 '초경량비행장치'의 정의로 가장 옳은 것은?",
+    "options": [
+      "공기의 반작용으로 뜰 수 있는 장치",
+      "공기의 양력만으로 나는 유인 항공기",
+      "지상에서 원격 조종으로만 움직이는 장치",
+      "활공과 낙하로만 비행하는 장치"
+    ],
+    "answerIndex": 0,
+    "summary": "초경량비행장치는 항공기·경량항공기 외에 공기의 반작용으로 뜰 수 있는 장치 중 자체중량·좌석 수 등 국토교통부령 기준을 충족하는 동력비행장치·행글라이더·패러글라이더·기구류·무인비행장치 등을 말한다.",
+    "trap": "원격 조종만 하는 장치로 한정하면 유인 초경량비행장치를 놓친다. 양력만으로 나는 유인 항공기는 항공기이고, 활공·낙하만 하는 장치는 정의의 일부에 지나지 않는다.",
+    "mnemonic": "초경량은 '항공기·경량항공기 밖, 공기 반작용으로 뜨는 것'.",
+    "basis": "자체 학습 100문항 · 초경량비행장치(1~4종, 4종은 이러닝) 학과 참고",
+    "contentRevision": "drone-content-1",
+    "shareUrl": "https://tossminiapp.com/s/FeC1B10z",
+    "webUrl": "https://bnsklabs.com/ssukkeut/first/?exam=drone"
+  },
+  "hansik": {
+    "id": "hansik",
+    "name": "한식조리기능사",
+    "cardName": "쓱끝 한식조리기능사",
+    "exam": "한식조리기능사 필기",
+    "questionId": "hs-001",
+    "category": "위생·안전",
+    "question": "조리 종사자가 화장실을 다녀온 뒤 가장 먼저 할 일은?",
+    "options": [
+      "장갑을 끼고 조리한다",
+      "비누로 손을 씻는다",
+      "물로만 손을 헹군다",
+      "앞치마만 갈아입는다"
+    ],
+    "answerIndex": 1,
+    "summary": "손은 비누와 흐르는 물로 씻어야 하며, 물로만 헹구거나 장갑 착용으로 대신할 수 없다.",
+    "trap": "장갑은 손 씻기를 대신하지 못한다.",
+    "mnemonic": "화장실 뒤엔 비누로 손 씻기.",
+    "basis": "자체 100문항 · 2026~2028 출제기준",
+    "contentRevision": "hansik-3",
+    "shareUrl": "https://tossminiapp.com/s/bVpzqwV5",
+    "webUrl": "https://bnsklabs.com/ssukkeut/first/?exam=hansik"
+  },
+  "baking": {
+    "id": "baking",
+    "name": "제과·제빵기능사",
+    "cardName": "쓱끝 제과·제빵기능사",
+    "exam": "제과·제빵기능사 필기",
+    "questionId": "bk-a-mat-001",
+    "category": "재료·영양",
+    "question": "제과용 박력분의 단백질 함량 범위로 가장 알맞은 것은?",
+    "options": [
+      "11~13%",
+      "13~15%",
+      "7~9%",
+      "9~11%"
+    ],
+    "answerIndex": 2,
+    "summary": "박력분은 단백질이 7~9%로 적어 글루텐이 덜 형성되고, 케이크·쿠키처럼 부드럽고 바삭한 제품에 쓴다.",
+    "trap": "9~11%는 중력분, 11~13%는 강력분의 범위다. 13~15%는 어느 제분 표준에도 없는 값이다.",
+    "mnemonic": "박력 7~9, 중력 9~11, 강력 11~13.",
+    "basis": "자체 학습 100문항 · 제과 50(A세트) · 제빵 50(B세트) · 2026~2027 출제기준 참고",
+    "contentRevision": "baking-content-2",
+    "shareUrl": "https://tossminiapp.com/s/VhLNo5Lr",
+    "webUrl": "https://bnsklabs.com/ssukkeut/first/?exam=baking"
+  },
+  "hair": {
+    "id": "hair",
+    "name": "미용사·일반",
+    "cardName": "쓱끝 미용사·일반",
+    "exam": "미용사(일반) 필기",
+    "questionId": "hr-001",
+    "category": "미용 이론",
+    "question": "미용에 대한 설명으로 가장 옳은 것은?",
+    "options": [
+      "수술로 얼굴형을 바꾸는 일이다",
+      "청결과 위생을 바탕으로 아름다움을 표현한다",
+      "의약품을 써서 피부 질환을 치료하는 일이다",
+      "질병을 치료해 건강을 되찾게 해 주는 일이다"
+    ],
+    "answerIndex": 1,
+    "summary": "미용은 인체를 청결·위생적으로 관리하고 아름다움을 표현해 정서적 만족을 주는 일이다. 치료와 수술은 의료의 영역이다.",
+    "trap": "미용은 치료가 아니라 관리·표현이다.",
+    "mnemonic": "미용은 청결 위에 아름다움.",
+    "basis": "자체 100문항 · 2022~2026 출제기준",
+    "contentRevision": "hair-2",
+    "shareUrl": "https://tossminiapp.com/s/1d8Xfa5B",
+    "webUrl": "https://bnsklabs.com/ssukkeut/first/?exam=hair"
+  },
+  "sports2": {
+    "id": "sports2",
+    "name": "생체2급",
+    "cardName": "쓱끝 생체2급",
+    "exam": "2급 생활스포츠지도사 일반 필기",
+    "questionId": "sp2-001",
+    "category": "스포츠심리학",
+    "question": "달리기는 그다지 즐겁지 않지만 지구력이 내 생활에 중요하다고 판단해 꾸준히 뛴다. 가장 가까운 동기 조절은?",
+    "options": [
+      "의무감에 의한 내사 조절",
+      "활동 자체의 즐거움에 따른 내적동기",
+      "가치 확인에 따른 조절",
+      "외적 조절"
+    ],
+    "answerIndex": 2,
+    "summary": "행동의 가치를 스스로 인정해 선택한 확인 조절이다.",
+    "trap": "상·벌, 죄책감, 활동 자체의 즐거움 중 어느 것도 출발 이유가 아니다.",
+    "mnemonic": "가치를 인정한 것과 자체를 즐긴 것을 나눈다.",
+    "basis": "5과목 각 20문항 · 자체 제작",
+    "contentRevision": "sports2-content-1",
+    "shareUrl": "https://tossminiapp.com/s/F3nJ3WqC",
+    "webUrl": "https://bnsklabs.com/ssukkeut/first/?exam=sports2"
+  },
+  "kbs-korean": {
+    "id": "kbs-korean",
+    "name": "KBS한국어",
+    "cardName": "쓱끝 KBS한국어",
+    "exam": "KBS한국어능력시험 지필",
+    "questionId": "kb-001",
+    "category": "어휘",
+    "question": "'미쁘다'의 뜻으로 옳은 것은?",
+    "options": [
+      "믿음직하다",
+      "애틋하다",
+      "야무지다",
+      "어수룩하다",
+      "서먹서먹하다"
+    ],
+    "answerIndex": 0,
+    "summary": "'미쁘다'는 사람이나 말이 믿음성이 있어 미덥다는 뜻의 고유어다.",
+    "trap": "'애틋하다'는 사랑하는 마음이 간절하다는 뜻이고, '야무지다'는 성질이나 행동이 빈틈없고 꼼꼼하다는 뜻이다. '어수룩하다'는 헐렁하고 허술하다는 뜻이며, '서먹서먹하다'는 어색하고 낯설다는 뜻이므로 '미쁘다'와는 거리가 있다.",
+    "mnemonic": "미쁘다 = 미더운 사람, 곧 믿음직.",
+    "basis": "자체 학습 100문항 · 듣기 15문항 제외(어휘·어법·국어문화·읽기) 참고",
+    "contentRevision": "kbs-korean-content-1",
+    "shareUrl": "https://tossminiapp.com/s/pa3HWV0D",
+    "webUrl": "https://bnsklabs.com/ssukkeut/first/?exam=kbs-korean"
+  },
+  "realtor-1": {
+    "id": "realtor-1",
+    "name": "공인중개사 1차",
+    "cardName": "쓱끝 공인중개사 1차",
+    "exam": "공인중개사 제1차 시험",
+    "questionId": "rl-001",
+    "category": "부동산학개론",
+    "question": "부동산의 특성에 대한 설명으로 옳은 것은?",
+    "options": [
+      "용도 변경이 자유로워 대체성이 높다",
+      "위치가 고정되어 있어 국지적 시장을 이룬다",
+      "표준화가 쉬워 시장 정보가 완전하게 공개된다",
+      "내구성이 없어 감가상각이 빨리 진행된다",
+      "공급을 쉽게 늘릴 수 있어 가격이 안정적이다"
+    ],
+    "answerIndex": 1,
+    "summary": "부동산은 위치가 고정되어 있어(부동성) 수요와 공급이 국지적으로 형성된다. 토지 공급은 제한적이고 용도 전환에 비용이 들어 대체성이 낮으며, 건물은 내구재라 감가상각이 천천히 진행된다.",
+    "trap": "토지는 용도가 다양하지만 용도 전환에는 비용과 시간이 많이 들어 대체성이 낮다. 공급은 쉽게 늘릴 수 없고(부증성), 건물은 내구성이 있으며, 부동산은 개별성이 있어 표준화가 어렵다.",
+    "mnemonic": "부동산 = 부동성·부증성·개별성·내구성, 국지적 시장.",
+    "basis": "자체 100문항 · 공인중개사 1차 2과목(5지) · 기준 법령 2026-12-19 확인",
+    "contentRevision": "realtor-1-content-1",
+    "shareUrl": "https://tossminiapp.com/s/hMhWtS0p",
+    "webUrl": "https://bnsklabs.com/ssukkeut/first/?exam=realtor-1"
+  },
+  "history-adv": {
+    "id": "history-adv",
+    "name": "한국사",
+    "cardName": "쓱끝 한국사",
+    "exam": "한국사능력검정시험 심화",
+    "questionId": "hs-001",
+    "category": "선사·고대",
+    "question": "발해의 통치 제도에 대한 설명으로 옳은 것은?",
+    "options": [
+      "2성 6부와 9주 5소경의 제도를 갖추었다",
+      "3성 6부와 5경 15부 62주를 두었다",
+      "22담로를 두어 왕족을 파견했다",
+      "10정을 지방 군사 조직으로 두었다",
+      "골품제에 따라 관등을 제한했다"
+    ],
+    "answerIndex": 1,
+    "summary": "발해는 3성 6부의 중앙 관제와 5경 15부 62주로 이뤄진 지방 제도, 10위의 군사 조직을 갖추고 독자적 연호를 썼다. 유학 교육은 주자감에서 맡았다.",
+    "trap": "2성 6부는 고려, 9주 5소경과 10정은 통일 신라의 제도다. 골품제는 신라 것이고, 22담로는 백제 무령왕의 지방 통치 조직이다.",
+    "mnemonic": "발해 3성 6부·5경 15부 62주 / 신라 9주 5소경.",
+    "basis": "자체 창작 100문항 · 한능검 심화 5지 50문항",
+    "contentRevision": "history-adv-content-1",
+    "shareUrl": "https://tossminiapp.com/s/LxZI2WD2",
+    "webUrl": "https://bnsklabs.com/ssukkeut/first/?exam=history-adv"
   }
 };

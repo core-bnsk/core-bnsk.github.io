@@ -1,10 +1,13 @@
-/* BNSK LABS — /ssukkeut/first/ 「새해 첫 문제」
+/* BNSK LABS — /ssukkeut/first/ 「새해 첫 문제」 — 쓱끝 20종
    0원 · 전부 브라우저 안에서 끝나는 정적 페이지.
-   - 문항 데이터는 first-data.js (core-bnsk/ssukkeut 공개 버전 데이터에서 한 글자도 바꾸지 않고 옮겼다).
+   - 문항 데이터는 first-data.js (core-bnsk/ssukkeut 공개 버전 데이터의 각 앱 questions[0]을 한 글자도 바꾸지 않고 옮겼다).
+   - 시험별 첫 문항은 4지 17종 · 5지 3종(공인중개사 1차·KBS한국어·한국사) 원문 그대로다.
    - 정답·해설은 이 웹페이지에서만 보여 주고, 카드(1080×1350)와 공유 문구에는
      정답을 싣지 않는다.
    - 바깥으로 나가는 링크는 그 시험의 쓱끝 공식 토스 공유 링크(단방향 유입)뿐이다.
-   - ?exam=driver|com2 로 같은 시험의 같은 문항을 바로 연다. 시험을 바꾸면 주소도 바뀐다.
+   - ?exam=<slug> (20종: driver·com2·sqld·com1·eip·adsp·elec-eng·elec-func·isa·fire-elec·
+     hazmat·forklift·drone·hansik·baking·hair·sports2·kbs-korean·realtor-1·history-adv)로
+     그 시험의 첫 문항을 바로 연다. 시험을 바꾸면 주소·제목도 바뀐다.
    - 서버 요청 0 · 입력값 없음. GA4에는 시험 id·고른 보기 번호·정답 여부·버튼 사용만
      보낸다. 토스 이동 클릭(ssukkeut_first_toss_click)은 assets/ga4-events.js가 보낸다. */
 (() => {
@@ -12,8 +15,8 @@
 
   const DATA = window.SSUKKEUT_FIRST_DATA;
   if (!DATA) return;
-  const ORDER = ["driver", "com2"];
-  const byId = (id) => (ORDER.includes(id) ? DATA[id] : DATA.driver);
+  const ORDER = Object.keys(DATA);
+  const byId = (id) => (id && DATA[id] ? DATA[id] : DATA[ORDER[0]]);
 
   const switchEl = document.getElementById("exam-switch");
   const qCategory = document.getElementById("q-category");
@@ -36,6 +39,7 @@
   const shareBody = document.getElementById("share-body");
   const tossLink = document.getElementById("first-toss");
   const firstStatus = document.getElementById("first-status");
+  const h1Exam = document.getElementById("h1-exam");
 
   if (!switchEl || !qOptions || !canvas) return;
 
@@ -54,12 +58,13 @@
   const HINT_PICKED = "다른 보기를 누르면 답을 바꿀 수 있습니다. 정답 보기를 누르면 해설이 펼쳐집니다.";
   const HINT_REVEALED = "다시 풀기를 누르면 처음 상태로 돌아갑니다.";
 
-  const state = { exam: "driver", picked: null, revealed: false };
+  const state = { exam: ORDER[0], picked: null, revealed: false };
+  let examChosen = false;
 
   try {
     const param = new URLSearchParams(window.location.search).get("exam");
-    if (param && ORDER.includes(param)) state.exam = param;
-  } catch (err) { /* 주소를 읽지 못하면 운전면허로 시작 */ }
+    if (param && ORDER.includes(param)) { state.exam = param; examChosen = true; }
+  } catch (err) { /* 주소를 읽지 못하면 첫 시험(운전면허)으로 시작 */ }
 
   /* ═══ GA4 계측 ═══════════════════════════════════════════════
      공용 assets/ga4-events.js의 bnskGa.track으로 이벤트를 보낸다.
@@ -192,35 +197,42 @@
     ctx.restore();
 
     const nameX = pad + iconBox + 30;
+    const nameMax = right - nameX;
     ctx.textAlign = "left";
-    setFont(700, 42);
     ctx.fillStyle = INK;
+    let nameSize = 42;
+    setFont(700, nameSize);
+    while (nameSize > 28 && ctx.measureText(exam.name).width > nameMax) { nameSize -= 2; setFont(700, nameSize); }
     ctx.fillText(exam.name, nameX, iconY + 48);
-    setFont(500, 25);
     ctx.fillStyle = MUTED;
+    let subSize = 25;
+    setFont(500, subSize);
+    while (subSize > 18 && ctx.measureText(exam.exam).width > nameMax) { subSize -= 1; setFont(500, subSize); }
     ctx.fillText(exam.exam, nameX, iconY + 90);
 
     /* 문제 — 정답·해설은 싣지 않는다 */
-    let qSize = 58;
+    let qSize = 36;
     let qLines = [];
-    for (const size of [58, 54, 50, 46, 42]) {
+    for (const size of [58, 54, 50, 46, 42, 38, 36]) {
       setFont(700, size);
       const lines = balancedLines(exam.question, maxWidth);
-      if (lines.length <= 2) { qSize = size; qLines = lines; break; }
-      qSize = size; qLines = lines;
+      qSize = size;
+      qLines = lines;
+      if (lines.length <= (size >= 46 ? 2 : 3)) break;
     }
     setFont(700, qSize);
     ctx.fillStyle = INK;
     const qLineH = qSize * 1.32;
-    const qFirst = 470;
+    const qFirst = 462;
     qLines.forEach((line, i) => {
       ctx.fillText(line, pad, qFirst + i * qLineH);
     });
 
-    /* 보기 — 4지선다, 정답 표시 없음 */
-    const optionsTop = Math.max(636, qFirst + (qLines.length - 1) * qLineH + 86);
-    const optH = 84;
-    const optGap = 14;
+    /* 보기 — 원문 그대로(4지·5지), 정답 표시 없음 */
+    const optionCount = exam.options.length;
+    const optionsTop = Math.max(630, qFirst + (qLines.length - 1) * qLineH + 78);
+    const optH = optionCount >= 5 ? 74 : 84;
+    const optGap = optionCount >= 5 ? 10 : 14;
     let optSize = 34;
     for (const text of exam.options) {
       let s = 34;
@@ -234,7 +246,7 @@
     exam.options.forEach((text, i) => {
       const y = optionsTop + i * (optH + optGap);
       ctx.fillStyle = "#F5F5F7";
-      roundRect(pad, y, right - pad, optH, 24);
+      roundRect(pad, y, right - pad, optH, 22);
       ctx.fill();
 
       ctx.textAlign = "left";
@@ -244,7 +256,7 @@
 
       setFont(500, optSize);
       ctx.fillStyle = INK;
-      ctx.fillText(text, pad + 76, y + optH / 2 + 12);
+      ctx.fillText(text, pad + 76, y + optH / 2 + optSize * 0.36);
     });
 
     /* 하단 — 역할 분리 문구 + 같은 문항을 다시 여는 웹 주소 */
@@ -253,10 +265,15 @@
     setFont(600, 32);
     ctx.fillStyle = INK;
     ctx.fillText("정답·해설은 웹의 '새해 첫 문제'에서.", pad, 1194);
-    ctx.fillText(`토스에서는 쓱끝 ${exam.name} 문제를 더 풀어 보세요.`, pad, 1248);
-    setFont(500, 25);
+    const foot = `토스에서는 쓱끝 ${exam.name} 문제를 더 풀어 보세요.`;
+    let footSize = 32;
+    while (footSize > 24 && ctx.measureText(foot).width > maxWidth) { footSize -= 2; setFont(600, footSize); }
+    ctx.fillText(foot, pad, 1248);
     ctx.fillStyle = BLUE;
-    ctx.fillText(`bnsklabs.com/ssukkeut/first/?exam=${exam.id}`, pad, 1306);
+    const url = `bnsklabs.com/ssukkeut/first/?exam=${exam.id}`;
+    let urlSize = 25;
+    while (urlSize > 19 && ctx.measureText(url).width > maxWidth) { urlSize -= 1; setFont(500, urlSize); }
+    ctx.fillText(url, pad, 1306);
   };
 
   let raf = 0;
@@ -333,6 +350,22 @@
 
   const announce = (msg) => { if (firstStatus) firstStatus.textContent = msg; };
 
+  const setMeta = (selector, text) => {
+    document.querySelectorAll(selector).forEach((el) => el.setAttribute("content", text));
+  };
+  const syncHead = () => {
+    if (!examChosen) return;
+    const exam = byId(state.exam);
+    const title = `2027 새해 첫 문제: 쓱끝 ${exam.name} 연습 문제 하나 · BNSK LABS`;
+    const desc = `2027년은 이 한 문제로 시작. 쓱끝 ${exam.name}(${exam.exam}) 첫 문제와 정답·해설을 보고, 정답이 없는 새해 카드(1080×1350)와 공유 문구를 만들 수 있습니다.`;
+    document.title = title;
+    setMeta('meta[name="description"]', desc);
+    setMeta('meta[property="og:title"]', title);
+    setMeta('meta[property="og:description"]', desc);
+    setMeta('meta[name="twitter:title"]', title);
+    setMeta('meta[name="twitter:description"]', desc);
+  };
+
   const syncMeta = () => {
     const exam = byId(state.exam);
     document.querySelectorAll(".first-exam").forEach((btn) => {
@@ -345,6 +378,8 @@
     qExamName.textContent = exam.name;
     qTitle.textContent = exam.question;
     basisText.textContent = exam.basis;
+    if (h1Exam) h1Exam.textContent = exam.name;
+    syncHead();
 
     if (shareBody) shareBody.textContent = shareText();
     if (tossLink) {
@@ -420,6 +455,7 @@
     state.exam = id;
     state.picked = null;
     state.revealed = false;
+    examChosen = true;
     revealBtn.textContent = "정답 보기";
     revealBtn.classList.add("pill-primary");
     revealBtn.classList.remove("pill-ghost");
@@ -457,7 +493,7 @@
   /* ═══ 2. 보기 고르기 ═══════════════════════════════════════ */
   const selectOption = (index, focus) => {
     if (state.revealed) return;
-    if (index < 0 || index > 3) return;
+    if (index < 0 || index >= byId(state.exam).options.length) return;
     state.picked = index;
     render();
     announce(`${index + 1}번 보기를 골랐습니다.`);
