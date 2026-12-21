@@ -6,9 +6,12 @@
        /ssukkeut/ .exam-go · .quick-pill(data-exam) · /ssukkeut/schedule/ .sched-go · /ssukkeut/cheer/ #exam-link
    - ssukkeut_entry_click : 쓱끝 밖(메인)에서 /ssukkeut/… 로 들어가는 클릭
        (placement: header|footer|banner|content, link_url, link_text, page_path)
+   - ssukkeut_first_toss_click : /ssukkeut/first/ 「새해 첫 문제」에서 그 시험의 토스
+       '문제 더 풀기' 링크 클릭 (exam_id, page_path) — a[data-first-toss]
    - ssukkeut_cheer_generate / _copy / _download : cheer.js 안에서 직접 보낸다.
+   - ssukkeut_first_exam / _answer / _download / _copy : first.js 안에서 직접 보낸다.
 
-   사용자가 적은 문구·이름 같은 입력값은 보내지 않는다(시험 id·위치·길이만).
+   사용자가 적은 문구·이름 같은 입력값은 보내지 않는다(시험 id·위치·길이, 고른 보기 번호·정답 여부만).
    gtag가 없으면(차단·미설치) 조용히 무시하고 화면 동작에는 관여하지 않는다. */
 (function () {
   "use strict";
@@ -59,6 +62,17 @@
       var t = ev.target;
       var a = t && t.closest ? t.closest("a[href]") : null;
       if (!a) return;
+
+      /* 0) /ssukkeut/first/ 새해 첫 문제 — 시험별 토스 이동 클릭.
+         data-exam과 겹치지 않게 data-first-toss만 따로 읽고 여기서 끝낸다. */
+      var firstToss = a.getAttribute("data-first-toss");
+      if (firstToss) {
+        api.track("ssukkeut_first_toss_click", {
+          exam_id: firstToss,
+          page_path: pagePath()
+        });
+        return;
+      }
 
       /* 1) 쓱끝 시험 풀어보기 클릭 (토스 미니앱으로 이동) */
       var examId = examIdOf(a);
