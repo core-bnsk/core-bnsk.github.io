@@ -385,12 +385,13 @@ a:focus-visible, summary:focus-visible {
   text-wrap: balance;
 }
 
-/* ═══ 시험 전날 한 줄 — 응원 카드 진입 배너 ═══════════════
-   시험 목록 아래 조용한 1줄 링크. 새 CTA 버튼을 늘리지 않고
-   문장 끝의 파란 제목("시험 전날 한 줄")이 목적지를 가리킨다. */
+/* ═══ 아래 진입 링크 — 시험 전날 한 줄 · 새해 첫 문제 ══════
+   시험 목록 아래 조용한 링크 두 개. 새 CTA 버튼을 늘리지 않고
+   문장 끝의 파란 제목("시험 전날 한 줄"·"새해 첫 문제")이 목적지를 가리킨다.
+   데스크톱에서는 나란히, 좁은 화면에서는 한 줄씩 세로로 쌓인다. */
 .cheer-entry {
   margin-top: clamp(28px, 3.4vw, 44px);
-  display: flex; justify-content: center;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 12px;
 }
 .cheer-entry-link {
   display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center;
@@ -625,6 +626,7 @@ a:focus-visible, summary:focus-visible {
   .foot-legal { flex-direction: column; align-items: center; gap: 2px; }
   .foot-legal span + span::before { content: none; }
   .foot-privacy { text-align: center; }
+  .cheer-entry { flex-direction: column; align-items: stretch; }
   .cheer-entry-link { padding: 13px 22px; }
 }
 
