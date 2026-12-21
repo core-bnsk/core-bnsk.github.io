@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   BNSK LABS — /ssukkeut/first/ 「새해 첫 문제」
+   BNSK LABS — /ssukkeut/first/ 「첫 장, 쓱.」
    ../ssukkeut.css 의 토큰·헤더·알약·섹션·푸터·리빌을 그대로 쓰고,
    이 페이지에서만 필요한 문제 카드·미리보기만 얹는다.
    Apple 벤토 톤 — 화이트 카드, 라이트 그레이 서피스, 알약 버튼.
@@ -11,7 +11,7 @@
 .first-hero .h1-tail { white-space: nowrap; }
 .first-hero .hero-note { max-width: 54ch; margin-left: auto; margin-right: auto; }
 
-/* ═══ 새해 첫 문제 — 라이트 그레이 밴드 + 2열 ══════════════ */
+/* ═══ 첫 장, 쓱. — 라이트 그레이 밴드 + 2열 ══════════════ */
 .first { background: var(--surface); }
 .first .sec-head { margin-bottom: clamp(28px, 3.6vw, 44px); }
 

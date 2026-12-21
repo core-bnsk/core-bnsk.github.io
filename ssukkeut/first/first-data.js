@@ -1,4 +1,4 @@
-/* BNSK LABS — /ssukkeut/first/ 「새해 첫 문제」 문항 데이터 — 쓱끝 20종
+/* BNSK LABS — /ssukkeut/first/ 「첫 장, 쓱.」 문항 데이터 — 쓱끝 20종
    원문: core-bnsk/ssukkeut master(97f89a2) 공개 버전 데이터의 각 앱 questions[0]을 그대로 옮겼다.
    - 시험별 원문 파일: apps/ssukkeut-<slug>/app/src/data/<slug>-100.json (운전면허만 driver-license.json)
    - 문항·보기·정답·해설(summary·trap·mnemonic)은 한 글자도 바꾸지 않는다.

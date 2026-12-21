@@ -1,4 +1,4 @@
-/* BNSK LABS — /ssukkeut/first/ 「새해 첫 문제」 — 쓱끝 20종
+/* BNSK LABS — /ssukkeut/first/ 「첫 장, 쓱.」 — 쓱끝 20종
    0원 · 전부 브라우저 안에서 끝나는 정적 페이지.
    - 문항 데이터는 first-data.js (core-bnsk/ssukkeut 공개 버전 데이터의 각 앱 questions[0]을 한 글자도 바꾸지 않고 옮겼다).
    - 시험별 첫 문항은 4지 17종 · 5지 3종(공인중개사 1차·KBS한국어·한국사) 원문 그대로다.
@@ -167,7 +167,7 @@
     ctx.fillRect(0, 0, W, H);
     ctx.textBaseline = "alphabetic";
 
-    /* 상단 — 브랜드 + 새해 첫 문제 */
+    /* 상단 — 브랜드 + 첫 장, 쓱. */
     ctx.textAlign = "left";
     setFont(700, 32);
     ctx.fillStyle = INK;
@@ -175,7 +175,7 @@
     const brandW = ctx.measureText("쓱끝").width;
     setFont(500, 30);
     ctx.fillStyle = SUBTLE;
-    ctx.fillText("2027 새해 첫 문제", pad + brandW + 22, 118);
+    ctx.fillText("첫 장, 쓱.", pad + brandW + 22, 118);
     hairline(pad, 168, right);
 
     /* 시험 — 아이콘 + 이름 + 기준 */
@@ -264,7 +264,7 @@
     ctx.textAlign = "left";
     setFont(600, 32);
     ctx.fillStyle = INK;
-    ctx.fillText("정답·해설은 웹의 '새해 첫 문제'에서.", pad, 1194);
+    ctx.fillText("정답·해설은 웹의 '첫 장, 쓱.'에서.", pad, 1194);
     const foot = `토스에서는 쓱끝 ${exam.name} 문제를 더 풀어 보세요.`;
     let footSize = 32;
     while (footSize > 24 && ctx.measureText(foot).width > maxWidth) { footSize -= 2; setFont(600, footSize); }
@@ -287,12 +287,12 @@
     const exam = byId(state.exam);
     const opts = exam.options.map((o, i) => `${i + 1}. ${o}`);
     return [
-      `새해 첫 문제 — ${exam.cardName}`,
+      `첫 장, 쓱. — ${exam.cardName}`,
       "",
       exam.question,
       ...opts,
       "",
-      "정답·해설은 웹의 '새해 첫 문제'에서.",
+      "정답·해설은 웹의 '첫 장, 쓱.'에서.",
       exam.webUrl,
       "",
       `토스에서는 쓱끝 ${exam.name} 문제를 더 풀어 보세요.`,
@@ -356,8 +356,8 @@
   const syncHead = () => {
     if (!examChosen) return;
     const exam = byId(state.exam);
-    const title = `2027 새해 첫 문제: 쓱끝 ${exam.name} 연습 문제 하나 · BNSK LABS`;
-    const desc = `2027년은 이 한 문제로 시작. 쓱끝 ${exam.name}(${exam.exam}) 첫 문제와 정답·해설을 보고, 정답이 없는 새해 카드(1080×1350)와 공유 문구를 만들 수 있습니다.`;
+    const title = `첫 장, 쓱. · 2027 ${exam.name} 1번 문제 · BNSK LABS`;
+    const desc = `2027년 첫 시험, 첫 장은 이 한 문제로 시작. 쓱끝 ${exam.name}(${exam.exam}) 1번 문제와 정답·해설을 보고, 정답이 없는 첫 장 카드(1080×1350)와 공유 문구를 만들 수 있습니다.`;
     document.title = title;
     setMeta('meta[name="description"]', desc);
     setMeta('meta[property="og:title"]', title);
@@ -388,7 +388,7 @@
       tossLink.setAttribute("aria-label", `토스에서 쓱끝 ${exam.name} 문제 더 풀기`);
       tossLink.innerHTML = `토스에서 쓱끝 ${exam.name} 문제 더 풀기 <span class="arrow" aria-hidden="true">→</span>`;
     }
-    canvas.setAttribute("aria-label", `${exam.name} 새해 첫 문제 카드 미리보기`);
+    canvas.setAttribute("aria-label", `${exam.name} 첫 장, 쓱. 카드 미리보기`);
   };
 
   const render = () => {
