@@ -282,6 +282,32 @@
     raf = requestAnimationFrame(() => { raf = 0; draw(); });
   };
 
+  /* ═══ 글꼴 — 카드에 쓰는 글자 조각을 다 받은 뒤 그린다 ═══════════
+     Pretendard Variable은 동적 서브셋(unicode-range)이라 '옳' 같은 글자의 woff2 조각은
+     그 글자가 화면에 나타날 때 따로 내려받는다. 조각이 오기 전에 canvas에 그리면
+     그 글자만 폴백 글꼴로 찍히고, 조각이 뒤늦게 도착해도 다시 그리지 않으면 그대로 남는다
+     (헤드리스 검증에서 '옳'만 깨져 보인 원인 — 시험을 바꿀 때 scheduleDraw가 먼저 그렸다).
+     → 카드에 실제로 그리는 글자를 넘겨 조각을 기다리고, 도착할 때마다 다시 그린다. */
+  const cardText = (exam) => [
+    "쓱끝", "첫 장, 쓱.", exam.name, exam.exam, exam.question, ...exam.options,
+    "정답·해설은 웹의 '첫 장, 쓱.'에서.",
+    `토스에서는 쓱끝 ${exam.name} 문제를 더 풀어 보세요.`,
+    `bnsklabs.com/ssukkeut/first/?exam=${exam.id}`
+  ].join(" ");
+
+  const loadCardFonts = (exam) => {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    const text = cardText(exam);
+    return Promise.all(
+      [500, 600, 700].map((weight) => document.fonts.load(`${weight} 58px "Pretendard Variable"`, text))
+    ).then(() => undefined);
+  };
+
+  /* 이 시험의 글자 조각이 다 온 뒤 최신 상태로 다시 그린다 */
+  const whenCardFontsReady = (exam) => loadCardFonts(exam)
+    .then(() => { if (state.exam === exam.id) draw(); })
+    .catch(() => {});
+
   /* ═══ 공유 문구 (정답·해설 없음) ═════════════════════════════ */
   const shareText = () => {
     const exam = byId(state.exam);
@@ -463,6 +489,7 @@
     render();
     syncUrl();
     scheduleDraw();
+    whenCardFontsReady(byId(id));
     track("ssukkeut_first_exam", examBase());
     announce(`${byId(id).name}로 바꿨습니다.`);
     if (focus) {
@@ -592,14 +619,17 @@
         flash(saveBtn, "저장했습니다");
         track("ssukkeut_first_download", examBase());
       };
-      if (canvas.toBlob) {
-        canvas.toBlob((blob) => {
-          if (!blob) { done(canvas.toDataURL("image/png"), false); return; }
-          done(URL.createObjectURL(blob), true);
-        }, "image/png");
-      } else {
-        done(canvas.toDataURL("image/png"), false);
-      }
+      /* 글자 조각이 덜 온 상태로 저장하면 그 글자만 폴백으로 찍히므로 먼저 기다린다 */
+      whenCardFontsReady(exam).then(() => {
+        if (canvas.toBlob) {
+          canvas.toBlob((blob) => {
+            if (!blob) { done(canvas.toDataURL("image/png"), false); return; }
+            done(URL.createObjectURL(blob), true);
+          }, "image/png");
+        } else {
+          done(canvas.toDataURL("image/png"), false);
+        }
+      });
     });
   }
 
@@ -648,18 +678,11 @@
   render();
   draw();
 
-  const redrawOnFonts = () => {
-    if (!document.fonts) { draw(); return; }
-    if (document.fonts.load) {
-      document.fonts.load('700 58px "Pretendard Variable"').then(() => {
-        if (document.fonts.ready) return document.fonts.ready.then(draw).catch(draw);
-        draw();
-      }).catch(draw);
-    } else {
-      draw();
-    }
-  };
-  redrawOnFonts();
+  /* 카드에만 쓰인 글자의 서브셋이 늦게 도착하면 그때 다시 그린다 */
+  if (document.fonts && document.fonts.addEventListener) {
+    document.fonts.addEventListener("loadingdone", scheduleDraw);
+  }
+  whenCardFontsReady(byId(state.exam));
   window.addEventListener("load", draw);
   /* 아이콘·폰트가 늦게 떠도 미리보기가 비지 않도록 한 번 더 */
   window.setTimeout(draw, 1200);
