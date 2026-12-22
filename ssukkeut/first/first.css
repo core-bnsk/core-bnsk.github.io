@@ -6,14 +6,48 @@
    ═══════════════════════════════════════════════════════════ */
 
 /* ═══ HERO — 도구 페이지라 여백을 조금 줄인다 ══════════════ */
-.first-hero { padding-top: clamp(72px, 11vh, 128px); padding-bottom: clamp(56px, 9vh, 104px); }
-.first-hero .hero-title { font-size: clamp(38px, 6.4vw, 80px); }
+.first-page { --pad: clamp(24px, 5vw, 48px); }
+.first-hero { padding-top: clamp(64px, 10vh, 120px); padding-bottom: clamp(56px, 8.5vh, 100px); }
+.first-hero .hero-kicker { font-size: 15px; letter-spacing: 0.01em; }
+.first-hero .hero-title {
+  margin-top: 16px;
+  font-size: clamp(40px, 6.2vw, 78px);
+  line-height: 1.12;
+  text-wrap: balance;
+  word-break: keep-all;
+}
+/* 2줄(파란 시험명)은 1줄보다 한 단계 작게 — 긴 시험명도 390px에서 한 줄에 들어온다 */
+.first-hero .hero-accent {
+  display: block;
+  margin-top: 0.3em;
+  font-size: 0.66em;
+  line-height: 1.22;
+  letter-spacing: -0.04em;
+  word-break: keep-all;
+  text-wrap: balance;
+}
 .first-hero .h1-tail { white-space: nowrap; }
-.first-hero .hero-note { max-width: 54ch; margin-left: auto; margin-right: auto; }
+.first-hero .hero-lede {
+  margin-top: 22px;
+  line-height: 1.6;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+.first-hero .hero-cta { margin-top: 30px; }
+.first-hero .hero-note {
+  max-width: 54ch;
+  margin: 18px auto 0;
+  line-height: 1.55;
+  word-break: keep-all;
+  text-wrap: balance;
+}
 
 /* ═══ 첫 장, 쓱. — 라이트 그레이 밴드 + 2열 ══════════════ */
 .first { background: var(--surface); }
 .first .sec-head { margin-bottom: clamp(28px, 3.6vw, 44px); }
+.first .sec-eyebrow { font-size: 14px; letter-spacing: 0.01em; }
+.first .sec-title { margin-top: 10px; line-height: 1.2; word-break: keep-all; text-wrap: balance; }
+.first .sec-sub { margin-top: 14px; line-height: 1.65; word-break: keep-all; text-wrap: balance; }
 
 .first-grid {
   display: grid;
