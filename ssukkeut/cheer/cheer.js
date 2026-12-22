@@ -281,6 +281,38 @@
     raf = requestAnimationFrame(() => { raf = 0; draw(); });
   };
 
+  /* ═══ 글꼴 — 카드에 쓰는 글자 조각을 다 받은 뒤 그린다 ═══════════
+     Pretendard Variable은 동적 서브셋(unicode-range)이라 '땀'처럼 페이지에 없던 글자의
+     woff2 조각은 그 글자를 입력할 때 따로 내려받는다. 조각이 오기 전에 canvas에 그리면
+     그 글자만 폴백 글꼴로 찍히고, 조각이 뒤늦게 도착해도 다시 그리지 않으면 그대로 남는다.
+     → 카드에 실제로 그리는 글자를 넘겨 조각을 기다리고, 도착하면 다시 그린다. */
+  const cardText = () => {
+    const exam = byId.get(state.exam) || EXAMS[0];
+    const scene = MODES[state.mode] || MODES.before;
+    return [
+      "쓱끝", scene.cardLabel, "쓱끝에서 한 문제씩", exam.name,
+      `TO. ${state.to}에게`, state.line.trim() || PLACEHOLDER,
+      "bnsklabs.com/ssukkeut", `쓱끝 · ${exam.name}`
+    ].join(" ");
+  };
+
+  const loadCardFonts = () => {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    const text = cardText();
+    return Promise.all(
+      [500, 600, 700].map((weight) => document.fonts.load(`${weight} 58px "Pretendard Variable"`, text))
+    ).then(() => undefined);
+  };
+
+  /* 지금 카드의 글자 조각이 다 온 뒤 최신 상태로 다시 그린다 */
+  let fontSeq = 0;
+  const whenCardFontsReady = () => {
+    const seq = ++fontSeq;
+    return loadCardFonts()
+      .then(() => { if (seq === fontSeq) draw(); })
+      .catch(() => {});
+  };
+
   const syncMeta = () => {
     const exam = byId.get(state.exam) || EXAMS[0];
     const scene = MODES[state.mode];
@@ -314,6 +346,7 @@
     }
     syncMeta();
     scheduleDraw();
+    whenCardFontsReady();
   };
 
   const categoryFilter = { value: "all", query: "" };
@@ -425,6 +458,7 @@
     syncModeUrl();
     syncMeta();
     scheduleDraw();
+    whenCardFontsReady();
     if (focus && daySwitch) {
       const el = daySwitch.querySelector(`[data-day="${mode}"]`);
       if (el) el.focus({ preventScroll: true });
@@ -439,6 +473,7 @@
         state.exam = id;
         syncMeta();
         scheduleDraw();
+        whenCardFontsReady();
       }
     });
   });
@@ -453,6 +488,7 @@
     }
     syncMeta();
     scheduleDraw();
+    whenCardFontsReady();
   };
   bindRadioGroup(toPicker, (btn) => selectTo(btn.dataset.to, true));
 
@@ -463,6 +499,7 @@
     if (lineCount) lineCount.textContent = String(state.line.length);
     syncMeta();
     scheduleDraw();
+    whenCardFontsReady();
   };
 
   /* GA4 — 빈 문구가 아닌 한 줄로 카드가 만들어졌을 때 한 번 보낸다.
@@ -540,14 +577,17 @@
         flash(saveBtn, "저장했습니다");
         track("ssukkeut_cheer_download", trackBase());
       };
-      if (canvas.toBlob) {
-        canvas.toBlob((blob) => {
-          if (!blob) { done(canvas.toDataURL("image/png"), false); return; }
-          done(URL.createObjectURL(blob), true);
-        }, "image/png");
-      } else {
-        done(canvas.toDataURL("image/png"), false);
-      }
+      /* 글자 조각이 덜 온 상태로 저장하면 그 글자만 폴백으로 찍히므로 먼저 기다린다 */
+      whenCardFontsReady().then(() => {
+        if (canvas.toBlob) {
+          canvas.toBlob((blob) => {
+            if (!blob) { done(canvas.toDataURL("image/png"), false); return; }
+            done(URL.createObjectURL(blob), true);
+          }, "image/png");
+        } else {
+          done(canvas.toDataURL("image/png"), false);
+        }
+      });
     });
   }
 
@@ -607,19 +647,11 @@
   applyFilter();
   draw();
 
-  const redrawOnFonts = () => {
-    if (!document.fonts) { draw(); return; }
-    const sample = '700 84px "Pretendard Variable"';
-    if (document.fonts.load) {
-      document.fonts.load(sample).then(() => {
-        if (document.fonts.ready) return document.fonts.ready.then(draw).catch(draw);
-        draw();
-      }).catch(draw);
-    } else {
-      draw();
-    }
-  };
-  redrawOnFonts();
+  /* 카드에만 쓰인 글자의 서브셋이 늦게 도착하면 그때 다시 그린다 */
+  if (document.fonts && document.fonts.addEventListener) {
+    document.fonts.addEventListener("loadingdone", scheduleDraw);
+  }
+  whenCardFontsReady();
   window.addEventListener("load", draw);
   /* 아이콘·폰트가 늦게 떠도 미리보기가 비지 않도록 한 번 더 */
   window.setTimeout(draw, 1200);
