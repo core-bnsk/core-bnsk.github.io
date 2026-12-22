@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag (gtag.js) — GA4 bnsklabs.com · G-EB3V25Y1VH (ssukkeut/index.html과 동일 ID) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EB3V25Y1VH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EB3V25Y1VH');
+</script>
+<title>내 몸에 맞는 4주 루틴, 2분이면 그려집니다 · BNSK LABS</title>
+<meta name="description" content="10년 필라테스 센터 운영 경험을 바탕으로 만든 하루 15분 맨몸 루틴 체크입니다. 5문항에 답하면 40~50대 여성에게 맞춘 4주 루틴을 2분 만에 미리 볼 수 있습니다.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="내 몸에 맞는 4주 루틴, 2분이면 그려집니다 · BNSK LABS">
+<meta property="og:description" content="10년 필라테스 센터 운영 경험을 바탕으로 만든 하루 15분 맨몸 루틴 5문항 자가체크. 고르신 답에 맞춰 4주 루틴이 달라집니다.">
+<meta property="og:url" content="https://bnsklabs.com/core40/">
+<meta property="og:image" content="https://bnsklabs.com/assets/og-brand.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="반석랩스 BNSK LABS — 4주 루틴 자가체크">
+<meta property="og:site_name" content="반석랩스 BNSK LABS">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="내 몸에 맞는 4주 루틴, 2분이면 그려집니다 · BNSK LABS">
+<meta name="twitter:description" content="10년 필라테스 센터 운영 경험을 바탕으로 만든 하루 15분 맨몸 루틴 5문항 자가체크.">
+<meta name="twitter:image" content="https://bnsklabs.com/assets/og-brand.png">
+<meta name="theme-color" content="#F6F5F1">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/favicon-180.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --bg:#F6F5F1;
+    --ink:#1A1F2C;
+    --ink-2:#3D4453;
+    --muted:#5B6373;
+    --soft:#858C9A;
+    --teal:#2B6E63;
+    --teal-deep:#1F5149;
+    --teal-tint:#E4EFEC;
+    --teal-tint-2:#D6E7E2;
+    --terra:#BE6A45;
+    --terra-tint:#F6E9E1;
+    --card:#FFFFFF;
+    --sand:#EDEBE3;
+    --line:rgba(26,31,44,.09);
+    --radius:24px;
+    --shadow:0 1px 0 rgba(26,31,44,.03), 0 14px 34px -22px rgba(26,31,44,.28);
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(680px 420px at 92% -60px, rgba(43,110,99,.11), transparent 70%),
+      radial-gradient(520px 380px at -12% 26%, rgba(190,106,69,.06), transparent 70%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    letter-spacing:-.01em;
+    word-break:keep-all;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--teal);color:#fff}
+  a{color:inherit}
+  button{font-family:inherit}
+  :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  .wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 18px}
+  .narrow{max-width:640px;margin:0 auto}
+  .result-wrap{max-width:860px;margin:0 auto}
+  .section{padding-top:44px;scroll-margin-top:12px}
+  .bento{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+  /* 상단 바 */
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:6px}
+  .brand{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;letter-spacing:.09em;color:var(--ink)}
+  .brand-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);display:inline-block}
+  .top-note{font-size:11.5px;color:var(--soft);letter-spacing:.02em}
+
+  /* 히어로 */
+  .hero{padding-top:14px;padding-bottom:22px}
+  .kicker{
+    display:inline-flex;align-items:center;gap:6px;
+    margin:0;padding:7px 12px;border-radius:999px;
+    background:#E7F0ED;color:var(--teal-deep);
+    font-size:12px;font-weight:700;letter-spacing:.015em;line-height:1.3;
+  }
+  h1{
+    margin:16px 0 12px;
+    font-size:clamp(30px,8.7vw,54px);
+    font-weight:800;line-height:1.2;letter-spacing:-.045em;
+    text-wrap:balance;
+  }
+  .hl{
+    background:linear-gradient(transparent 64%, #BFDAD3 64%);
+    padding:0 2px;
+  }
+  .hero-sub{margin:0;font-size:15.5px;line-height:1.68;color:#4E5666;max-width:36em;text-wrap:pretty}
+  .cta-pill{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;max-width:360px;height:56px;margin-top:22px;padding:0 22px;
+    background:var(--ink);color:#fff;text-decoration:none;
+    border-radius:999px;font-size:17px;font-weight:700;letter-spacing:-.01em;
+    box-shadow:0 16px 30px -16px rgba(26,31,44,.55);
+    transition:background .18s var(--ease), transform .18s var(--ease), box-shadow .18s var(--ease);
+  }
+  .cta-pill:hover{background:#252C3D;transform:translateY(-1px);box-shadow:0 20px 34px -16px rgba(26,31,44,.55)}
+  .cta-pill:active{transform:scale(.985)}
+  .cta-pill .arr{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.16);
+    font-size:13px;line-height:1;transition:transform .2s var(--ease);
+  }
+  .cta-pill:hover .arr{transform:translateY(2px)}
+  .hero-meta{margin:12px 0 0 4px;font-size:12.5px;color:#7A8291}
+
+  .hero-bento{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+  .hb-main{grid-column:1 / -1;padding:18px 18px 16px}
+  .hb-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .tile-k{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--soft)}
+  .hb-tag{font-size:11px;font-weight:700;color:var(--teal-deep);background:var(--teal-tint);padding:4px 9px;border-radius:999px}
+  .week-rail{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 12px}
+  .week-rail span{
+    text-align:center;font-size:12px;font-weight:700;padding:8px 0;border-radius:12px;
+    background:var(--sand);color:var(--ink);
+  }
+  .week-rail span:nth-child(1){background:var(--teal);color:#fff}
+  .week-rail span:nth-child(2){background:var(--teal-tint-2);color:var(--teal-deep)}
+  .week-rail span:nth-child(3){background:#EAF2EF;color:var(--teal-deep)}
+  .week-rail span:nth-child(4){background:#F1F6F4;color:#4E6B65}
+  .move-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .move-chips span{font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#FBFAF7;color:var(--ink-2)}
+  .hb-cap{margin:12px 0 0;font-size:13px;line-height:1.55;color:var(--muted);text-wrap:pretty}
+  .hb-mini{padding:15px 16px;display:flex;flex-direction:column;gap:2px;border-radius:20px}
+  .hb-mini strong{font-size:18px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+  .hb-mini span{font-size:12px;color:var(--soft)}
+  .hb-mini:nth-of-type(3){background:var(--ink);border-color:var(--ink)}
+  .hb-mini:nth-of-type(3) strong{color:#fff}
+  .hb-mini:nth-of-type(3) span{color:rgba(255,255,255,.62)}
+
+  /* 서문 + 체크 */
+  #check{padding-top:18px}
+  #result{scroll-margin-top:0}
+  .humble{margin:0 0 16px;padding:2px 0 2px 14px;border-left:2px solid var(--teal)}
+  .humble-quote{margin:0 0 4px;font-size:15px;font-weight:700;letter-spacing:-.015em;color:var(--ink)}
+  .humble-line{margin:0;font-size:14px;line-height:1.6;color:var(--muted);text-wrap:pretty}
+
+  .quiz{padding:20px 16px 14px;border-radius:28px}
+  .quiz-meta{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.05em}
+  #qCount{color:var(--teal)}
+  #qLabel{color:var(--soft);font-weight:600}
+  .progress{margin-top:10px;height:4px;border-radius:99px;background:#ECEAE2;overflow:hidden}
+  .progress i{display:block;height:100%;width:20%;border-radius:99px;background:var(--teal);transition:width .35s var(--ease)}
+  .quiz-body{padding-top:20px;min-height:330px}
+  .quiz-body.is-enter{animation:enter .26s var(--ease) both}
+  @keyframes enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+  .q-title{margin:0 0 8px;font-size:22px;font-weight:800;line-height:1.38;letter-spacing:-.03em;text-wrap:balance}
+  .q-help{margin:0 0 18px;font-size:14px;line-height:1.55;color:var(--muted);text-wrap:pretty}
+  .options{display:grid;gap:8px}
+  .opt{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    width:100%;min-height:56px;padding:13px 15px;
+    border:1px solid var(--line);border-radius:16px;background:#FBFAF7;color:var(--ink);
+    font-size:16px;font-weight:600;line-height:1.4;letter-spacing:-.012em;text-align:left;
+    cursor:pointer;transition:border-color .18s var(--ease),background .18s var(--ease),transform .12s var(--ease);
+  }
+  .opt:hover{border-color:rgba(43,110,99,.42);background:#fff}
+  .opt:active{transform:scale(.988)}
+  .opt > span{min-width:0}
+  .radio{
+    flex:0 0 auto;width:22px;height:22px;border-radius:50%;
+    border:1.5px solid #C7CCD5;display:grid;place-items:center;
+    transition:border-color .18s var(--ease),background .18s var(--ease);
+  }
+  .opt.is-sel{background:var(--teal);border-color:var(--teal);color:#fff}
+  .opt.is-sel .radio{border-color:#fff;background:#fff}
+  .opt.is-sel .radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--teal)}
+  .quiz-foot{display:flex;align-items:center;justify-content:space-between;min-height:34px;margin-top:10px}
+  .back-btn{border:0;background:none;padding:6px 2px;font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer}
+  .back-btn:hover{color:var(--ink)}
+  .quiz-foot-note{margin-left:auto;font-size:12px;color:var(--soft)}
+
+  /* 결과 */
+  .result-head .kicker{background:var(--teal);color:#fff}
+  .result-head h2{margin:14px 0 14px;font-size:clamp(26px,7.3vw,40px);font-weight:800;line-height:1.25;letter-spacing:-.04em;text-wrap:balance}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+  .chip{
+    display:inline-flex;align-items:center;padding:6px 11px;border-radius:999px;
+    background:#fff;border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--ink-2);line-height:1.4;
+  }
+  .chip.is-key{background:var(--teal);border-color:var(--teal);color:#fff}
+  .result-lead{margin:0 0 8px;font-size:15.5px;line-height:1.7;color:var(--ink-2);text-wrap:pretty}
+  .redo{border:0;background:none;padding:6px 0;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .redo:hover{color:var(--ink)}
+
+  .memo{margin-top:16px;padding:18px 18px 14px;background:var(--ink);border-color:var(--ink);color:#E9ECF2}
+  .memo-title{margin:0 0 10px;font-size:11.5px;font-weight:700;letter-spacing:.12em;color:#9FD0C4}
+  .memo ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  .memo li{position:relative;padding-left:15px;font-size:14.5px;line-height:1.62;color:#E3E7EF;text-wrap:pretty}
+  .memo li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:#6DB3A5}
+
+  .weeks-head{margin:26px 0 10px}
+  .weeks-head .kicker{background:none;padding:0;color:var(--teal);letter-spacing:.1em;font-size:11.5px}
+  .weeks-note{margin:8px 0 0;font-size:14px;line-height:1.62;color:var(--muted);text-wrap:pretty}
+  .weeks-style{margin-top:3px;color:var(--soft)}
+  .nowrap{white-space:nowrap}
+
+  .weeks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .week{padding:18px 16px;border-radius:24px}
+  .week.rise{animation:rise .5s var(--ease) both}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .week-top{display:flex;align-items:center;gap:8px}
+  .week-no{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--teal-tint);color:var(--teal-deep);font-size:12px;font-weight:700;line-height:1.4}
+  .week-freq{margin-left:auto;font-size:12px;color:var(--soft)}
+  .week-goal{margin:10px 0 12px;font-size:19px;font-weight:800;line-height:1.4;letter-spacing:-.025em;text-wrap:balance}
+  .moves{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .move{display:grid;grid-template-columns:24px 1fr;gap:9px;padding-top:12px;border-top:1px solid #EFEEE8}
+  .move:first-child{padding-top:0;border-top:0}
+  .move-no{padding-top:2px;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--teal)}
+  .move-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+  .move-name{font-size:16px;font-weight:700;letter-spacing:-.015em}
+  .move-role{font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:6px;background:var(--teal-tint);color:var(--teal-deep);line-height:1.4}
+  .move-role.is-strength{background:var(--terra-tint);color:#96502F}
+  .move-dose{margin-left:auto;padding:3px 8px;border-radius:999px;background:var(--teal-tint);color:var(--teal-deep);font-size:12px;font-weight:600;white-space:nowrap;line-height:1.4}
+  .move-how{margin:5px 0 0;font-size:14px;line-height:1.55;color:var(--ink-2);text-wrap:pretty}
+  .move-tip{margin:7px 0 0;padding:6px 9px;border-radius:10px;background:#F7F5EF;font-size:12.5px;line-height:1.5;color:var(--muted);text-wrap:pretty}
+  .move-tip b{color:var(--teal);font-weight:700;margin-right:4px}
+
+  .compare{margin-top:14px;padding:18px 16px;border-radius:24px}
+  .compare-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .c-item{padding:12px;border-radius:16px;background:#FAF9F5;display:flex;flex-direction:column;gap:1px}
+  .c-item.c-this{background:var(--teal-tint)}
+  .c-label{font-size:12px;color:var(--muted);line-height:1.4}
+  .c-num{display:block;font-size:clamp(18px,5.2vw,22px);font-weight:800;letter-spacing:-.03em;line-height:1.35;color:var(--ink)}
+  .c-this .c-num{color:var(--teal-deep)}
+  .c-sub{font-size:11.5px;color:var(--soft);line-height:1.45}
+  .compare-note{margin:14px 0 0;font-size:13.5px;line-height:1.62;color:var(--muted);text-wrap:pretty}
+
+  /* 7일 수요 확인 */
+  .demand{margin-top:14px;padding:22px 18px;border-radius:28px;background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 24px 44px -26px rgba(31,81,73,.7)}
+  .demand .kicker{background:rgba(255,255,255,.14);color:#D8EEE9}
+  .demand h2{margin:12px 0 8px;font-size:22px;font-weight:800;line-height:1.4;letter-spacing:-.03em;text-wrap:balance}
+  .demand-help{margin:0 0 16px;font-size:13.5px;line-height:1.6;color:rgba(255,255,255,.78);text-wrap:pretty}
+  .demand-step{display:grid;gap:8px}
+  .demand-q{margin:2px 0 4px;font-size:14px;font-weight:600;line-height:1.5;color:#DFF0EC}
+  .demand .opt{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.24);color:#fff}
+  .demand .opt:hover{background:rgba(255,255,255,.17);border-color:rgba(255,255,255,.5)}
+  .demand .opt em{font-style:normal;font-size:13px;font-weight:500;color:rgba(255,255,255,.76)}
+  .demand .radio{border-color:rgba(255,255,255,.55)}
+  .demand .opt.is-sel{background:#fff;border-color:#fff;color:var(--ink)}
+  .demand .opt.is-sel em{color:var(--teal)}
+  .demand .opt.is-sel .radio{border-color:#fff}
+  .demand .opt.is-sel .radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--teal)}
+  .thanks-title{margin:0 0 6px;font-size:20px;font-weight:800;letter-spacing:-.025em}
+  .thanks-body{margin:0;font-size:14px;line-height:1.65;color:rgba(255,255,255,.85);text-wrap:pretty}
+  .pill-ghost{
+    display:inline-flex;align-items:center;justify-content:center;
+    height:46px;margin-top:16px;padding:0 20px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;
+    font-size:14.5px;font-weight:700;cursor:pointer;
+    transition:background .18s var(--ease),transform .15s var(--ease);
+  }
+  .pill-ghost:hover{background:rgba(255,255,255,.12)}
+  .pill-ghost:active{transform:scale(.98)}
+  .redo-row{margin-top:14px;text-align:center}
+
+  /* FAQ */
+  .sec-title{margin:0 0 12px;font-size:22px;font-weight:800;letter-spacing:-.03em}
+  .faq-item{margin-bottom:8px;border-radius:18px;box-shadow:none;overflow:hidden}
+  .faq-item summary{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:16px;font-size:15.5px;font-weight:700;line-height:1.45;letter-spacing:-.015em;
+    cursor:pointer;list-style:none;text-wrap:pretty;
+  }
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary::after{content:"+";flex:0 0 auto;font-size:21px;font-weight:400;line-height:1;color:var(--teal);transition:transform .2s var(--ease)}
+  .faq-item[open] summary::after{transform:rotate(45deg)}
+  .faq-item p{margin:0;padding:0 16px 16px;font-size:14.5px;line-height:1.66;color:var(--ink-2);text-wrap:pretty}
+
+  /* 푸터 */
+  .foot{padding-top:34px;padding-bottom:44px}
+  .notice{margin:0 0 10px;padding:12px 14px;border-radius:14px;background:#EAE8E0;font-size:13px;font-weight:600;line-height:1.55;color:var(--ink-2);text-wrap:balance}
+  .foot-small{margin:0 0 4px;font-size:12.5px;line-height:1.55;color:var(--soft);text-wrap:pretty}
+  .foot-brand{margin:18px 0 0;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--ink)}
+  .foot-brand a{color:var(--teal);text-decoration:none}
+  .noscript{margin:0;padding:14px 18px;background:var(--ink);color:#fff;font-size:13px;text-align:center}
+
+  @media (min-width:900px){
+    .wrap{padding:0 32px}
+    .topbar{padding-top:22px}
+    .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-top:26px;padding-bottom:36px}
+    .hero-bento{margin-top:0}
+    .section{padding-top:56px}
+    #check{padding-top:24px}
+    .quiz{padding:28px 28px 20px}
+    .quiz-body{min-height:300px}
+    .q-title{font-size:26px}
+    .week{padding:22px 20px}
+    .compare{padding:24px}
+    .demand{padding:30px 28px}
+    .weeks{grid-template-columns:1fr 1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar wrap">
+  <span class="brand"><i class="brand-dot" aria-hidden="true"></i>BNSK LABS</span>
+  <span class="top-note">초기 프리뷰 · 2026.12</span>
+</header>
+
+<main>
+  <section class="hero wrap" aria-labelledby="heroTitle">
+    <div class="hero-copy">
+      <p class="kicker">BNSK LABS · 4050 여성 근력·체형 루틴</p>
+      <h1 id="heroTitle">내 몸에 맞는 4주 루틴,<br><span class="hl">2분</span>이면 그려집니다.</h1>
+      <p class="hero-sub">10년 필라테스 센터 운영 경험을 바탕으로 만든 하루 15분 맨몸 루틴 체크입니다.</p>
+      <a class="cta-pill" href="#check">2분 자가체크 시작 <span class="arr" aria-hidden="true">↓</span></a>
+      <p class="hero-meta">5문항 · 약 2분 · 이름과 연락처는 묻지 않습니다</p>
+    </div>
+    <div class="hero-bento" aria-label="이 페이지에서 할 수 있는 것">
+      <div class="bento hb-main">
+        <div class="hb-top"><span class="tile-k">4-WEEK ROUTINE</span><span class="hb-tag">미리보기</span></div>
+        <div class="week-rail" aria-hidden="true"><span>1주차</span><span>2주차</span><span>3주차</span><span>4주차</span></div>
+        <div class="move-chips" aria-hidden="true"><span>브릿지</span><span>버드독</span><span>흉추 회전</span></div>
+        <p class="hb-cap">5문항에 답하면, 고르신 내용을 바탕으로 4주 구성이 이렇게 바뀝니다.</p>
+      </div>
+      <div class="bento hb-mini"><strong>하루 15분</strong><span>준비·정리 포함</span></div>
+      <div class="bento hb-mini"><strong>맨몸</strong><span>매트 한 장이면 충분</span></div>
+    </div>
+  </section>
+
+  <section id="check" class="wrap section" aria-label="2분 자가체크">
+    <div class="narrow">
+      <div class="humble">
+        <p class="humble-quote">“선생님, 집에서는 뭘 해야 해요?”</p>
+        <p class="humble-line">10년 동안 필라테스 센터를 운영하며 자주 들었던 질문에서 출발했습니다.</p>
+      </div>
+
+      <div class="quiz bento" id="quiz">
+        <div class="quiz-meta"><span id="qCount">01 / 05</span><span id="qLabel">연령대</span></div>
+        <div class="progress" role="progressbar" aria-label="체크 진행률" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><i id="qBar"></i></div>
+        <div class="quiz-body" id="quizBody">
+          <h2 class="q-title" id="qTitle">연령대가 어떻게 되세요?</h2>
+          <p class="q-help" id="qHelp">같은 동작도 나이에 맞춰 강도와 회복 속도를 다르게 잡습니다.</p>
+          <div class="options" id="qOptions" role="radiogroup" aria-labelledby="qTitle"></div>
+        </div>
+        <div class="quiz-foot">
+          <button type="button" class="back-btn" id="backBtn" hidden>← 이전 질문</button>
+          <span class="quiz-foot-note" id="qFootNote">5문항이면 충분합니다</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="wrap section" hidden aria-label="4주 루틴 미리보기">
+    <div class="result-wrap">
+      <div class="result-head">
+        <p class="kicker">4주 루틴 미리보기</p>
+        <h2>내 몸에 맞춘 4주,<br>이렇게 짜 봤습니다.</h2>
+        <div class="chips" id="chips"></div>
+        <p class="result-lead" id="resultLead"></p>
+        <button type="button" class="redo" id="redoBtn">↺ 답변 다시 고르기</button>
+      </div>
+
+      <div class="memo bento" id="memo">
+        <h3 class="memo-title">시작 메모</h3>
+        <ul id="memoList"></ul>
+      </div>
+
+      <div class="weeks-head">
+        <p class="kicker">WEEKLY PLAN</p>
+        <p class="weeks-note" id="weeksNote"></p>
+        <p class="weeks-note weeks-style" id="weeksStyle"></p>
+      </div>
+      <ol class="weeks" id="weeks"></ol>
+
+      <div class="compare bento">
+        <div class="compare-row">
+          <div class="c-item">
+            <span class="c-label">오프라인 필라테스 1회</span>
+            <strong class="c-num">약 ₩50,000</strong>
+            <span class="c-sub">센터와 지역에 따라 다릅니다</span>
+          </div>
+          <div class="c-item c-this">
+            <span class="c-label">이 4주 루틴</span>
+            <strong class="c-num" id="cThisNum">하루 15분</strong>
+            <span class="c-sub">맨몸 · 주 3회 · 4주</span>
+          </div>
+        </div>
+        <p class="compare-note">선택은 각자 다릅니다. 센터에서 자세를 봐 줄 선생님이 필요한 순간도 있고, 집에서 이어 가는 습관이 먼저일 때도 있습니다. 이 루틴은 두 번째 경우를 위한 것입니다.</p>
+      </div>
+
+      <section class="demand bento" id="demand" aria-labelledby="demandTitle">
+        <p class="kicker">7일 수요 확인</p>
+        <h2 id="demandTitle">이 4주 루틴이 <span class="nowrap">앱(일러스트+음성 큐)으로</span> 나온다면 써 보시겠어요?</h2>
+        <p class="demand-help">지금은 이 페이지를 먼저 열어 두었습니다. 7일 동안 이 질문으로 수요를 확인합니다.</p>
+
+        <div class="demand-step" id="dStep1">
+          <button type="button" class="opt" data-interest="yes"><span>네, 써 보고 싶어요</span><i class="radio" aria-hidden="true"></i></button>
+          <button type="button" class="opt" data-interest="maybe"><span>조금 더 고민돼요</span><i class="radio" aria-hidden="true"></i></button>
+        </div>
+
+        <div class="demand-step" id="dStep2" hidden>
+          <p class="demand-q">어느 선이면 함께해 보실 수 있을까요?</p>
+          <button type="button" class="opt" data-price="monthly"><span>월 ₩9,900</span><i class="radio" aria-hidden="true"></i></button>
+          <button type="button" class="opt" data-price="yearly"><span>연 ₩59,000 <em>(첫 해 ₩39,000)</em></span><i class="radio" aria-hidden="true"></i></button>
+          <button type="button" class="opt" data-price="free"><span>무료 기능만 쓸래요</span><i class="radio" aria-hidden="true"></i></button>
+        </div>
+
+        <div class="demand-done" id="dDone" hidden>
+          <p class="thanks-title">고맙습니다.</p>
+          <p class="thanks-body">고르신 답은 앱을 다듬는 데만 쓰겠습니다. 7일 뒤에 가장 많이 골라진 루틴을 정리해 보겠습니다.</p>
+          <button type="button" class="pill-ghost" id="restartBtn">다시 체크하기</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="wrap section faq" aria-labelledby="faqTitle">
+    <div class="narrow">
+      <h2 class="sec-title" id="faqTitle">자주 묻는 질문</h2>
+      <details class="bento faq-item">
+        <summary>운동을 거의 해 본 적이 없어도 괜찮을까요?</summary>
+        <p>괜찮습니다. 1주차는 무리 없는 쉬운 동작부터 시작하고, 고르신 시간에 맞춰 세트 수를 조절합니다.</p>
+      </details>
+      <details class="bento faq-item">
+        <summary>매일 해야 하나요?</summary>
+        <p>주 3회면 충분합니다. 루틴 사이 하루씩 쉬는 날을 두면 몸이 다음 루틴에 적응하기 편합니다.</p>
+      </details>
+      <details class="bento faq-item">
+        <summary>도구나 넓은 공간이 필요한가요?</summary>
+        <p>매트 한 장과 몸 하나가 누울 만한 공간이면 됩니다. 동작은 모두 맨몸으로 짰습니다.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p class="notice">본 체크와 루틴은 운동 습관 참고용이며 의료 진단·치료를 대신하지 않습니다.</p>
+  <p class="foot-small">통증이나 평소 지병이 있다면 운동 전에 의료진과 상담하시길 권합니다.</p>
+  <p class="foot-small">이름과 연락처는 받지 않습니다. 고른 답은 이 브라우저에만 저장되고, 관심 여부는 익명 통계로만 집계됩니다.</p>
+  <p class="foot-brand">BNSK LABS · <a href="https://bnsklabs.com/">bnsklabs.com</a></p>
+</footer>
+
+<noscript><p class="noscript">자가체크는 브라우저의 자바스크립트가 켜져 있을 때 동작합니다.</p></noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORE_KEY = 'bnsk_core40_check_v1';
+
+  function track(name, params) {
+    if (typeof window.gtag !== 'function') return;
+    window.gtag('event', name, params || {});
+  }
+  function reduceMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  function scrollToEl(el) {
+    el.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  /* ---------- 동작 사전 ---------- */
+  var MOVES = {
+    /* 풀기 */
+    catcow:      { kind: 'stretch',  name: '캣카우', how: '네 발 자세에서 등을 둥글게 말았다가 들이쉬며 천천히 펴 줍니다.', tip: '목보다 등부터 움직이는 느낌으로 천천히 이어 갑니다.' },
+    supinetwist: { kind: 'stretch',  name: '누워서 무릎 비틀기', how: '바닥에 누워 무릎을 좌우로 천천히 기울이면 허리와 골반이 편안하게 풀립니다.', tip: '어깨는 바닥에 붙인 채 숨을 내쉴 때 기울입니다.' },
+    hipcircle:   { kind: 'stretch',  name: '골반 원 그리기', how: '어깨너비로 서서 골반으로 천천히 원을 그립니다.', tip: '무릎은 부드럽게 굽힌 채 작은 원부터 시작합니다.' },
+    hipflexor:   { kind: 'stretch',  name: '반무릎 힙 스트레치', how: '한쪽 무릎 꿇은 자세에서 골반을 살짝 앞으로 보내 앞쪽 허벅지 뿌리를 늘입니다.', tip: '허리는 젖히지 말고 엉덩이를 살짝 앞으로 보냅니다.' },
+    glutepull:   { kind: 'stretch',  name: '누워서 무릎 당기기', how: '바닥에 누워 한쪽 무릎을 가슴 쪽으로 당겨 엉덩이와 허벅지 뒤가 늘어나게 합니다.', tip: '허리가 바닥에서 과하게 뜨지 않는 만큼만 당깁니다.' },
+    childpose:   { kind: 'stretch',  name: '차일드 포즈', how: '무릎 꿇고 앉아 두 팔을 길게 뻗어 등과 허리 옆선이 편안히 늘어나게 합니다.', tip: '엉덩이가 들리면 무릎을 조금 넓혀도 괜찮습니다.' },
+    thoracic:    { kind: 'stretch',  name: '흉추 회전', how: '옆으로 누워 무릎 굽힌 채 위쪽 팔을 크게 열어 가슴과 등이 번갈아 열리게 합니다.', tip: '무릎이 떨어지지 않게 붙여 두고 팔만 엽니다.' },
+    wallslide:   { kind: 'stretch',  name: '벽 슬라이드', how: '등과 팔뚝을 벽에 붙인 채 위아래로 천천히 미끄러뜨립니다.', tip: '갈비뼈가 들리지 않게 배에 힘을 살짝 줍니다.' },
+    chintuck:    { kind: 'stretch',  name: '턱 당기기', how: '앉거나 서서 턱을 뒤로 살짝 당겨 목 뒤가 길게 펴지게 합니다.', tip: '힘을 뺀 상태로 5초 머물다 천천히 놓습니다.' },
+    calfstretch: { kind: 'stretch',  name: '종아리 늘이기', how: '벽을 짚은 채 한 발 뒤로 디뎌 뒤꿈치가 바닥에 닿게 누릅니다.', tip: '뒤꿈치가 들리지 않는 범위에서 체중을 앞으로 실어 줍니다.' },
+    sidebend:    { kind: 'stretch',  name: '옆구리 늘이기', how: '서서 한쪽 팔을 머리 위로 올린 채 옆으로 길게 기울입니다.', tip: '골반은 정면 그대로 두고 호흡은 멈추지 않습니다.' },
+    breathing:   { kind: 'stretch',  name: '복식 호흡', how: '누운 자세로 배에 손을 올리고 4초 들이쉬어 6초 내쉬며 천천히 몸이 가라앉게 합니다.', tip: '어깨와 턱의 힘을 빼고 배가 오르내리는 흐름에 집중합니다.' },
+    hamstring:   { kind: 'stretch',  name: '서서 허벅지 뒤 늘이기', how: '한 발 앞으로 살짝 내밀고 엉덩이를 뒤로 접어 허벅지 뒤가 늘어나게 합니다.', tip: '등을 둥글게 말지 않고 골반부터 접습니다.' },
+    /* 근력 */
+    bridge:      { kind: 'strength', name: '브릿지', how: '바닥에 누워 무릎을 세우고 엉덩이만 천천히 들어 올립니다.', tip: '허리 대신 엉덩이와 배에 힘이 들어가게 합니다.' },
+    birddog:     { kind: 'strength', name: '버드독', how: '네 발 자세에서 반대쪽 팔과 다리를 길게 뻗어 2초 버팁니다.', tip: '골반이 돌아가지 않게 배에 힘을 단단히 줍니다.' },
+    wallsquat:   { kind: 'strength', name: '월 스쿼트', how: '벽에 등 대고 서서 천천히 무릎을 굽혔다 폅니다.', tip: '무릎이 발끝을 넘지 않게 하는 선에서 내려갑니다.' },
+    deadbug:     { kind: 'strength', name: '데드버그', how: '누워서 반대쪽 팔과 다리를 천천히 내렸다가 되돌아옵니다.', tip: '허리가 바닥에서 뜨지 않을 만큼만 내립니다.' },
+    sideplank:   { kind: 'strength', name: '무릎 대고 사이드 플랭크', how: '옆으로 누워 무릎 굽힌 채 팔꿈치로 몸통을 들어 올립니다.', tip: '목과 어깨가 일직선이 되게 맞춥니다.' },
+    hiphinge:    { kind: 'strength', name: '힙 힌지', how: '선 채로 엉덩이를 뒤로 보내고 상체가 앞으로 기울게 해서 천천히 돌아옵니다.', tip: '무릎을 살짝 굽히고 등은 곧게 두며, 허벅지 뒤가 당기는 지점에서 멈춥니다.' },
+    stepup:      { kind: 'strength', name: '스텝 업', how: '낮은 계단이나 발판에 한 발을 올려 천천히 올라섰다 내려옵니다.', tip: '올라가는 발에 체중을 싣고, 내려올 때는 천천히 컨트롤합니다.' },
+    calfraise:   { kind: 'strength', name: '카프 레이즈', how: '서서 벽을 짚은 채 발뒤꿈치만 천천히 들었다 내립니다.', tip: '내릴 때는 발뒤꿈치를 살살 내려 탄력으로 떨어지지 않게 합니다.' },
+    clamshell:   { kind: 'strength', name: '클램쉘', how: '옆으로 누워 무릎을 굽힌 채 위쪽 다리만 천천히 벌렸다 모읍니다.', tip: '골반이 뒤로 돌아가지 않게 붙여 둡니다.' },
+    kneepad:     { kind: 'strength', name: '무릎 대고 플랭크', how: '무릎 대고 엎드려 팔꿈치를 어깨 아래에 둔 채 20초 버팁니다.', tip: '엉덩이가 높이 뜨지 않게 배에 힘 주고 머리부터 무릎까지 일직선을 유지합니다.' },
+    wallpush:    { kind: 'strength', name: '벽 푸시업', how: '벽에 손 대고 몸은 일직선으로 유지하며 천천히 팔을 굽혔다 폅니다.', tip: '어깨가 으쓱하지 않게 귀에서 멀리 둡니다.' },
+    glutebridge1:{ kind: 'strength', name: '한 발 브릿지', how: '브릿지 자세에서 한쪽 다리만 들어 올려 엉덩이를 버팁니다.', tip: '골반 좌우가 기울지 않게 배에 힘을 잡습니다.' },
+    goodmorning: { kind: 'strength', name: '스탠딩 굿모닝', how: '서서 팔짱 낀 채 엉덩이를 뒤로 접으며 상체가 앞으로 기울게 합니다. 천천히 일어납니다.', tip: '허리를 굽히지 말고 일어날 때 엉덩이에 힘을 줍니다.' },
+    chairstand:  { kind: 'strength', name: '의자에서 일어서기', how: '의자에 앉았다가 무릎과 엉덩이 힘으로 천천히 일어섭니다.', tip: '손을 쓰지 않고 앉을 때도 천천히 내려앉습니다.' }
+  };
+
+  /* ---------- Q2 초점별 4주 ---------- */
+  var FOCUS = {
+    back: {
+      short: '허리·골반',
+      intro: '허리·골반이 먼저 신경 쓰인다고 하셔서, 골반 주변을 깨우는 동작부터 배치했습니다.',
+      care: '허리·골반이 뻣뻣할 때는 허리를 젖히기보다 골반과 배에 힘이 들어가는지 손으로 확인해 보세요.',
+      weeks: [
+        { goal: '골반과 허리를 부드럽게 깨우기', stretch: ['catcow', 'supinetwist', 'hipcircle'], strength: ['bridge', 'birddog', 'deadbug'] },
+        { goal: '엉덩이와 배에 힘을 연결하기', stretch: ['supinetwist', 'hipflexor', 'glutepull'], strength: ['bridge', 'birddog', 'clamshell'] },
+        { goal: '척추 주위를 곧게 지탱하기', stretch: ['childpose', 'hipflexor', 'thoracic'], strength: ['deadbug', 'sideplank', 'hiphinge'] },
+        { goal: '4주를 이어 가는 리듬 만들기', stretch: ['thoracic', 'glutepull', 'calfstretch'], strength: ['glutebridge1', 'goodmorning', 'kneepad'] }
+      ]
+    },
+    lower: {
+      short: '하체·코어',
+      intro: '하체·코어의 힘이 약해졌다고 느끼고 계셔서, 두 곳을 함께 쓰는 동작부터 배치했습니다.',
+      care: '하체와 코어가 약해졌다고 느낄 때는 무릎이 발끝을 넘지 않는 범위에서 천천히 앉았다 일어나 보세요.',
+      weeks: [
+        { goal: '하체와 코어를 깨우는 기본 동작', stretch: ['catcow', 'hipcircle', 'sidebend'], strength: ['wallsquat', 'bridge', 'deadbug'] },
+        { goal: '무릎 주변과 엉덩이에 힘 싣기', stretch: ['hipflexor', 'calfstretch', 'glutepull'], strength: ['wallsquat', 'bridge', 'clamshell'] },
+        { goal: '서고 걷는 힘을 단단하게', stretch: ['calfstretch', 'hamstring', 'hipflexor'], strength: ['chairstand', 'stepup', 'sideplank'] },
+        { goal: '코어와 하체를 함께 쓰기', stretch: ['sidebend', 'supinetwist', 'calfstretch'], strength: ['stepup', 'kneepad', 'glutebridge1'] }
+      ]
+    },
+    sleep: {
+      short: '수면·피로',
+      intro: '수면·피로감이 먼저 신경 쓰인다고 하셔서, 몸의 긴장을 풀어 주는 가벼운 움직임과 호흡부터 배치했습니다.',
+      care: '수면·피로감이 신경 쓰일 때는 잠들기 한두 시간 전에 조명을 낮추고 복식 호흡은 길게 가져가 보세요.',
+      weeks: [
+        { goal: '호흡을 길게, 몸의 긴장 풀기', stretch: ['breathing', 'catcow', 'supinetwist'], strength: ['bridge', 'deadbug', 'clamshell'] },
+        { goal: '등과 골반을 가볍게 움직이기', stretch: ['childpose', 'supinetwist', 'hipcircle'], strength: ['birddog', 'bridge', 'clamshell'] },
+        { goal: '낮의 피로를 다음 날로 넘기지 않기', stretch: ['breathing', 'hipflexor', 'thoracic'], strength: ['deadbug', 'hiphinge', 'sideplank'] },
+        { goal: '15분을 저녁 루틴으로 자리 잡기', stretch: ['childpose', 'glutepull', 'calfstretch'], strength: ['bridge', 'birddog', 'kneepad'] }
+      ]
+    },
+    shoulder: {
+      short: '어깨·목',
+      intro: '어깨·목 결림이 먼저 신경 쓰인다고 하셔서, 목과 어깨에 쌓인 힘을 빼는 동작부터 배치했습니다.',
+      care: '어깨·목이 결릴 때는 어깨를 내리고 턱은 살짝 당긴 채로 지내 보세요.',
+      weeks: [
+        { goal: '목과 어깨의 힘 빼기', stretch: ['chintuck', 'thoracic', 'catcow'], strength: ['wallpush', 'birddog', 'deadbug'] },
+        { goal: '가슴과 등을 활짝 열어 주기', stretch: ['thoracic', 'wallslide', 'chintuck'], strength: ['wallpush', 'birddog', 'bridge'] },
+        { goal: '등 위쪽에 지탱력을 만들기', stretch: ['catcow', 'sidebend', 'thoracic'], strength: ['kneepad', 'deadbug', 'wallpush'] },
+        { goal: '책상 앞에서도 이어 가기', stretch: ['chintuck', 'wallslide', 'supinetwist'], strength: ['birddog', 'hiphinge', 'sideplank'] }
+      ]
+    }
+  };
+
+  var AGE = {
+    '40': { short: '40~44세', memo: '' },
+    '45': { short: '45~49세', memo: '' },
+    '50': { short: '50~54세', memo: '50대에는 회복이 조금 더디게 느껴질 수 있으니, 루틴 사이 쉬는 날을 지켜 주세요.' },
+    '55': { short: '55세 이상', memo: '55세 이상이시면 세트 사이 휴식을 20초로 넉넉히 두고, 통증이 없는 범위에서만 움직여 주세요.' }
+  };
+
+  var FREQ = {
+    none:  { short: '거의 안 함', memo: '1주차에는 세트 수를 하나 줄여도 괜찮습니다. 운동을 거의 안 하셨다면 무리하지 않는 선에서 시작해 보세요.' },
+    light: { short: '주 1~2회', memo: '주 1~2회 가볍게 해 오셨으니, 4주 동안 주 3회에 맞춰 가는 것이 첫 목표입니다.' },
+    high:  { short: '주 3회 이상', memo: '주 3회 이상 해 오셨으니, 동작 사이 휴식을 15초로 짧게 가져가셔도 괜찮습니다.' }
+  };
+
+  var TIME = {
+    t10: { short: '10분', compare: '하루 10분', sets: 2, work: '40초', reps: '8회',  note: '동작 사이 20초 쉬고, 준비·정리까지 2분씩 더하면 약 10분입니다.' },
+    t15: { short: '15분', compare: '하루 15분', sets: 3, work: '45초', reps: '10회', note: '동작 사이 15초 쉬고, 준비·정리를 3분씩 더하면 약 15분입니다.' },
+    t20: { short: '20분 이상', compare: '하루 20분', sets: 4, work: '50초', reps: '12회', note: '동작 사이 15초 쉬고, 준비·정리를 3분씩 더하면 약 18~20분입니다.' }
+  };
+
+  var STYLE = {
+    stretch:  { chip: '스트레칭 위주', phrase: '부드러운 스트레칭 위주로', note: '동작마다 호흡을 길게 하며 30~45초씩, 무리 없는 범위에서 이어 갑니다.' },
+    half:     { chip: '스트레칭+근력 반반', phrase: '스트레칭과 근력을 반반씩', note: '풀어 주는 동작 두 가지와 힘 쓰는 동작 한 가지를 번갈아 배치했습니다.' },
+    strength: { chip: '근력 중심', phrase: '근력 중심으로', note: '동작마다 정해진 횟수만큼, 마지막 두 회가 조금 버거운 정도의 강도로 가져갑니다.' }
+  };
+
+  var QUESTIONS = [
+    { key: 'age', label: '연령대', title: '연령대가 어떻게 되세요?', help: '같은 동작도 나이에 맞춰 강도와 회복 속도를 다르게 잡습니다.',
+      options: [{ v: '40', t: '40~44세' }, { v: '45', t: '45~49세' }, { v: '50', t: '50~54세' }, { v: '55', t: '55세 이상' }] },
+    { key: 'focus', label: '신경 쓰이는 곳', title: '요즘 가장 먼저 신경 쓰이는 곳은 어디인가요?', help: '한 곳만 골라 주세요. 4주 루틴의 중심이 달라집니다.',
+      options: [{ v: 'back', t: '허리·골반 뻣뻣함' }, { v: 'lower', t: '하체·코어 힘 저하' }, { v: 'sleep', t: '수면·피로감' }, { v: 'shoulder', t: '어깨·목 결림' }] },
+    { key: 'freq', label: '운동 빈도', title: '평소 운동은 얼마나 하고 계세요?', help: '어느 강도에서 시작하면 좋을지 정하는 데 씁니다.',
+      options: [{ v: 'none', t: '거의 안 함' }, { v: 'light', t: '주 1~2회 가볍게' }, { v: 'high', t: '주 3회 이상' }] },
+    { key: 'time', label: '하루 시간', title: '하루에 낼 수 있는 시간은요?', help: '세트 수를 고르신 시간에 맞춥니다.',
+      options: [{ v: 't10', t: '10분' }, { v: 't15', t: '15분' }, { v: 't20', t: '20분 이상' }] },
+    { key: 'style', label: '선호 방식', title: '어떤 방식이 편하세요?', help: '동작 구성의 비율을 여기에 맞춥니다.',
+      options: [{ v: 'stretch', t: '부드러운 스트레칭 위주' }, { v: 'half', t: '스트레칭+근력 반반' }, { v: 'strength', t: '확실한 근력 중심' }] }
+  ];
+
+  /* ---------- 상태 ---------- */
+  var state = { answers: {}, interest: null, price: null };
+  var step = 0;
+  var busy = false;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var el = {
+    check: $('check'), result: $('result'), quizBody: $('quizBody'),
+    qCount: $('qCount'), qLabel: $('qLabel'), qBar: $('qBar'), qTitle: $('qTitle'), qHelp: $('qHelp'),
+    qOptions: $('qOptions'), backBtn: $('backBtn'), qFootNote: $('qFootNote'),
+    chips: $('chips'), resultLead: $('resultLead'), memoList: $('memoList'), weeksNote: $('weeksNote'), weeksStyle: $('weeksStyle'),
+    weeks: $('weeks'), cThisNum: $('cThisNum'), redoBtn: $('redoBtn'),
+    dStep1: $('dStep1'), dStep2: $('dStep2'), dDone: $('dDone'), restartBtn: $('restartBtn'),
+    progress: document.querySelector('.progress')
+  };
+
+  function isComplete(a) {
+    return !!(a && a.age && a.focus && a.freq && a.time && a.style && FOCUS[a.focus] && AGE[a.age] && FREQ[a.freq] && TIME[a.time] && STYLE[a.style]);
+  }
+  function save() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({ answers: state.answers, interest: state.interest, price: state.price, savedAt: Date.now() }));
+    } catch (e) {}
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      if (d && isComplete(d.answers)) {
+        state.answers = d.answers;
+        state.interest = d.interest || null;
+        state.price = d.price || null;
+      }
+    } catch (e) {}
+  }
+
+  /* ---------- 체크 ---------- */
+  function renderQuestion() {
+    busy = false;
+    var q = QUESTIONS[step];
+    el.qCount.textContent = '0' + (step + 1) + ' / 05';
+    el.qLabel.textContent = q.label;
+    el.qBar.style.width = ((step + 1) / QUESTIONS.length * 100) + '%';
+    el.progress.setAttribute('aria-valuenow', String(step + 1));
+    el.qTitle.textContent = q.title;
+    el.qHelp.textContent = q.help;
+    el.qOptions.innerHTML = '';
+
+    var saved = state.answers[q.key];
+    q.options.forEach(function (o) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt' + (saved === o.v ? ' is-sel' : '');
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', saved === o.v ? 'true' : 'false');
+      var s = document.createElement('span');
+      s.textContent = o.t;
+      var r = document.createElement('i');
+      r.className = 'radio';
+      r.setAttribute('aria-hidden', 'true');
+      b.appendChild(s);
+      b.appendChild(r);
+      b.addEventListener('click', function () { choose(q.key, o.v, b); });
+      el.qOptions.appendChild(b);
+    });
+
+    el.backBtn.hidden = step === 0;
+    el.qFootNote.textContent = step === QUESTIONS.length - 1 ? '고르면 바로 4주 루틴이 나옵니다' : '5문항이면 충분합니다';
+
+    el.quizBody.classList.remove('is-enter');
+    void el.quizBody.offsetWidth;
+    el.quizBody.classList.add('is-enter');
+  }
+
+  function choose(key, val, btn) {
+    if (busy) return;
+    busy = true;
+    state.answers[key] = val;
+    save();
+    Array.prototype.forEach.call(el.qOptions.children, function (x) {
+      var on = x === btn;
+      x.classList.toggle('is-sel', on);
+      x.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    setTimeout(function () {
+      if (step < QUESTIONS.length - 1) {
+        step += 1;
+        renderQuestion();
+      } else {
+        busy = false;
+        showResult(true);
+      }
+    }, 230);
+  }
+
+  /* ---------- 결과 ---------- */
+  function addChip(text, key) {
+    var s = document.createElement('span');
+    s.className = 'chip' + (key ? ' is-key' : '');
+    s.textContent = text;
+    el.chips.appendChild(s);
+  }
+
+  function pickMoves(week, style) {
+    var s = week.stretch, k = week.strength;
+    if (style === 'stretch') return [{ id: s[0], role: 'stretch' }, { id: s[1], role: 'stretch' }, { id: s[2], role: 'stretch' }];
+    if (style === 'strength') return [{ id: k[0], role: 'strength' }, { id: k[1], role: 'strength' }, { id: k[2], role: 'strength' }];
+    return [{ id: s[0], role: 'stretch' }, { id: k[0], role: 'strength' }, { id: s[1], role: 'stretch' }];
+  }
+
+  function showResult(shouldScroll) {
+    if (!isComplete(state.answers)) return;
+    var a = state.answers;
+    var f = FOCUS[a.focus], tm = TIME[a.time], st = STYLE[a.style];
+
+    el.chips.innerHTML = '';
+    addChip(AGE[a.age].short, false);
+    addChip(f.short, true);
+    addChip(FREQ[a.freq].short, false);
+    addChip('하루 ' + tm.short, true);
+    addChip(st.chip, false);
+
+    el.resultLead.textContent = AGE[a.age].short + ', ' + f.intro + ' 하루 ' + tm.short + ', 주 3회 기준으로 ' + st.phrase + ' 구성했습니다.';
+
+    el.memoList.innerHTML = '';
+    var memo = [FREQ[a.freq].memo, f.care];
+    if (AGE[a.age].memo) memo.push(AGE[a.age].memo);
+    memo.forEach(function (t) {
+      var li = document.createElement('li');
+      li.textContent = t;
+      el.memoList.appendChild(li);
+    });
+
+    el.weeksNote.textContent = tm.note;
+    el.weeksStyle.textContent = st.note;
+
+    el.weeks.innerHTML = '';
+    f.weeks.forEach(function (w, i) {
+      var art = document.createElement('li');
+      art.className = 'week bento rise';
+      art.style.animationDelay = (i * 70) + 'ms';
+
+      var head = document.createElement('header');
+      head.className = 'week-head';
+      var top = document.createElement('div');
+      top.className = 'week-top';
+      var no = document.createElement('span');
+      no.className = 'week-no';
+      no.textContent = (i + 1) + '주차';
+      var fr = document.createElement('span');
+      fr.className = 'week-freq';
+      fr.textContent = '주 3회';
+      top.appendChild(no); top.appendChild(fr);
+      var goal = document.createElement('h3');
+      goal.className = 'week-goal';
+      goal.textContent = w.goal;
+      head.appendChild(top); head.appendChild(goal);
+      art.appendChild(head);
+
+      var list = document.createElement('ol');
+      list.className = 'moves';
+      pickMoves(w, a.style).forEach(function (m, k) {
+        var mv = MOVES[m.id];
+        var li = document.createElement('li');
+        li.className = 'move';
+
+        var num = document.createElement('span');
+        num.className = 'move-no';
+        num.textContent = '0' + (k + 1);
+
+        var body = document.createElement('div');
+        body.className = 'move-body';
+        var mh = document.createElement('div');
+        mh.className = 'move-head';
+        var nm = document.createElement('strong');
+        nm.className = 'move-name';
+        nm.textContent = mv.name;
+        var rl = document.createElement('span');
+        rl.className = 'move-role' + (m.role === 'strength' ? ' is-strength' : '');
+        rl.textContent = m.role === 'strength' ? '근력' : '풀기';
+        var dose = document.createElement('span');
+        dose.className = 'move-dose';
+        dose.textContent = (m.role === 'strength' ? tm.reps : tm.work) + ' × ' + tm.sets + '세트';
+        mh.appendChild(nm); mh.appendChild(rl); mh.appendChild(dose);
+
+        var how = document.createElement('p');
+        how.className = 'move-how';
+        how.textContent = mv.how;
+        var tip = document.createElement('p');
+        tip.className = 'move-tip';
+        var b = document.createElement('b');
+        b.textContent = '팁';
+        tip.appendChild(b);
+        tip.appendChild(document.createTextNode(mv.tip));
+
+        body.appendChild(mh); body.appendChild(how); body.appendChild(tip);
+        li.appendChild(num); li.appendChild(body);
+        list.appendChild(li);
+      });
+      art.appendChild(list);
+      el.weeks.appendChild(art);
+    });
+
+    el.cThisNum.textContent = tm.compare;
+    renderDemand();
+
+    el.result.hidden = false;
+    if (shouldScroll) scrollToEl(el.result);
+  }
+
+  /* ---------- 7일 수요 확인 ---------- */
+  function params(extra) {
+    var a = state.answers;
+    var p = { age_band: a.age, concern: a.focus, frequency: a.freq, daily_time: a.time, style: a.style };
+    for (var k in extra) p[k] = extra[k];
+    return p;
+  }
+
+  function renderDemand() {
+    var done = !!(state.interest && state.price);
+    el.dStep1.hidden = !!state.interest;
+    el.dStep2.hidden = !(state.interest && !state.price);
+    el.dDone.hidden = !done;
+    Array.prototype.forEach.call(el.dStep1.querySelectorAll('.opt'), function (b) {
+      b.classList.toggle('is-sel', b.getAttribute('data-interest') === state.interest);
+      b.setAttribute('aria-checked', b.getAttribute('data-interest') === state.interest ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(el.dStep2.querySelectorAll('.opt'), function (b) {
+      b.classList.toggle('is-sel', b.getAttribute('data-price') === state.price);
+      b.setAttribute('aria-checked', b.getAttribute('data-price') === state.price ? 'true' : 'false');
+    });
+  }
+
+  el.dStep1.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-interest]') : null;
+    if (!b || state.interest) return;
+    state.interest = b.getAttribute('data-interest');
+    Array.prototype.forEach.call(el.dStep1.querySelectorAll('.opt'), function (x) {
+      x.classList.toggle('is-sel', x === b);
+      x.setAttribute('aria-checked', x === b ? 'true' : 'false');
+    });
+    save();
+    track('core40_interest', params({ response: state.interest }));
+    setTimeout(function () {
+      el.dStep1.hidden = true;
+      el.dStep2.hidden = false;
+    }, 200);
+  });
+
+  el.dStep2.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-price]') : null;
+    if (!b || state.price) return;
+    state.price = b.getAttribute('data-price');
+    Array.prototype.forEach.call(el.dStep2.querySelectorAll('.opt'), function (x) {
+      x.classList.toggle('is-sel', x === b);
+      x.setAttribute('aria-checked', x === b ? 'true' : 'false');
+    });
+    save();
+    track('core40_price_pick', params({ price_option: state.price, response: state.interest }));
+    setTimeout(function () {
+      el.dStep2.hidden = true;
+      el.dDone.hidden = false;
+    }, 200);
+  });
+
+  function resetAll() {
+    state = { answers: {}, interest: null, price: null };
+    try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+    el.result.hidden = true;
+    el.dStep1.hidden = false;
+    el.dStep2.hidden = true;
+    el.dDone.hidden = true;
+    Array.prototype.forEach.call(document.querySelectorAll('#demand .opt'), function (x) {
+      x.classList.remove('is-sel');
+      x.setAttribute('aria-checked', 'false');
+    });
+    step = 0;
+    renderQuestion();
+    scrollToEl(el.check);
+  }
+  el.restartBtn.addEventListener('click', resetAll);
+  el.redoBtn.addEventListener('click', resetAll);
+
+  el.backBtn.addEventListener('click', function () {
+    if (step > 0) {
+      step -= 1;
+      renderQuestion();
+    }
+  });
+
+  /* ---------- 시작 ---------- */
+  load();
+  if (isComplete(state.answers)) {
+    step = QUESTIONS.length - 1;
+    renderQuestion();
+    showResult(false);
+  } else {
+    renderQuestion();
+  }
+})();
+</script>
+</body>
+</html>
