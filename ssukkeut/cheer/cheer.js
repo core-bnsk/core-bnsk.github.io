@@ -4,11 +4,11 @@
      준비 문구가 그 장면으로 바뀐다. (?mode=after 로 곧바로 열 수도 있다)
    - 입력값은 어디로도 보내지 않는다(서버 요청 0, 쿠키·저장소 0).
    - 카드는 Canvas 1080×1350 로 그려 미리보기와 저장본을 같게 유지한다.
-   - 바깥으로 나가는 링크는 쓱끝 18종 공식 토스 공유 링크(단방향 유입)뿐이다. */
+   - 바깥으로 나가는 링크는 쓱끝 20종 공식 토스 공유 링크(단방향 유입)뿐이다. */
 (() => {
   "use strict";
 
-  /* ── 18종 SSOT (11-18 공식 공유 링크, ssukkeut/index.html 과 동일) ── */
+  /* ── 20종 SSOT (11-18 공식 공유 링크, ssukkeut/index.html 과 동일) ── */
   const EXAMS = [
     { id: "driver", name: "운전면허", shareUrl: "https://tossminiapp.com/s/zUBTdn73" },
     { id: "com2", name: "컴활 2급", shareUrl: "https://tossminiapp.com/s/xLme1iW" },
@@ -27,7 +27,9 @@
     { id: "baking", name: "제과·제빵기능사", shareUrl: "https://tossminiapp.com/s/VhLNo5Lr" },
     { id: "hair", name: "미용사·일반", shareUrl: "https://tossminiapp.com/s/1d8Xfa5B" },
     { id: "sports2", name: "생체2급", shareUrl: "https://tossminiapp.com/s/F3nJ3WqC" },
-    { id: "kbs-korean", name: "KBS한국어", shareUrl: "https://tossminiapp.com/s/pa3HWV0D" }
+    { id: "kbs-korean", name: "KBS한국어", shareUrl: "https://tossminiapp.com/s/pa3HWV0D" },
+    { id: "realtor-1", name: "공인중개사 1차", shareUrl: "https://tossminiapp.com/s/hMhWtS0p" },
+    { id: "history-adv", name: "한국사", shareUrl: "https://tossminiapp.com/s/LxZI2WD2" }
   ];
 
   const byId = new Map(EXAMS.map((e) => [e.id, e]));

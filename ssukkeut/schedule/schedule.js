@@ -1,4 +1,4 @@
-/* BNSK LABS — /ssukkeut/schedule/ 쓱끝 18종 시험일정 · D-Day 전용 스크립트
+/* BNSK LABS — /ssukkeut/schedule/ 쓱끝 20종 시험일정 · D-Day 전용 스크립트
    app.js(공용)의 reveal 동작은 그대로 두고, 이 페이지에서만 필요한 것만 얹는다.
    1) 오늘 날짜 기준 D-Day 계산  2) 곧 다가오는 시험 4개 자동 정렬
    3) 카테고리 필터 탭  4) 헤더 스크롤 반응·reveal 지연값 정리 */
