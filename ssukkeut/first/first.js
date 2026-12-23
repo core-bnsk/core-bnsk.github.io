@@ -8,6 +8,9 @@
    - ?exam=<slug> (20종: driver·com2·sqld·com1·eip·adsp·elec-eng·elec-func·isa·fire-elec·
      hazmat·forklift·drone·hansik·baking·hair·sports2·kbs-korean·realtor-1·history-adv)로
      그 시험의 첫 문항을 바로 연다. 시험을 바꾸면 주소·제목도 바뀐다.
+   - ?exam=com1|com2&mode=reg — 「컴활 첫 접수, 1월 4일」 접수 모드(컴활 1·2급만).
+     대한상의 공지 제634호(2026-12-22) 기준 안내·카드·공유 문구로 바뀌고,
+     GA4 이벤트에는 mode:"reg"만 더한다(새 이벤트명 없음).
    - 서버 요청 0 · 입력값 없음. GA4에는 시험 id·고른 보기 번호·정답 여부·버튼 사용만
      보낸다. 토스 이동 클릭(ssukkeut_first_toss_click)은 assets/ga4-events.js가 보낸다. */
 (() => {
@@ -40,6 +43,19 @@
   const tossLink = document.getElementById("first-toss");
   const firstStatus = document.getElementById("first-status");
   const h1Exam = document.getElementById("h1-exam");
+  const regSection = document.getElementById("reg");
+  const regExamName = document.getElementById("reg-exam-name");
+  const firstHero = document.querySelector(".first-hero");
+  const heroKickerFirst = document.getElementById("hero-kicker-first");
+  const heroKickerReg = document.getElementById("hero-kicker-reg");
+  const heroTitleFirst = document.getElementById("hero-title-first");
+  const heroTitleReg = document.getElementById("hero-title-reg");
+  const heroLedeFirst = document.getElementById("hero-lede-first");
+  const heroLedeReg = document.getElementById("hero-lede-reg");
+  const heroNoteFirst = document.getElementById("hero-note-first");
+  const heroNoteReg = document.getElementById("hero-note-reg");
+  const heroCta = document.getElementById("hero-cta");
+  const previewTitle = document.getElementById("preview-title");
 
   if (!switchEl || !qOptions || !canvas) return;
 
@@ -58,12 +74,30 @@
   const HINT_PICKED = "다른 보기를 누르면 답을 바꿀 수 있습니다. 정답 보기를 누르면 해설이 펼쳐집니다.";
   const HINT_REVEALED = "다시 풀기를 누르면 처음 상태로 돌아갑니다.";
 
-  const state = { exam: ORDER[0], picked: null, revealed: false };
+  /* 접수 모드(mode=reg) — 컴활 1·2급만. 문구는 대한상의 공지 제634호(2026-12-22) 기준. */
+  const REG_EXAMS = ["com1", "com2"];
+  const REG = {
+    kicker: "2027 첫 접수",
+    title: "컴활 첫 접수, 1월 4일",
+    titleLines: ["컴활 첫 접수,", "1월 4일"],
+    lede: "대한상의 접수 시스템은 0시 재개 예정. 시험장별 개설 날짜와 시간을 확인하세요.",
+    regionLabel: "시험장별 개설",
+    region: "서울·김해는 1/4 0시, 부산·고양은 10시, 광명은 1/5 10시 이후",
+    checkLabel: "연말 점검",
+    check: "12/30 18시~1/3 24시 홈페이지·접수 시스템·코참패스 중단 예정",
+    guideUrl: "https://license.korcham.net/customer/sangwiGuide.do",
+    guideShort: "license.korcham.net/customer/sangwiGuide.do",
+    noticeUrl: "https://license.korcham.net/customer/noticeview.do?num=269326"
+  };
+
+  const state = { exam: ORDER[0], mode: null, picked: null, revealed: false };
   let examChosen = false;
 
   try {
-    const param = new URLSearchParams(window.location.search).get("exam");
+    const params = new URLSearchParams(window.location.search);
+    const param = params.get("exam");
     if (param && ORDER.includes(param)) { state.exam = param; examChosen = true; }
+    if (params.get("mode") === "reg" && REG_EXAMS.includes(state.exam)) state.mode = "reg";
   } catch (err) { /* 주소를 읽지 못하면 첫 시험(운전면허)으로 시작 */ }
 
   /* ═══ GA4 계측 ═══════════════════════════════════════════════
@@ -76,7 +110,9 @@
       window.bnskGa.track(name, params);
     }
   };
-  const examBase = () => ({ exam_id: state.exam, page_path: PAGE_PATH });
+  const isReg = () => state.mode === "reg" && REG_EXAMS.includes(state.exam);
+  const modeParam = () => (isReg() ? { mode: "reg" } : {});
+  const examBase = () => ({ exam_id: state.exam, page_path: PAGE_PATH, ...modeParam() });
 
   /* ═══ 텍스트 줄바꿈 (한국어 어절 단위) ═══════════════════════ */
   const setFont = (weight, size) => { ctx.font = `${weight} ${size}px ${FONT_STACK}`; };
@@ -158,6 +194,7 @@
 
   const draw = () => {
     const exam = byId(state.exam);
+    if (isReg()) { drawReg(exam); return; }
     const pad = 96;
     const right = W - pad;
     const maxWidth = right - pad;
@@ -276,6 +313,159 @@
     ctx.fillText(url, pad, 1306);
   };
 
+  /* ═══ 접수 카드 그리기 (mode=reg · 컴활 1·2급) ═══════════════
+     「컴활 첫 접수, 1월 4일」 — 대한상의 공지 제634호(2026-12-22) 기준 문구.
+     정답·해설은 싣지 않는다. 지역별 공지 주소는 카드 본문 가까이에 둔다. */
+  const drawReg = (exam) => {
+    const pad = 96;
+    const right = W - pad;
+    const maxWidth = right - pad;
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0, 0, W, H);
+    ctx.textBaseline = "alphabetic";
+
+    /* 상단 — 브랜드 + 첫 장, 쓱. */
+    ctx.textAlign = "left";
+    setFont(700, 32);
+    ctx.fillStyle = INK;
+    ctx.fillText("쓱끝", pad, 118);
+    const brandW = ctx.measureText("쓱끝").width;
+    setFont(500, 30);
+    ctx.fillStyle = SUBTLE;
+    ctx.fillText("첫 장, 쓱.", pad + brandW + 22, 118);
+    hairline(pad, 168, right);
+
+    /* 시험 — 아이콘 + 이름 + 기준 */
+    const iconBox = 104;
+    const iconY = 200;
+    const entry = getIcon(exam.id);
+    ctx.save();
+    roundRect(pad, iconY, iconBox, iconBox, 26);
+    ctx.clip();
+    ctx.fillStyle = "#F5F5F7";
+    ctx.fillRect(pad, iconY, iconBox, iconBox);
+    if (entry.ready) ctx.drawImage(entry.img, pad, iconY, iconBox, iconBox);
+    ctx.restore();
+    ctx.save();
+    ctx.strokeStyle = "rgba(0,0,0,.06)";
+    ctx.lineWidth = 2;
+    roundRect(pad + 1, iconY + 1, iconBox - 2, iconBox - 2, 25);
+    ctx.stroke();
+    ctx.restore();
+
+    const nameX = pad + iconBox + 30;
+    const nameMax = right - nameX;
+    ctx.textAlign = "left";
+    ctx.fillStyle = INK;
+    let nameSize = 42;
+    setFont(700, nameSize);
+    while (nameSize > 28 && ctx.measureText(exam.name).width > nameMax) { nameSize -= 2; setFont(700, nameSize); }
+    ctx.fillText(exam.name, nameX, iconY + 48);
+    ctx.fillStyle = MUTED;
+    let subSize = 25;
+    setFont(500, subSize);
+    while (subSize > 18 && ctx.measureText(exam.exam).width > nameMax) { subSize -= 1; setFont(500, subSize); }
+    ctx.fillText(exam.exam, nameX, iconY + 90);
+
+    /* 키커 · 큰 글 — 컴활 첫 접수, 1월 4일 */
+    ctx.fillStyle = BLUE;
+    setFont(700, 30);
+    ctx.fillText(REG.kicker, pad, 396);
+
+    ctx.fillStyle = INK;
+    let t1 = 82;
+    setFont(700, t1);
+    while (t1 > 56 && ctx.measureText(REG.titleLines[0]).width > maxWidth) { t1 -= 2; setFont(700, t1); }
+    ctx.fillText(REG.titleLines[0], pad, 500);
+    let t2 = 104;
+    setFont(700, t2);
+    while (t2 > 56 && ctx.measureText(REG.titleLines[1]).width > maxWidth) { t2 -= 2; setFont(700, t2); }
+    ctx.fillText(REG.titleLines[1], pad, 622);
+
+    /* 안내 — 대한상의 접수 시스템은 0시 재개 예정. 시험장별 개설 날짜와 시간을 확인하세요. */
+    setFont(600, 34);
+    ctx.fillStyle = INK;
+    const ledeLines = balancedLines(REG.lede, maxWidth);
+    ledeLines.forEach((line, i) => ctx.fillText(line, pad, 704 + i * 46));
+
+    /* 사실 — 시험장별 개설 · 연말 점검 (박스 높이는 실제 줄 수에 맞춘다) */
+    const bx = pad + 34;
+    const bMax = right - pad - 68;
+    let factSize = 30;
+    setFont(600, factSize);
+    let regionLines = balancedLines(REG.region, bMax);
+    while (regionLines.length > 2 && factSize > 22) {
+      factSize -= 2;
+      setFont(600, factSize);
+      regionLines = balancedLines(REG.region, bMax);
+    }
+    const regionLineH = Math.round(factSize * 1.27);
+    let checkSize = 30;
+    setFont(600, checkSize);
+    let checkLines = balancedLines(REG.check, bMax);
+    while (checkLines.length > 2 && checkSize > 22) {
+      checkSize -= 2;
+      setFont(600, checkSize);
+      checkLines = balancedLines(REG.check, bMax);
+    }
+    const checkLineH = Math.round(checkSize * 1.27);
+
+    const boxY = 806;
+    const padTop = 46;
+    const labelGap = 40;
+    const rowGap = 50;
+    const guideGap = 46;
+    const boxH = padTop + labelGap + (regionLines.length - 1) * regionLineH + rowGap
+      + labelGap + (checkLines.length - 1) * checkLineH + guideGap + 24;
+    ctx.fillStyle = "#F5F5F7";
+    roundRect(pad, boxY, right - pad, boxH, 28);
+    ctx.fill();
+
+    let by = boxY + padTop;
+    ctx.fillStyle = MUTED;
+    setFont(700, 23);
+    ctx.fillText(REG.regionLabel, bx, by);
+
+    ctx.fillStyle = INK;
+    setFont(600, factSize);
+    regionLines.forEach((line, i) => ctx.fillText(line, bx, by + labelGap + i * regionLineH));
+    by = by + labelGap + (regionLines.length - 1) * regionLineH + rowGap;
+
+    ctx.fillStyle = MUTED;
+    setFont(700, 23);
+    ctx.fillText(REG.checkLabel, bx, by);
+
+    ctx.fillStyle = INK;
+    setFont(600, checkSize);
+    checkLines.forEach((line, i) => ctx.fillText(line, bx, by + labelGap + i * checkLineH));
+    const lastValueY = by + labelGap + (checkLines.length - 1) * checkLineH;
+
+    /* 지역별 공지 주소 — 카드 본문 가까이 */
+    ctx.fillStyle = BLUE;
+    setFont(500, 22);
+    ctx.fillText(`지역별 공지 ${REG.guideShort}`, bx, lastValueY + guideGap);
+
+    /* 하단 — 역할 분리 문구 + 접수 모드 웹 주소 */
+    hairline(pad, 1140, right);
+    ctx.textAlign = "left";
+    setFont(600, 32);
+    ctx.fillStyle = INK;
+    ctx.fillText("정답·해설은 웹의 '첫 장, 쓱.'에서.", pad, 1198);
+    const foot = `토스에서는 쓱끝 ${exam.name} 문제를 더 풀어 보세요.`;
+    let footSize = 32;
+    setFont(600, footSize);
+    while (footSize > 24 && ctx.measureText(foot).width > maxWidth) { footSize -= 2; setFont(600, footSize); }
+    ctx.fillText(foot, pad, 1252);
+    ctx.fillStyle = BLUE;
+    const url = `bnsklabs.com/ssukkeut/first/?exam=${exam.id}&mode=reg`;
+    let urlSize = 25;
+    setFont(500, urlSize);
+    while (urlSize > 19 && ctx.measureText(url).width > maxWidth) { urlSize -= 1; setFont(500, urlSize); }
+    ctx.fillText(url, pad, 1306);
+  };
+
   let raf = 0;
   const scheduleDraw = () => {
     if (raf) return;
@@ -288,12 +478,25 @@
      그 글자만 폴백 글꼴로 찍히고, 조각이 뒤늦게 도착해도 다시 그리지 않으면 그대로 남는다
      (헤드리스 검증에서 '옳'만 깨져 보인 원인 — 시험을 바꿀 때 scheduleDraw가 먼저 그렸다).
      → 카드에 실제로 그리는 글자를 넘겨 조각을 기다리고, 도착할 때마다 다시 그린다. */
-  const cardText = (exam) => [
-    "쓱끝", "첫 장, 쓱.", exam.name, exam.exam, exam.question, ...exam.options,
-    "정답·해설은 웹의 '첫 장, 쓱.'에서.",
-    `토스에서는 쓱끝 ${exam.name} 문제를 더 풀어 보세요.`,
-    `bnsklabs.com/ssukkeut/first/?exam=${exam.id}`
-  ].join(" ");
+  const cardText = (exam) => {
+    if (isReg()) {
+      return [
+        "쓱끝", "첫 장, 쓱.", exam.name, exam.exam,
+        REG.kicker, REG.title, REG.titleLines.join(" "), REG.lede,
+        REG.regionLabel, REG.region, REG.checkLabel, REG.check,
+        `지역별 공지 ${REG.guideShort}`,
+        "정답·해설은 웹의 '첫 장, 쓱.'에서.",
+        `토스에서는 쓱끝 ${exam.name} 문제를 더 풀어 보세요.`,
+        `bnsklabs.com/ssukkeut/first/?exam=${exam.id}&mode=reg`
+      ].join(" ");
+    }
+    return [
+      "쓱끝", "첫 장, 쓱.", exam.name, exam.exam, exam.question, ...exam.options,
+      "정답·해설은 웹의 '첫 장, 쓱.'에서.",
+      `토스에서는 쓱끝 ${exam.name} 문제를 더 풀어 보세요.`,
+      `bnsklabs.com/ssukkeut/first/?exam=${exam.id}`
+    ].join(" ");
+  };
 
   const loadCardFonts = (exam) => {
     if (!document.fonts || !document.fonts.load) return Promise.resolve();
@@ -311,6 +514,24 @@
   /* ═══ 공유 문구 (정답·해설 없음) ═════════════════════════════ */
   const shareText = () => {
     const exam = byId(state.exam);
+    if (isReg()) {
+      return [
+        `2027 첫 접수 — ${REG.title}`,
+        "",
+        REG.lede,
+        `· ${REG.regionLabel}: ${REG.region}`,
+        `· ${REG.checkLabel}: ${REG.check}`,
+        "",
+        `지역별 접수 안내 ${REG.guideUrl}`,
+        `대한상의 공지 제634호 ${REG.noticeUrl}`,
+        "",
+        "정답·해설은 웹의 '첫 장, 쓱.'에서.",
+        `${exam.webUrl}&mode=reg`,
+        "",
+        `토스에서는 쓱끝 ${exam.name} 문제를 더 풀어 보세요.`,
+        exam.shareUrl
+      ].join("\n");
+    }
     const opts = exam.options.map((o, i) => `${i + 1}. ${o}`);
     return [
       `첫 장, 쓱. — ${exam.cardName}`,
@@ -370,6 +591,8 @@
     try {
       const url = new URL(window.location.href);
       url.searchParams.set("exam", state.exam);
+      if (isReg()) url.searchParams.set("mode", "reg");
+      else url.searchParams.delete("mode");
       window.history.replaceState(null, "", url.toString());
     } catch (err) { /* 주소를 만질 수 없는 환경이면 그냥 둔다 */ }
   };
@@ -382,14 +605,39 @@
   const syncHead = () => {
     if (!examChosen) return;
     const exam = byId(state.exam);
-    const title = `첫 장, 쓱. · 2027 ${exam.name} 1번 문제 · BNSK LABS`;
-    const desc = `2027년 첫 시험, 첫 장은 이 한 문제로 시작. 쓱끝 ${exam.name}(${exam.exam}) 1번 문제와 정답·해설을 보고, 정답이 없는 첫 장 카드(1080×1350)와 공유 문구를 만들 수 있습니다.`;
+    const title = isReg()
+      ? `컴활 첫 접수, 1월 4일 · 쓱끝 ${exam.name} · BNSK LABS`
+      : `첫 장, 쓱. · 2027 ${exam.name} 1번 문제 · BNSK LABS`;
+    const desc = isReg()
+      ? `2027년 컴활 첫 접수는 1월 4일. 대한상의 접수 시스템은 0시 재개 예정. 시험장별 개설 날짜와 시간을 확인하세요. 서울·김해는 1/4 0시, 부산·고양은 10시, 광명은 1/5 10시 이후. 연말 점검 12/30 18시~1/3 24시.`
+      : `2027년 첫 시험, 첫 장은 이 한 문제로 시작. 쓱끝 ${exam.name}(${exam.exam}) 1번 문제와 정답·해설을 보고, 정답이 없는 첫 장 카드(1080×1350)와 공유 문구를 만들 수 있습니다.`;
     document.title = title;
     setMeta('meta[name="description"]', desc);
     setMeta('meta[property="og:title"]', title);
     setMeta('meta[property="og:description"]', desc);
     setMeta('meta[name="twitter:title"]', title);
     setMeta('meta[name="twitter:description"]', desc);
+  };
+
+  /* ═══ 접수 모드 화면 전환 (mode=reg · 컴활 1·2급) ══════════ */
+  const syncRegUi = () => {
+    const reg = isReg();
+    if (regSection) regSection.hidden = !reg;
+    if (firstHero) firstHero.classList.toggle("is-reg", reg);
+    const pairs = [
+      [heroKickerFirst, heroKickerReg], [heroTitleFirst, heroTitleReg],
+      [heroLedeFirst, heroLedeReg], [heroNoteFirst, heroNoteReg]
+    ];
+    pairs.forEach(([normal, regEl]) => {
+      if (normal) normal.hidden = reg;
+      if (regEl) regEl.hidden = !reg;
+    });
+    if (regExamName) regExamName.textContent = byId(state.exam).name;
+    if (heroCta) {
+      heroCta.setAttribute("href", reg ? "#reg" : "#first");
+      heroCta.textContent = reg ? "접수 안내 보기" : "문제 풀기";
+    }
+    if (previewTitle) previewTitle.textContent = reg ? "접수 카드 미리보기" : "첫 장 카드 미리보기";
   };
 
   const syncMeta = () => {
@@ -414,7 +662,10 @@
       tossLink.setAttribute("aria-label", `토스에서 쓱끝 ${exam.name} 문제 더 풀기`);
       tossLink.innerHTML = `토스에서 쓱끝 ${exam.name} 문제 더 풀기 <span class="arrow" aria-hidden="true">→</span>`;
     }
-    canvas.setAttribute("aria-label", `${exam.name} 첫 장, 쓱. 카드 미리보기`);
+    canvas.setAttribute("aria-label", isReg()
+      ? `${exam.name} 컴활 첫 접수, 1월 4일 접수 카드 미리보기`
+      : `${exam.name} 첫 장, 쓱. 카드 미리보기`);
+    syncRegUi();
   };
 
   const render = () => {
@@ -479,6 +730,7 @@
       return;
     }
     state.exam = id;
+    if (state.mode === "reg" && !REG_EXAMS.includes(id)) state.mode = null;
     state.picked = null;
     state.revealed = false;
     examChosen = true;
@@ -563,7 +815,8 @@
         exam_id: state.exam,
         picked_option: state.picked === null ? 0 : state.picked + 1,
         answer_result: state.picked === null ? "none" : state.picked === exam.answerIndex ? "correct" : "wrong",
-        page_path: PAGE_PATH
+        page_path: PAGE_PATH,
+        ...modeParam()
       });
       if (state.picked === null) announce(`정답은 ${exam.answerIndex + 1}번입니다. 해설을 펼쳤습니다.`);
       else if (state.picked === exam.answerIndex) announce("정답입니다. 해설을 펼쳤습니다.");

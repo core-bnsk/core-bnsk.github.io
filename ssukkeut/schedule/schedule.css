@@ -231,6 +231,14 @@
 }
 .fact-v { flex: 1 1 160px; min-width: 0; display: flex; flex-wrap: wrap; gap: 2px 8px; }
 .fact-v .tok { font-size: 13.5px; letter-spacing: -0.015em; color: var(--ink); white-space: nowrap; }
+.fact-v .tok.tok-wide { white-space: normal; text-wrap: pretty; }
+.fact-v.fact-links { gap: 4px 12px; }
+.fact-links a {
+  font-size: 13.5px; letter-spacing: -0.015em; color: var(--blue);
+  text-decoration: underline; text-underline-offset: 3px; white-space: nowrap;
+  transition: color .2s;
+}
+.fact-links a:hover { color: var(--blue-hover); }
 
 /* ── 카드 하단: 쓱끝 풀기 + 출처 ─────────────────────────── */
 .sched-foot {
