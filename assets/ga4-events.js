@@ -6,8 +6,9 @@
        /ssukkeut/ .exam-go · .quick-pill(data-exam) · /ssukkeut/schedule/ .sched-go · /ssukkeut/cheer/ #exam-link
    - ssukkeut_entry_click : 쓱끝 밖(메인)에서 /ssukkeut/… 로 들어가는 클릭
        (placement: header|footer|banner|content, link_url, link_text, page_path)
-   - ssukkeut_first_toss_click : /ssukkeut/first/ 「새해 첫 문제」에서 그 시험의 토스
-       '문제 더 풀기' 링크 클릭 (exam_id, page_path) — a[data-first-toss]
+   - ssukkeut_first_toss_click : /ssukkeut/first/ 「첫 장, 쓱.」에서 그 시험의 토스
+       '문제 더 풀기' 링크 클릭 (exam_id, page_path) — a[data-first-toss].
+       클릭 시점 주소가 ?mode=reg&exam=com1|com2 인 접수 모드일 때만 mode:"reg"를 더한다.
    - ssukkeut_cheer_generate / _copy / _download : cheer.js 안에서 직접 보낸다.
    - ssukkeut_first_exam / _answer / _download / _copy : first.js 안에서 직접 보낸다.
 
@@ -30,6 +31,15 @@
   };
   var pagePath = function () {
     return window.location.pathname;
+  };
+  /* 클릭 시점의 현재 주소로 접수 모드(?mode=reg, exam=com1|com2)를 판별한다.
+     진입 때 값을 고정하면 컴활 접수 → SQLD 전환 뒤에도 mode:"reg"가 붙는다. */
+  var isRegMode = function () {
+    try {
+      var q = new URLSearchParams(window.location.search);
+      var exam = q.get("exam");
+      return q.get("mode") === "reg" && (exam === "com1" || exam === "com2");
+    } catch (err) { return false; }
   };
 
   /* 시험 '풀어보기' 링크에서 exam_id(18종 slug)를 읽는다 */
@@ -67,10 +77,9 @@
          data-exam과 겹치지 않게 data-first-toss만 따로 읽고 여기서 끝낸다. */
       var firstToss = a.getAttribute("data-first-toss");
       if (firstToss) {
-        api.track("ssukkeut_first_toss_click", {
-          exam_id: firstToss,
-          page_path: pagePath()
-        });
+        var tossParams = { exam_id: firstToss, page_path: pagePath() };
+        if (isRegMode()) tossParams.mode = "reg";
+        api.track("ssukkeut_first_toss_click", tossParams);
         return;
       }
 
