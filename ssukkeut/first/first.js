@@ -8,9 +8,11 @@
    - ?exam=<slug> (20종: driver·com2·sqld·com1·eip·adsp·elec-eng·elec-func·isa·fire-elec·
      hazmat·forklift·drone·hansik·baking·hair·sports2·kbs-korean·realtor-1·history-adv)로
      그 시험의 첫 문항을 바로 연다. 시험을 바꾸면 주소·제목도 바뀐다.
-   - ?exam=com1|com2&mode=reg — 「컴활 첫 접수, 1월 4일」 접수 모드(컴활 1·2급만).
+   - ?exam=com1|com2&mode=reg — 「컴활 첫 접수, 1월 4일」 접수 모드(컴활 1·2급).
      대한상의 공지 제634호(2026-12-22) 기준 안내·카드·공유 문구로 바뀌고,
      GA4 이벤트에는 mode:"reg"만 더한다(새 이벤트명 없음).
+   - ?exam=elec-func|hazmat&mode=reg — 「기능사 1회, 1월 5일 10시」 접수 모드(정기 기능사 2종).
+     Q-Net 공고 제2026-195호(2026-11-27) 기준. 같은 엔진·같은 이벤트에 mode:"reg"만 더한다.
    - 서버 요청 0 · 입력값 없음. GA4에는 시험 id·고른 보기 번호·정답 여부·버튼 사용만
      보낸다. 토스 이동 클릭(ssukkeut_first_toss_click)은 assets/ga4-events.js가 보낸다. */
 (() => {
@@ -44,7 +46,10 @@
   const firstStatus = document.getElementById("first-status");
   const h1Exam = document.getElementById("h1-exam");
   const regSection = document.getElementById("reg");
-  const regExamName = document.getElementById("reg-exam-name");
+  const regCards = document.querySelectorAll("[data-reg-group]");
+  const regExamNames = document.querySelectorAll("[data-reg-exam-name]");
+  const heroRegPre = document.getElementById("hero-reg-pre");
+  const heroRegBig = document.getElementById("hero-reg-big");
   const firstHero = document.querySelector(".first-hero");
   const heroKickerFirst = document.getElementById("hero-kicker-first");
   const heroKickerReg = document.getElementById("hero-kicker-reg");
@@ -74,20 +79,65 @@
   const HINT_PICKED = "다른 보기를 누르면 답을 바꿀 수 있습니다. 정답 보기를 누르면 해설이 펼쳐집니다.";
   const HINT_REVEALED = "다시 풀기를 누르면 처음 상태로 돌아갑니다.";
 
-  /* 접수 모드(mode=reg) — 컴활 1·2급만. 문구는 대한상의 공지 제634호(2026-12-22) 기준. */
-  const REG_EXAMS = ["com1", "com2"];
-  const REG = {
-    kicker: "2027 첫 접수",
-    title: "컴활 첫 접수, 1월 4일",
-    titleLines: ["컴활 첫 접수,", "1월 4일"],
-    lede: "대한상의 접수 시스템은 0시 재개 예정. 시험장별 개설 날짜와 시간을 확인하세요.",
-    regionLabel: "시험장별 개설",
-    region: "서울·김해는 1/4 0시, 부산·고양은 10시, 광명은 1/5 10시 이후",
-    checkLabel: "연말 점검",
-    check: "12/30 18시~1/3 24시 홈페이지·접수 시스템·코참패스 중단 예정",
-    guideUrl: "https://license.korcham.net/customer/sangwiGuide.do",
-    guideShort: "license.korcham.net/customer/sangwiGuide.do",
-    noticeUrl: "https://license.korcham.net/customer/noticeview.do?num=269326"
+  /* 접수 모드(mode=reg) — 두 계열.
+     ① com: 컴활 1·2급 — 「컴활 첫 접수, 1월 4일」. 대한상의 공지 제634호(2026-12-22) 기준.
+     ② craftsman: 정기 기능사 1회 — 「기능사 1회, 1월 5일 10시」. Q-Net 공고 제2026-195호(2026-11-27) 기준.
+        쓱끝 20종 가운데 정기 기능사 1회는 전기기능사·위험물기능사 둘뿐이다
+        (지게차운전·한식조리·제과·제빵·미용사(일반)는 상시검정, 드론은 초경량비행장치). */
+  const REG_GROUPS = {
+    com: {
+      exams: ["com1", "com2"],
+      kicker: "2027 첫 접수",
+      title: "컴활 첫 접수, 1월 4일",
+      titlePre: "컴활 첫 접수,",
+      titleBig: "1월 4일",
+      titleLines: ["컴활 첫 접수,", "1월 4일"],
+      lede: "대한상의 접수 시스템은 0시 재개 예정. 시험장별 개설 날짜와 시간을 확인하세요.",
+      heroLede: ["대한상의 접수 시스템은 0시 재개 예정.", "시험장별 개설 날짜와 시간을 확인하세요."],
+      heroNote: ["대한상의 공지 제634호(2026. 12. 22.) 기준.", "지역별 개설 시각은 지역 상공회의소 공지에서 확인하세요."],
+      facts: [
+        { label: "시험장별 개설", value: "서울·김해는 1/4 0시, 부산·고양은 10시, 광명은 1/5 10시 이후" },
+        { label: "연말 점검", value: "12/30 18시~1/3 24시 홈페이지·접수 시스템·코참패스 중단 예정" }
+      ],
+      shareExtra: [],
+      sourceLines: ["지역별 공지 license.korcham.net/customer/sangwiGuide.do"],
+      sourceIsLink: true,
+      shareHead: "2027 첫 접수 — 컴활 첫 접수, 1월 4일",
+      shareLink1: "지역별 접수 안내 https://license.korcham.net/customer/sangwiGuide.do",
+      shareLink2: "대한상의 공지 제634호 https://license.korcham.net/customer/noticeview.do?num=269326",
+      metaDesc: "2027년 컴활 첫 접수는 1월 4일. 대한상의 접수 시스템은 0시 재개 예정. 시험장별 개설 날짜와 시간을 확인하세요. 서울·김해는 1/4 0시, 부산·고양은 10시, 광명은 1/5 10시 이후. 연말 점검 12/30 18시~1/3 24시."
+    },
+    craftsman: {
+      exams: ["elec-func", "hazmat"],
+      kicker: "2027 기능사 1회",
+      title: "기능사 1회, 1월 5일 10시",
+      titlePre: "기능사 1회,",
+      titleBig: "1월 5일 10시",
+      titleLines: ["1월 5일,", "10시."],
+      lede: "Q-Net 원서접수는 첫날 10:00부터 마지막 날 18:00까지.",
+      heroLede: ["Q-Net 원서접수는 첫날 10:00부터 마지막 날 18:00까지."],
+      heroNote: ["Q-Net 공고 제2026-195호(2026. 11. 27.) 기준.", "종목·지역별로 접수 시작 시각이 다를 수 있어요."],
+      facts: [
+        { label: "필기 원서접수", value: "1.5(화) 10:00 ~ 1.8(금) 18:00" },
+        { label: "필기·발표", value: "필기 1.19(화)~1.23(토) · 발표 1.29(금)" }
+      ],
+      shareExtra: ["· 실기: 접수 2.2(화)~2.5(금) · 시험 3.13(토)~3.31(수)"],
+      sourceLines: [
+        "Q-Net 공고 제2026-195호(2026. 11. 27.) · q-net.or.kr",
+        "종목·지역별로 접수 시작 시각이 다를 수 있어요."
+      ],
+      sourceIsLink: false,
+      shareHead: "2027 기능사 1회 — 기능사 1회, 1월 5일 10시",
+      shareLink1: "Q-Net 원서접수 https://www.q-net.or.kr/",
+      shareLink2: "Q-Net 공고 제2026-195호 https://www.q-net.or.kr/man004.do?ARTL_SEQ=5283125&BOARD_ID=Q001",
+      metaDesc: "2027년 기능사 1회 필기 원서접수는 1월 5일 10시부터 1월 8일 18시까지. 필기 1월 19일~23일, 합격자 발표 1월 29일, 실기 3월 13일~31일. 종목·지역별로 접수 시작 시각이 다를 수 있습니다. Q-Net 공고 제2026-195호(2026. 11. 27.) 기준."
+    }
+  };
+
+  const regGroupOf = (examId) => {
+    if (REG_GROUPS.com.exams.includes(examId)) return "com";
+    if (REG_GROUPS.craftsman.exams.includes(examId)) return "craftsman";
+    return null;
   };
 
   const state = { exam: ORDER[0], mode: null, picked: null, revealed: false };
@@ -97,7 +147,7 @@
     const params = new URLSearchParams(window.location.search);
     const param = params.get("exam");
     if (param && ORDER.includes(param)) { state.exam = param; examChosen = true; }
-    if (params.get("mode") === "reg" && REG_EXAMS.includes(state.exam)) state.mode = "reg";
+    if (params.get("mode") === "reg" && regGroupOf(state.exam)) state.mode = "reg";
   } catch (err) { /* 주소를 읽지 못하면 첫 시험(운전면허)으로 시작 */ }
 
   /* ═══ GA4 계측 ═══════════════════════════════════════════════
@@ -110,7 +160,9 @@
       window.bnskGa.track(name, params);
     }
   };
-  const isReg = () => state.mode === "reg" && REG_EXAMS.includes(state.exam);
+  const regGroup = () => (state.mode === "reg" ? regGroupOf(state.exam) : null);
+  const regCfg = () => { const g = regGroup(); return g ? REG_GROUPS[g] : null; };
+  const isReg = () => regGroup() !== null;
   const modeParam = () => (isReg() ? { mode: "reg" } : {});
   const examBase = () => ({ exam_id: state.exam, page_path: PAGE_PATH, ...modeParam() });
 
@@ -313,10 +365,13 @@
     ctx.fillText(url, pad, 1306);
   };
 
-  /* ═══ 접수 카드 그리기 (mode=reg · 컴활 1·2급) ═══════════════
-     「컴활 첫 접수, 1월 4일」 — 대한상의 공지 제634호(2026-12-22) 기준 문구.
-     정답·해설은 싣지 않는다. 지역별 공지 주소는 카드 본문 가까이에 둔다. */
+  /* ═══ 접수 카드 그리기 (mode=reg) ═══════════════════════════
+     ① com 「컴활 첫 접수, 1월 4일」 — 대한상의 공지 제634호(2026-12-22)
+     ② craftsman 「기능사 1회, 1월 5일 10시」 — Q-Net 공고 제2026-195호(2026-11-27)
+     정답·해설은 싣지 않는다. 출처 줄은 카드 본문 가까이에 둔다. */
   const drawReg = (exam) => {
+    const cfg = regCfg();
+    if (!cfg) return;
     const pad = 96;
     const right = W - pad;
     const maxWidth = right - pad;
@@ -369,83 +424,83 @@
     while (subSize > 18 && ctx.measureText(exam.exam).width > nameMax) { subSize -= 1; setFont(500, subSize); }
     ctx.fillText(exam.exam, nameX, iconY + 90);
 
-    /* 키커 · 큰 글 — 컴활 첫 접수, 1월 4일 */
+    /* 키커 · 큰 글 — 컴활은 「컴활 첫 접수, 1월 4일」, 기능사는 「1월 5일, 10시.」 */
     ctx.fillStyle = BLUE;
     setFont(700, 30);
-    ctx.fillText(REG.kicker, pad, 396);
+    ctx.fillText(cfg.kicker, pad, 396);
 
     ctx.fillStyle = INK;
     let t1 = 82;
     setFont(700, t1);
-    while (t1 > 56 && ctx.measureText(REG.titleLines[0]).width > maxWidth) { t1 -= 2; setFont(700, t1); }
-    ctx.fillText(REG.titleLines[0], pad, 500);
+    while (t1 > 56 && ctx.measureText(cfg.titleLines[0]).width > maxWidth) { t1 -= 2; setFont(700, t1); }
+    ctx.fillText(cfg.titleLines[0], pad, 500);
     let t2 = 104;
     setFont(700, t2);
-    while (t2 > 56 && ctx.measureText(REG.titleLines[1]).width > maxWidth) { t2 -= 2; setFont(700, t2); }
-    ctx.fillText(REG.titleLines[1], pad, 622);
+    while (t2 > 56 && ctx.measureText(cfg.titleLines[1]).width > maxWidth) { t2 -= 2; setFont(700, t2); }
+    ctx.fillText(cfg.titleLines[1], pad, 622);
 
-    /* 안내 — 대한상의 접수 시스템은 0시 재개 예정. 시험장별 개설 날짜와 시간을 확인하세요. */
-    setFont(600, 34);
+    /* 안내 — 두 줄을 넘기면 글자를 줄인다 */
+    let ledeSize = 34;
+    setFont(600, ledeSize);
+    let ledeLines = balancedLines(cfg.lede, maxWidth);
+    while (ledeLines.length > 2 && ledeSize > 24) {
+      ledeSize -= 2;
+      setFont(600, ledeSize);
+      ledeLines = balancedLines(cfg.lede, maxWidth);
+    }
+    const ledeLineH = Math.round(ledeSize * 1.35);
     ctx.fillStyle = INK;
-    const ledeLines = balancedLines(REG.lede, maxWidth);
-    ledeLines.forEach((line, i) => ctx.fillText(line, pad, 704 + i * 46));
+    ledeLines.forEach((line, i) => ctx.fillText(line, pad, 704 + i * ledeLineH));
 
-    /* 사실 — 시험장별 개설 · 연말 점검 (박스 높이는 실제 줄 수에 맞춘다) */
+    /* 사실 — 각 항목 값은 두 줄을 넘기면 글자를 줄이고, 박스 높이는 실제 줄 수에 맞춘다 */
     const bx = pad + 34;
     const bMax = right - pad - 68;
-    let factSize = 30;
-    setFont(600, factSize);
-    let regionLines = balancedLines(REG.region, bMax);
-    while (regionLines.length > 2 && factSize > 22) {
-      factSize -= 2;
-      setFont(600, factSize);
-      regionLines = balancedLines(REG.region, bMax);
-    }
-    const regionLineH = Math.round(factSize * 1.27);
-    let checkSize = 30;
-    setFont(600, checkSize);
-    let checkLines = balancedLines(REG.check, bMax);
-    while (checkLines.length > 2 && checkSize > 22) {
-      checkSize -= 2;
-      setFont(600, checkSize);
-      checkLines = balancedLines(REG.check, bMax);
-    }
-    const checkLineH = Math.round(checkSize * 1.27);
-
+    const factLayout = cfg.facts.map((f) => {
+      let size = 30;
+      setFont(600, size);
+      let lines = balancedLines(f.value, bMax);
+      while (lines.length > 2 && size > 22) {
+        size -= 2;
+        setFont(600, size);
+        lines = balancedLines(f.value, bMax);
+      }
+      return { label: f.label, lines, size, lineH: Math.round(size * 1.27) };
+    });
     const boxY = 806;
     const padTop = 46;
     const labelGap = 40;
     const rowGap = 50;
-    const guideGap = 46;
-    const boxH = padTop + labelGap + (regionLines.length - 1) * regionLineH + rowGap
-      + labelGap + (checkLines.length - 1) * checkLineH + guideGap + 24;
+    const sourceGap = 46;
+    const sourceLineH = 32;
+    const sourceCount = cfg.sourceLines.length;
+    const boxH = padTop
+      + factLayout.reduce((acc, f) => acc + labelGap + (f.lines.length - 1) * f.lineH, 0)
+      + rowGap * (factLayout.length - 1)
+      + sourceGap + (sourceCount - 1) * sourceLineH + 24;
     ctx.fillStyle = "#F5F5F7";
     roundRect(pad, boxY, right - pad, boxH, 28);
     ctx.fill();
 
     let by = boxY + padTop;
-    ctx.fillStyle = MUTED;
-    setFont(700, 23);
-    ctx.fillText(REG.regionLabel, bx, by);
+    factLayout.forEach((f) => {
+      ctx.fillStyle = MUTED;
+      setFont(700, 23);
+      ctx.fillText(f.label, bx, by);
+      ctx.fillStyle = INK;
+      setFont(600, f.size);
+      f.lines.forEach((line, i) => ctx.fillText(line, bx, by + labelGap + i * f.lineH));
+      by = by + labelGap + (f.lines.length - 1) * f.lineH + rowGap;
+    });
+    const lastValueY = by - rowGap;
 
-    ctx.fillStyle = INK;
-    setFont(600, factSize);
-    regionLines.forEach((line, i) => ctx.fillText(line, bx, by + labelGap + i * regionLineH));
-    by = by + labelGap + (regionLines.length - 1) * regionLineH + rowGap;
-
-    ctx.fillStyle = MUTED;
-    setFont(700, 23);
-    ctx.fillText(REG.checkLabel, bx, by);
-
-    ctx.fillStyle = INK;
-    setFont(600, checkSize);
-    checkLines.forEach((line, i) => ctx.fillText(line, bx, by + labelGap + i * checkLineH));
-    const lastValueY = by + labelGap + (checkLines.length - 1) * checkLineH;
-
-    /* 지역별 공지 주소 — 카드 본문 가까이 */
-    ctx.fillStyle = BLUE;
-    setFont(500, 22);
-    ctx.fillText(`지역별 공지 ${REG.guideShort}`, bx, lastValueY + guideGap);
+    /* 출처 줄 — 컴활은 링크(파랑), 기능사는 공고 각주(회색). 폭을 넘으면 글자를 줄인다. */
+    ctx.fillStyle = cfg.sourceIsLink ? BLUE : MUTED;
+    cfg.sourceLines.forEach((line, i) => {
+      let size = 22;
+      setFont(500, size);
+      while (size > 17 && ctx.measureText(line).width > bMax) { size -= 1; setFont(500, size); }
+      ctx.fillText(line, bx, lastValueY + sourceGap + i * sourceLineH);
+    });
 
     /* 하단 — 역할 분리 문구 + 접수 모드 웹 주소 */
     hairline(pad, 1140, right);
@@ -479,12 +534,13 @@
      (헤드리스 검증에서 '옳'만 깨져 보인 원인 — 시험을 바꿀 때 scheduleDraw가 먼저 그렸다).
      → 카드에 실제로 그리는 글자를 넘겨 조각을 기다리고, 도착할 때마다 다시 그린다. */
   const cardText = (exam) => {
-    if (isReg()) {
+    const cfg = regCfg();
+    if (cfg) {
       return [
         "쓱끝", "첫 장, 쓱.", exam.name, exam.exam,
-        REG.kicker, REG.title, REG.titleLines.join(" "), REG.lede,
-        REG.regionLabel, REG.region, REG.checkLabel, REG.check,
-        `지역별 공지 ${REG.guideShort}`,
+        cfg.kicker, cfg.title, cfg.titleLines.join(" "), cfg.lede,
+        ...cfg.facts.flatMap((f) => [f.label, f.value]),
+        ...cfg.sourceLines,
         "정답·해설은 웹의 '첫 장, 쓱.'에서.",
         `토스에서는 쓱끝 ${exam.name} 문제를 더 풀어 보세요.`,
         `bnsklabs.com/ssukkeut/first/?exam=${exam.id}&mode=reg`
@@ -514,16 +570,17 @@
   /* ═══ 공유 문구 (정답·해설 없음) ═════════════════════════════ */
   const shareText = () => {
     const exam = byId(state.exam);
-    if (isReg()) {
+    const cfg = regCfg();
+    if (cfg) {
       return [
-        `2027 첫 접수 — ${REG.title}`,
+        cfg.shareHead,
         "",
-        REG.lede,
-        `· ${REG.regionLabel}: ${REG.region}`,
-        `· ${REG.checkLabel}: ${REG.check}`,
+        cfg.lede,
+        ...cfg.facts.map((f) => `· ${f.label}: ${f.value}`),
+        ...cfg.shareExtra,
         "",
-        `지역별 접수 안내 ${REG.guideUrl}`,
-        `대한상의 공지 제634호 ${REG.noticeUrl}`,
+        cfg.shareLink1,
+        cfg.shareLink2,
         "",
         "정답·해설은 웹의 '첫 장, 쓱.'에서.",
         `${exam.webUrl}&mode=reg`,
@@ -605,11 +662,12 @@
   const syncHead = () => {
     if (!examChosen) return;
     const exam = byId(state.exam);
-    const title = isReg()
-      ? `컴활 첫 접수, 1월 4일 · 쓱끝 ${exam.name} · BNSK LABS`
+    const cfg = regCfg();
+    const title = cfg
+      ? `${cfg.title} · 쓱끝 ${exam.name} · BNSK LABS`
       : `첫 장, 쓱. · 2027 ${exam.name} 1번 문제 · BNSK LABS`;
-    const desc = isReg()
-      ? `2027년 컴활 첫 접수는 1월 4일. 대한상의 접수 시스템은 0시 재개 예정. 시험장별 개설 날짜와 시간을 확인하세요. 서울·김해는 1/4 0시, 부산·고양은 10시, 광명은 1/5 10시 이후. 연말 점검 12/30 18시~1/3 24시.`
+    const desc = cfg
+      ? cfg.metaDesc
       : `2027년 첫 시험, 첫 장은 이 한 문제로 시작. 쓱끝 ${exam.name}(${exam.exam}) 1번 문제와 정답·해설을 보고, 정답이 없는 첫 장 카드(1080×1350)와 공유 문구를 만들 수 있습니다.`;
     document.title = title;
     setMeta('meta[name="description"]', desc);
@@ -619,10 +677,13 @@
     setMeta('meta[name="twitter:description"]', desc);
   };
 
-  /* ═══ 접수 모드 화면 전환 (mode=reg · 컴활 1·2급) ══════════ */
+  /* ═══ 접수 모드 화면 전환 (mode=reg · 컴활 1·2급 / 기능사 1회) ══════ */
   const syncRegUi = () => {
-    const reg = isReg();
+    const g = regGroup();
+    const reg = g !== null;
+    const cfg = reg ? REG_GROUPS[g] : null;
     if (regSection) regSection.hidden = !reg;
+    regCards.forEach((el) => { el.hidden = !(reg && el.dataset.regGroup === g); });
     if (firstHero) firstHero.classList.toggle("is-reg", reg);
     const pairs = [
       [heroKickerFirst, heroKickerReg], [heroTitleFirst, heroTitleReg],
@@ -632,7 +693,14 @@
       if (normal) normal.hidden = reg;
       if (regEl) regEl.hidden = !reg;
     });
-    if (regExamName) regExamName.textContent = byId(state.exam).name;
+    if (cfg) {
+      if (heroKickerReg) heroKickerReg.textContent = cfg.kicker;
+      if (heroRegPre) heroRegPre.textContent = cfg.titlePre;
+      if (heroRegBig) heroRegBig.textContent = cfg.titleBig;
+      if (heroLedeReg) heroLedeReg.innerHTML = cfg.heroLede.join("<br>");
+      if (heroNoteReg) heroNoteReg.innerHTML = cfg.heroNote.join("<br>");
+    }
+    regExamNames.forEach((el) => { el.textContent = byId(state.exam).name; });
     if (heroCta) {
       heroCta.setAttribute("href", reg ? "#reg" : "#first");
       heroCta.textContent = reg ? "접수 안내 보기" : "문제 풀기";
@@ -662,8 +730,9 @@
       tossLink.setAttribute("aria-label", `토스에서 쓱끝 ${exam.name} 문제 더 풀기`);
       tossLink.innerHTML = `토스에서 쓱끝 ${exam.name} 문제 더 풀기 <span class="arrow" aria-hidden="true">→</span>`;
     }
-    canvas.setAttribute("aria-label", isReg()
-      ? `${exam.name} 컴활 첫 접수, 1월 4일 접수 카드 미리보기`
+    const cfgNow = regCfg();
+    canvas.setAttribute("aria-label", cfgNow
+      ? `${exam.name} ${cfgNow.title} 접수 카드 미리보기`
       : `${exam.name} 첫 장, 쓱. 카드 미리보기`);
     syncRegUi();
   };
@@ -729,8 +798,10 @@
       }
       return;
     }
+    const prevGroup = regGroupOf(state.exam);
     state.exam = id;
-    if (state.mode === "reg" && !REG_EXAMS.includes(id)) state.mode = null;
+    /* 접수 모드는 같은 계열 안에서만 유지한다(컴활 1↔2급, 전기기능사↔위험물기능사). */
+    if (state.mode === "reg" && regGroupOf(id) !== prevGroup) state.mode = null;
     state.picked = null;
     state.revealed = false;
     examChosen = true;

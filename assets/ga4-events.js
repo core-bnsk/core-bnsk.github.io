@@ -8,7 +8,8 @@
        (placement: header|footer|banner|content, link_url, link_text, page_path)
    - ssukkeut_first_toss_click : /ssukkeut/first/ 「첫 장, 쓱.」에서 그 시험의 토스
        '문제 더 풀기' 링크 클릭 (exam_id, page_path) — a[data-first-toss].
-       클릭 시점 주소가 ?mode=reg&exam=com1|com2 인 접수 모드일 때만 mode:"reg"를 더한다.
+       클릭 시점 주소가 ?mode=reg&exam=com1|com2 (컴활 1·2급) 또는
+       exam=elec-func|hazmat (기능사 1회)인 접수 모드일 때만 mode:"reg"를 더한다.
    - ssukkeut_cheer_generate / _copy / _download : cheer.js 안에서 직접 보낸다.
    - ssukkeut_first_exam / _answer / _download / _copy : first.js 안에서 직접 보낸다.
 
@@ -32,13 +33,15 @@
   var pagePath = function () {
     return window.location.pathname;
   };
-  /* 클릭 시점의 현재 주소로 접수 모드(?mode=reg, exam=com1|com2)를 판별한다.
+  /* 클릭 시점의 현재 주소로 접수 모드(?mode=reg)를 판별한다.
+     컴활 1·2급(com1·com2)과 기능사 1회(elec-func·hazmat)만 접수 모드다.
      진입 때 값을 고정하면 컴활 접수 → SQLD 전환 뒤에도 mode:"reg"가 붙는다. */
   var isRegMode = function () {
     try {
       var q = new URLSearchParams(window.location.search);
       var exam = q.get("exam");
-      return q.get("mode") === "reg" && (exam === "com1" || exam === "com2");
+      return q.get("mode") === "reg" &&
+        (exam === "com1" || exam === "com2" || exam === "elec-func" || exam === "hazmat");
     } catch (err) { return false; }
   };
 

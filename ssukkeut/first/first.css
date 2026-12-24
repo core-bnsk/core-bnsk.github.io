@@ -42,7 +42,7 @@
   text-wrap: balance;
 }
 
-/* 접수 모드(mode=reg · 컴활 1·2급) — 히어로 문구 교체 */
+/* 접수 모드(mode=reg · 컴활 1·2급 / 기능사 1회) — 히어로 문구 교체 */
 .first-hero .reg-pre {
   display: block;
   font-size: 0.46em;
@@ -454,8 +454,9 @@
 /* FAQ 답변은 링크 앞뒤로 텍스트 노드가 나뉘어 마지막 줄에 한 어절만 남기 쉽다 */
 .first-page .faq-min-item p { text-wrap: pretty; }
 
-/* ═══ 접수 안내 — mode=reg (컴활 1·2급) ════════════════════ */
+/* ═══ 접수 안내 — mode=reg (com: 컴활 1·2급 / craftsman: 전기기능사·위험물기능사) ═══ */
 .reg[hidden] { display: none !important; }
+.reg-card[hidden] { display: none !important; }
 .first-hero [hidden] { display: none !important; }
 .reg { padding-top: 0; padding-bottom: 0; }
 .reg-card {
