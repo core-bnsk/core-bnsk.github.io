@@ -807,12 +807,8 @@
   }
 
   /* ---------- 7일 수요 확인 ---------- */
-  function params(extra) {
-    var a = state.answers;
-    var p = { age_band: a.age, concern: a.focus, frequency: a.freq, daily_time: a.time, style: a.style };
-    for (var k in extra) p[k] = extra[k];
-    return p;
-  }
+  /* GA4에는 관심·가격 판정에 필요한 값만 보냅니다. 5문항 답(연령대·신경 쓰이는 곳·운동 빈도·하루 시간·선호 방식)은
+     루틴 계산에만 쓰고 이 기기의 브라우저 저장소(localStorage)에만 둡니다. */
 
   function renderDemand() {
     var done = !!(state.interest && state.price);
@@ -838,7 +834,7 @@
       x.setAttribute('aria-checked', x === b ? 'true' : 'false');
     });
     save();
-    track('core40_interest', params({ response: state.interest }));
+    track('core40_interest', { response: state.interest });
     setTimeout(function () {
       el.dStep1.hidden = true;
       el.dStep2.hidden = false;
@@ -854,7 +850,7 @@
       x.setAttribute('aria-checked', x === b ? 'true' : 'false');
     });
     save();
-    track('core40_price_pick', params({ price_option: state.price, response: state.interest }));
+    track('core40_price_pick', { price_option: state.price, response: state.interest });
     setTimeout(function () {
       el.dStep2.hidden = true;
       el.dDone.hidden = false;
