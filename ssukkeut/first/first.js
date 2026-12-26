@@ -14,7 +14,9 @@
    - ?exam=elec-func|hazmat&mode=reg — 「기능사 1회, 1월 5일 10시」 접수 모드(정기 기능사 2종).
      Q-Net 공고 제2026-195호(2026-11-27) 기준. 같은 엔진·같은 이벤트에 mode:"reg"만 더한다.
    - 서버 요청 0 · 입력값 없음. GA4에는 시험 id·고른 보기 번호·정답 여부·버튼 사용만
-     보낸다. 토스 이동 클릭(ssukkeut_first_toss_click)은 assets/ga4-events.js가 보낸다. */
+     보낸다. 토스 이동 클릭(ssukkeut_first_toss_click)은 assets/ga4-events.js가 보낸다.
+   - 토스 이동 CTA 위 1줄(TOSS_NOTE)은 12/26 콘솔 유입 TOP3(com2·isa·driver)에만 붙는다.
+     링크는 기존 #first-toss 하나 그대로라 이벤트 이름·파라미터는 바뀌지 않는다. */
 (() => {
   "use strict";
 
@@ -43,6 +45,7 @@
   const actionStatus = document.getElementById("action-status");
   const shareBody = document.getElementById("share-body");
   const tossLink = document.getElementById("first-toss");
+  const tossNote = document.getElementById("first-toss-note");
   const firstStatus = document.getElementById("first-status");
   const h1Exam = document.getElementById("h1-exam");
   const regSection = document.getElementById("reg");
@@ -78,6 +81,14 @@
   const HINT_DEFAULT = "보기를 고르지 않아도 정답과 해설을 바로 볼 수 있습니다.";
   const HINT_PICKED = "다른 보기를 누르면 답을 바꿀 수 있습니다. 정답 보기를 누르면 해설이 펼쳐집니다.";
   const HINT_REVEALED = "다시 풀기를 누르면 처음 상태로 돌아갑니다.";
+
+  /* 토스 이동 CTA 위 1줄 — 12/26 콘솔 실측 유입 TOP3(컴활 2급·산업안전기사·운전면허)에만 붙인다.
+     운전면허는 앱 안에서 40문항 실전 모의를 '40문제 연습'이라 부른다(engine AppHeader). */
+  const TOSS_NOTE = {
+    com2: "오늘 3분만 풀면 토스에서 오답 덱과 실전 모의까지 무료로 이어집니다.",
+    isa: "오늘 3분만 풀면 토스에서 오답 덱과 실전 모의까지 무료로 이어집니다.",
+    driver: "오늘 3분만 풀면 토스에서 오답 덱과 40문제 연습까지 무료로 이어집니다."
+  };
 
   /* 접수 모드(mode=reg) — 두 계열.
      ① com: 컴활 1·2급 — 「컴활 첫 접수, 1월 4일」. 대한상의 공지 제634호(2026-12-22) 기준.
@@ -729,6 +740,11 @@
       tossLink.dataset.firstToss = exam.id;
       tossLink.setAttribute("aria-label", `토스에서 쓱끝 ${exam.name} 문제 더 풀기`);
       tossLink.innerHTML = `토스에서 쓱끝 ${exam.name} 문제 더 풀기 <span class="arrow" aria-hidden="true">→</span>`;
+    }
+    if (tossNote) {
+      const note = TOSS_NOTE[exam.id] || "";
+      tossNote.textContent = note;
+      tossNote.hidden = !note;
     }
     const cfgNow = regCfg();
     canvas.setAttribute("aria-label", cfgNow

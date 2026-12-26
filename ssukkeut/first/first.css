@@ -313,6 +313,19 @@
   text-wrap: balance;
 }
 
+/* 토스 이동 CTA 위 1줄 실익 안내 — 유입 TOP3(컴활 2급·산업안전기사·운전면허)에만 보인다 */
+.q-toss-note {
+  margin-top: 18px;
+  font-size: 13px;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: var(--muted);
+  word-break: keep-all;
+  text-wrap: pretty;
+}
+.q-toss-note[hidden] { display: none; }
+.q-toss-note:not([hidden]) + .q-toss-link { margin-top: 8px; }
+
 /* 정답 확인 뒤 해설 바로 아래에 이어지는 해당 시험 토스 더 풀기 링크 */
 .q-toss-link {
   display: flex;
