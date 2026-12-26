@@ -105,7 +105,7 @@
       titleLines: ["컴활 첫 접수,", "1월 4일"],
       lede: "대한상의 접수 시스템은 0시 재개 예정. 시험장별 개설 날짜와 시간을 확인하세요.",
       heroLede: ["대한상의 접수 시스템은 0시 재개 예정.", "시험장별 개설 날짜와 시간을 확인하세요."],
-      heroNote: ["대한상의 공지 제634호(2026. 12. 22.) 기준.", "지역별 개설 시각은 지역 상공회의소 공지에서 확인하세요."],
+      heroNote: ["대한상의 공지 제634호(2026. 12. 22.) 기준.", "지역별 개설 시각은 해당 상공회의소 공지에서 확인하세요."],
       facts: [
         { label: "시험장별 개설", value: "서울·김해는 1/4 0시, 부산·고양은 10시, 광명은 1/5 10시 이후" },
         { label: "연말 점검", value: "12/30 18시~1/3 24시 홈페이지·접수 시스템·코참패스 중단 예정" }
@@ -160,6 +160,17 @@
     if (param && ORDER.includes(param)) { state.exam = param; examChosen = true; }
     if (params.get("mode") === "reg" && regGroupOf(state.exam)) state.mode = "reg";
   } catch (err) { /* 주소를 읽지 못하면 첫 시험(운전면허)으로 시작 */ }
+
+  /* 접수 모드가 아닌 시험에 남아 있는 ?mode=reg 는 주소에서 지운다(?exam=isa&mode=reg → ?exam=isa).
+     화면은 원래 일반 모드로 열리지만 주소를 그대로 복사해 공유하면 mode=reg가 따라붙어 오해를 준다. */
+  try {
+    const p0 = new URLSearchParams(window.location.search);
+    if (p0.get("mode") === "reg" && state.mode !== "reg") {
+      const u0 = new URL(window.location.href);
+      u0.searchParams.delete("mode");
+      window.history.replaceState(null, "", u0.toString());
+    }
+  } catch (err) { /* 주소를 만질 수 없는 환경이면 그냥 둔다 */ }
 
   /* ═══ GA4 계측 ═══════════════════════════════════════════════
      공용 assets/ga4-events.js의 bnskGa.track으로 이벤트를 보낸다.
@@ -806,6 +817,18 @@
   };
 
   /* ═══ 1. 시험 고르기 ═══════════════════════════════════════ */
+  /* 좁은 화면에서는 20종 칩이 한 줄 가로 스트립이다 — 고른 칩이 보이도록 가로만 맞춘다. */
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const revealSelectedExam = (smooth) => {
+    if (switchEl.scrollWidth <= switchEl.clientWidth + 1) return;
+    const el = switchEl.querySelector(".first-exam.is-selected");
+    if (!el) return;
+    const box = switchEl.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    const left = switchEl.scrollLeft + (r.left - box.left) - (switchEl.clientWidth - r.width) / 2;
+    switchEl.scrollTo({ left: Math.max(0, left), behavior: smooth && !reduceMotion ? "smooth" : "auto" });
+  };
+
   const selectExam = (id, focus) => {
     if (!ORDER.includes(id) || state.exam === id) {
       if (focus) {
@@ -829,6 +852,7 @@
     syncUrl();
     scheduleDraw();
     whenCardFontsReady(byId(id));
+    revealSelectedExam(true);
     track("ssukkeut_first_exam", examBase());
     announce(`${byId(id).name}로 바꿨습니다.`);
     if (focus) {
@@ -1017,6 +1041,16 @@
   renderOptions();
   render();
   draw();
+  revealSelectedExam(false);
+  window.addEventListener("load", () => revealSelectedExam(false));
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => revealSelectedExam(false));
+  }
+  let switchResizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(switchResizeTimer);
+    switchResizeTimer = window.setTimeout(() => revealSelectedExam(false), 120);
+  });
 
   /* 카드에만 쓰인 글자의 서브셋이 늦게 도착하면 그때 다시 그린다 */
   if (document.fonts && document.fonts.addEventListener) {
