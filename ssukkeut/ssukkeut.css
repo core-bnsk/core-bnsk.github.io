@@ -10,13 +10,14 @@
   --bg: #FFFFFF;
   --surface: #F5F5F7;
   --ink: #1D1D1F;
-  --muted: #6E6E73;
-  --subtle: #86868B;
+  --muted: #5E5E64;
+  --subtle: #6E6E73;
   --hairline: #D2D2D7;
   --line: rgba(0, 0, 0, .08);
   --line-dark: rgba(0, 0, 0, .16);
   --blue: #0071E3;
-  --blue-hover: #0077ED;
+  --blue-hover: #0066CC;
+  --blue-text: #0062C4;   /* 흰 배경·--surface·--blue-soft 위 작은 파란 글자 — WCAG AA 4.5:1 이상 */
   --blue-soft: rgba(0, 113, 227, .08);
   --pill: 980px;
   --radius: 28px;
@@ -63,6 +64,8 @@ a:focus-visible, summary:focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 3px;
 }
+/* 건너뛰기 링크가 향하는 main — programmatic focus 자리에만 outline을 지운다 */
+main:focus { outline: none; }
 
 [id] { scroll-margin-top: 84px; }
 
@@ -100,6 +103,7 @@ a:focus-visible, summary:focus-visible {
 }
 .head-mark {
   display: inline-flex; align-items: baseline; gap: 7px;
+  padding: 10px 0; /* 터치 영역 44px 이상 — 높이 25px 글자 + 위아래 여백 */
   font-size: 17px; font-weight: 700; letter-spacing: -0.02em;
   color: var(--ink); white-space: nowrap;
 }
@@ -124,7 +128,7 @@ a:focus-visible, summary:focus-visible {
 }
 .hero-kicker {
   font-size: 17px; font-weight: 600; letter-spacing: -0.01em;
-  color: var(--blue);
+  color: var(--blue-text);
 }
 .hero-title {
   margin-top: 10px;
@@ -184,7 +188,7 @@ a:focus-visible, summary:focus-visible {
 .quick-pill:active { transform: scale(.98); transition-duration: .12s; }
 .quick-pill img { width: 22px; height: 22px; border-radius: 6px; }
 .quick-pill .arrow {
-  display: inline-block; color: var(--blue);
+  display: inline-block; color: var(--blue-text);
   transition: transform .3s cubic-bezier(.22, 1, .36, 1);
 }
 .quick-pill:hover .arrow, .quick-pill:focus-visible .arrow { transform: translateX(3px); }
@@ -192,7 +196,7 @@ a:focus-visible, summary:focus-visible {
 .quick-pill-first {
   padding-left: 16px;
   background: var(--blue-soft);
-  color: var(--blue);
+  color: var(--blue-text);
 }
 .quick-pill-first:hover { background: rgba(0, 113, 227, .14); }
 
@@ -229,7 +233,7 @@ a:focus-visible, summary:focus-visible {
 }
 .sec-eyebrow {
   font-size: 15px; font-weight: 600; letter-spacing: -0.01em;
-  color: var(--blue);
+  color: var(--blue-text);
 }
 .sec-title {
   margin-top: 8px;
@@ -283,7 +287,7 @@ a:focus-visible, summary:focus-visible {
   color: var(--subtle);
   transition: color .25s;
 }
-.filter-tab.is-active .filter-count { color: var(--blue); }
+.filter-tab.is-active .filter-count { color: var(--blue-text); }
 .filter-indicator {
   position: absolute; left: 0; bottom: 0;
   width: 0; height: 2px;
@@ -332,7 +336,7 @@ a:focus-visible, summary:focus-visible {
   padding: 6px 12px;
   border-radius: var(--pill);
   background: var(--blue-soft);
-  color: var(--blue);
+  color: var(--blue-text);
   font-size: 13px; font-weight: 600; letter-spacing: -0.01em;
   line-height: 1.2;
 }
@@ -378,7 +382,7 @@ a:focus-visible, summary:focus-visible {
   padding-top: 28px;
   display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
 }
-.exam-go { min-height: 44px; padding: 0 24px; font-size: 15px; }
+.exam-go { min-height: 46px; padding: 0 24px; font-size: 15px; }
 .exam-source {
   font-size: 12.5px; line-height: 1.45; letter-spacing: -0.01em;
   color: var(--subtle);
@@ -423,7 +427,7 @@ a:focus-visible, summary:focus-visible {
 .cheer-entry-copy { color: var(--ink); font-weight: 500; }
 .cheer-entry-name {
   display: inline-flex; align-items: center; gap: 6px;
-  color: var(--blue); font-weight: 600;
+  color: var(--blue-text); font-weight: 600;
 }
 .cheer-entry-arrow {
   display: inline-block;
@@ -457,7 +461,7 @@ a:focus-visible, summary:focus-visible {
   width: 36px; height: 36px;
   border-radius: 50%;
   background: var(--blue-soft);
-  color: var(--blue);
+  color: var(--blue-text);
   font-size: 15px; font-weight: 700; letter-spacing: 0;
   transition: transform .35s cubic-bezier(.22, 1, .36, 1), background .3s, color .3s;
 }
@@ -498,9 +502,10 @@ a:focus-visible, summary:focus-visible {
   padding: 18px 56px 18px 24px;
   font-size: 17px; font-weight: 600; line-height: 1.45; letter-spacing: -0.02em;
   color: var(--ink);
+  text-wrap: balance; /* 좁은 화면에서 마지막 줄에 한 어절만 남는 고아 줄 방지 */
   transition: color .2s;
 }
-.faq-min-item summary:hover { color: var(--blue); }
+.faq-min-item summary:hover { color: var(--blue-text); }
 .faq-min-item[open] summary { color: var(--ink); }
 .faq-min-item summary::-webkit-details-marker { display: none; }
 .faq-min-item summary::after {
@@ -571,7 +576,7 @@ a:focus-visible, summary:focus-visible {
   font-size: 13px; letter-spacing: -0.01em;
   color: var(--muted);
 }
-.foot-row a { transition: color .2s; }
+.foot-row a { display: inline-flex; align-items: center; min-height: 24px; transition: color .2s; }
 .foot-row a:hover { color: var(--blue); }
 .foot-legal {
   max-width: var(--maxw);
@@ -626,7 +631,8 @@ a:focus-visible, summary:focus-visible {
     order: 3; width: 100%; justify-content: center; gap: 24px;
     border-top: 1px solid var(--line);
   }
-  .head-nav a { min-height: 38px; font-size: 13px; }
+  .head-nav a { min-height: 44px; min-width: 44px; justify-content: center; padding: 0 4px; font-size: 13px; }
+  .foot-row a { min-height: 44px; }
   .hero { padding-top: clamp(64px, 10vh, 96px); padding-bottom: clamp(56px, 9vh, 88px); }
   .hero-cta .pill { min-height: 46px; padding: 0 24px; }
   .foot-row { justify-content: center; text-align: center; }
