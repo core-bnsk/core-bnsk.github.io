@@ -109,6 +109,9 @@
 
 <!-- ═══════════ HERO ═══════════ -->
 <section class="hero first-hero" aria-labelledby="fs-title">
+  <!-- D-day 배지 — 2027 1월 접수(컴활 1·2급 1.4 0시 · 기능사 1회 1.5 10시). 1/5가 지나면 숨긴다 -->
+  <p class="dday-badge reveal" id="dday-badge"><span class="dday-tag">1월 접수</span><span class="dday-text">컴활 1·2급 <strong>1월 4일 0시</strong> · 기능사 1회 <strong>1월 5일 10시</strong></span><span class="dday-note">시험장별 시각은 다를 수 있어요</span></p>
+  <script>if (Date.now() >= Date.parse("2027-01-06T00:00:00+09:00")) document.getElementById("dday-badge").hidden = true;</script>
   <p class="hero-kicker reveal"><span id="hero-kicker-first">쓱끝 · 2027</span><span id="hero-kicker-reg" hidden>2027 첫 접수</span></p>
   <h1 class="hero-title reveal" id="fs-title"><span id="hero-title-first">첫 장, 쓱.<br><span class="hero-accent"><span id="h1-exam">운전면허</span> <span class="h1-tail">1번 문제.</span></span></span><span id="hero-title-reg" hidden><span class="reg-pre" id="hero-reg-pre">컴활 첫 접수,</span> <span class="hero-accent reg-big" id="hero-reg-big">1월 4일</span></span></h1>
   <p class="hero-lede reveal"><span id="hero-lede-first">준비하는 시험을 고르면<br>1번 문제와 해설이 바로 열립니다.</span><span id="hero-lede-reg" hidden>대한상의 접수 시스템은 0시 재개 예정.<br>시험장별 개설 날짜와 시간을 확인하세요.</span></p>
