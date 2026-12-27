@@ -45,7 +45,7 @@
     } catch (err) { return false; }
   };
 
-  /* 시험 '풀어보기' 링크에서 exam_id(18종 slug)를 읽는다 */
+  /* 시험 '풀어보기' 링크에서 exam_id(24종 slug)를 읽는다 */
   var examIdOf = function (a) {
     /* 링크에 data-exam을 직접 단 경우(히어로 간판 2종 .quick-pill 등) */
     var direct = a.getAttribute("data-exam");

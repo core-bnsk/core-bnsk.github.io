@@ -535,7 +535,7 @@
   .first-hero .hero-cta .pill { min-height: 46px; padding: 0 26px; }
   .q-card { padding: 20px 18px 24px; }
 
-  /* 시험 고르기 — 20종을 한 줄 가로 스트립으로 (2열 10줄 → 1줄 48px) */
+  /* 시험 고르기 — 24종을 한 줄 가로 스트립으로 (2열 10줄 → 1줄 48px) */
   .first-switch {
     display: flex;
     flex-wrap: nowrap;

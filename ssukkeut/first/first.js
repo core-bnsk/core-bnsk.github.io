@@ -1,12 +1,13 @@
-/* BNSK LABS — /ssukkeut/first/ 「첫 장, 쓱.」 — 쓱끝 20종
+/* BNSK LABS — /ssukkeut/first/ 「첫 장, 쓱.」 — 쓱끝 24종
    0원 · 전부 브라우저 안에서 끝나는 정적 페이지.
    - 문항 데이터는 first-data.js (core-bnsk/ssukkeut 공개 버전 데이터의 각 앱 questions[0]을 한 글자도 바꾸지 않고 옮겼다).
-   - 시험별 첫 문항은 4지 17종 · 5지 3종(공인중개사 1차·KBS한국어·한국사) 원문 그대로다.
+   - 시험별 첫 문항은 4지 21종 · 5지 3종(공인중개사 1차·KBS한국어·한국사) 원문 그대로다.
    - 정답·해설은 이 웹페이지에서만 보여 주고, 카드(1080×1350)와 공유 문구에는
      정답을 싣지 않는다.
    - 바깥으로 나가는 링크는 그 시험의 쓱끝 공식 토스 공유 링크(단방향 유입)뿐이다.
-   - ?exam=<slug> (20종: driver·com2·sqld·com1·eip·adsp·elec-eng·elec-func·isa·fire-elec·
-     hazmat·forklift·drone·hansik·baking·hair·sports2·kbs-korean·realtor-1·history-adv)로
+   - ?exam=<slug> (24종: driver·com2·sqld·com1·eip·adsp·elec-eng·elec-func·isa·fire-elec·
+     hazmat·forklift·drone·hansik·baking·hair·sports2·kbs-korean·realtor-1·history-adv·
+     excavator·welding·jobcounselor2·hazmat-ind)로
      그 시험의 첫 문항을 바로 연다. 시험을 바꾸면 주소·제목도 바뀐다.
    - ?exam=com1|com2&mode=reg — 「컴활 첫 접수, 1월 4일」 접수 모드(컴활 1·2급).
      대한상의 공지 제634호(2026-12-22) 기준 안내·카드·공유 문구로 바뀌고,
@@ -93,8 +94,9 @@
   /* 접수 모드(mode=reg) — 두 계열.
      ① com: 컴활 1·2급 — 「컴활 첫 접수, 1월 4일」. 대한상의 공지 제634호(2026-12-22) 기준.
      ② craftsman: 정기 기능사 1회 — 「기능사 1회, 1월 5일 10시」. Q-Net 공고 제2026-195호(2026-11-27) 기준.
-        쓱끝 20종 가운데 정기 기능사 1회는 전기기능사·위험물기능사 둘뿐이다
-        (지게차운전·한식조리·제과·제빵·미용사(일반)는 상시검정, 드론은 초경량비행장치). */
+        쓱끝 24종 가운데 정기 기능사 1회는 전기기능사·위험물기능사 둘뿐이다
+        (지게차운전·한식조리·제과·제빵·미용사(일반)·굴착기운전은 상시검정, 드론은 초경량비행장치,
+        피복아크용접기능사는 2027~2030 출제기준). */
   const REG_GROUPS = {
     com: {
       exams: ["com1", "com2"],
@@ -817,7 +819,7 @@
   };
 
   /* ═══ 1. 시험 고르기 ═══════════════════════════════════════ */
-  /* 좁은 화면에서는 20종 칩이 한 줄 가로 스트립이다 — 고른 칩이 보이도록 가로만 맞춘다. */
+  /* 좁은 화면에서는 24종 칩이 한 줄 가로 스트립이다 — 고른 칩이 보이도록 가로만 맞춘다. */
   const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const revealSelectedExam = (smooth) => {
     if (switchEl.scrollWidth <= switchEl.clientWidth + 1) return;

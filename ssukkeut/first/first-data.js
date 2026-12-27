@@ -1,8 +1,9 @@
-/* BNSK LABS — /ssukkeut/first/ 「첫 장, 쓱.」 문항 데이터 — 쓱끝 20종
-   원문: core-bnsk/ssukkeut master(97f89a2) 공개 버전 데이터의 각 앱 questions[0]을 그대로 옮겼다.
+/* BNSK LABS — /ssukkeut/first/ 「첫 장, 쓱.」 문항 데이터 — 쓱끝 24종
+   원문: core-bnsk/ssukkeut master 공개 버전 데이터의 각 앱 questions[0]을 그대로 옮겼다
+   (20종 97f89a2 · 21~24타 굴착기운전기능사·피복아크용접기능사·직업상담사 2급·위험물산업기사 f93c2f9).
    - 시험별 원문 파일: apps/ssukkeut-<slug>/app/src/data/<slug>-100.json (운전면허만 driver-license.json)
    - 문항·보기·정답·해설(summary·trap·mnemonic)은 한 글자도 바꾸지 않는다.
-   - 선택지 수는 원문 그대로다: 4지 17종, 5지 3종(공인중개사 1차·KBS한국어·한국사).
+   - 선택지 수는 원문 그대로다: 4지 21종, 5지 3종(공인중개사 1차·KBS한국어·한국사).
    - 예외 1: 2026-12-21 전수점검(다니엘) 반영 — com2 trap 문구를 정확한 CPU 구성 설명으로 교체한 라이브 문구를 유지했다.
    - 예외 2: history-adv basis(기준 한 줄)는 meta.basisLabel 끝절 한 단어가 금지어 게이트에 걸려 마지막 절만 덜어 냈다(문항·해설 아님).
    공식 토스 공유 링크는 /ssukkeut/index.html 의 .exam-go 링크를 그대로 쓴다.
@@ -470,5 +471,97 @@ window.SSUKKEUT_FIRST_DATA = {
     "contentRevision": "history-adv-content-1",
     "shareUrl": "https://tossminiapp.com/s/LxZI2WD2",
     "webUrl": "https://bnsklabs.com/ssukkeut/first/?exam=history-adv"
+  },
+  "excavator": {
+    "id": "excavator",
+    "name": "굴착기운전기능사",
+    "cardName": "쓱끝 굴착기운전기능사",
+    "exam": "굴착기운전기능사 필기",
+    "questionId": "ex-001",
+    "category": "점검",
+    "question": "굴착기 운전 전 작업 환경 점검으로 가장 옳은 것은?",
+    "options": [
+      "작업 뒤 연료 소모량 확인",
+      "시운전 중에만 오일 점검",
+      "반경 내 장애물·지반 침하 확인",
+      "경고등은 작업 후에 확인"
+    ],
+    "answerIndex": 2,
+    "summary": "운전 전에는 작업 반경 안의 사람·장애물·지상ㆍ지하 매설물과 지반 상태를 먼저 확인해 작업 계획을 세운다.",
+    "trap": "연료량과 오일은 운전 전에 점검하고, 계기판 경고등은 시동 직후와 시운전 중에 확인한다.",
+    "mnemonic": "출발 전에는 반경과 지반부터.",
+    "basis": "자체 100문항 · 2025~2027 출제기준",
+    "contentRevision": "excavator-draft-1",
+    "shareUrl": "https://tossminiapp.com/s/3HuN49Kw",
+    "webUrl": "https://bnsklabs.com/ssukkeut/first/?exam=excavator"
+  },
+  "welding": {
+    "id": "welding",
+    "name": "용접기능사",
+    "cardName": "쓱끝 용접기능사",
+    "exam": "피복아크용접기능사 필기",
+    "questionId": "wd-001",
+    "category": "아크용접",
+    "question": "피복제의 역할로 가장 거리가 먼 것은?",
+    "options": [
+      "아크를 안정시켜 준다",
+      "산화와 질화를 막아 준다",
+      "용착 금속을 급히 냉각시킨다",
+      "슬래그를 만들어 보호한다"
+    ],
+    "answerIndex": 2,
+    "summary": "피복제는 아크를 안정시키고 가스ㆍ슬래그로 용융 금속을 보호하며 탈산ㆍ정련과 합금 원소 첨가, 스패터 감소를 맡는다.",
+    "trap": "피복제는 슬래그가 덮어 천천히 식게 할 뿐 용착 금속을 급랭시키지 않는다.",
+    "mnemonic": "피복제는 아크·보호·정련 담당, 급랭은 아니다.",
+    "basis": "자체 100문항 · 2027~2030 출제기준",
+    "contentRevision": "welding-draft-1",
+    "shareUrl": "https://tossminiapp.com/s/f0VRuq8s",
+    "webUrl": "https://bnsklabs.com/ssukkeut/first/?exam=welding"
+  },
+  "jobcounselor2": {
+    "id": "jobcounselor2",
+    "name": "직업상담사 2급",
+    "cardName": "쓱끝 직업상담사 2급",
+    "exam": "직업상담사 2급 필기",
+    "questionId": "jc-001",
+    "category": "직업심리",
+    "question": "파슨스의 특성-요인 이론에 대한 설명으로 가장 옳은 것은?",
+    "options": [
+      "직업 선택은 무의식적 욕구가 충족된 결과라고 보는 정신분석적 설명이다",
+      "개인의 특성과 직업의 요구가 일치할 때 만족과 성과가 높다",
+      "진로는 생애단계별 과제를 순서대로 해결하며 발달한다",
+      "직업 선택은 우연한 사건이 이어지며 결정된다"
+    ],
+    "answerIndex": 1,
+    "summary": "특성-요인 이론은 개인의 적성·흥미·성격 같은 특성과 직업이 요구하는 특성을 객관적으로 진단해 서로 맞는 짝을 찾는 접근이다.",
+    "trap": "무의식적 욕구는 정신분석적 설명이고, 생애단계 과제는 수퍼의 발달이론, 우연한 사건은 크럼볼츠의 우연이론 설명이다.",
+    "mnemonic": "특성-요인은 '사람 특성과 직업 요구의 짝 맞추기'.",
+    "basis": "자체 학습 100문항 · 2025~2027 출제기준(5과목 개편) 기준",
+    "contentRevision": "jobcounselor2-content-draft-1",
+    "shareUrl": "https://tossminiapp.com/s/nBMx3e4r",
+    "webUrl": "https://bnsklabs.com/ssukkeut/first/?exam=jobcounselor2"
+  },
+  "hazmat-ind": {
+    "id": "hazmat-ind",
+    "name": "위험물산업기사",
+    "cardName": "쓱끝 위험물산업기사",
+    "exam": "위험물산업기사 필기",
+    "questionId": "hi-001",
+    "category": "물질의 물리·화학적 성질",
+    "question": "원자의 원자번호를 결정하는 것은?",
+    "options": [
+      "중성자의 수(질량수를 정한다)",
+      "전자의 질량",
+      "원자량",
+      "양성자의 수"
+    ],
+    "answerIndex": 3,
+    "summary": "원자번호는 원자핵 속 양성자의 수로 정해지며, 중성 원자에서는 전자 수와 같다.",
+    "trap": "질량수는 양성자 수와 중성자 수를 합한 값이다.",
+    "mnemonic": "원자번호 = 양성자 수.",
+    "basis": "자체 학습 100문항 · 2025~2029 출제기준·현행 별표 기준",
+    "contentRevision": "hazmat-ind-content-draft-1",
+    "shareUrl": "https://tossminiapp.com/s/vOfgrfSu",
+    "webUrl": "https://bnsklabs.com/ssukkeut/first/?exam=hazmat-ind"
   }
 };
