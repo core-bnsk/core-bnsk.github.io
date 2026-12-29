@@ -16,7 +16,7 @@
 <meta name="description" content="반석랩스(BNSK LABS)는 필라테스·요가·재활·시니어 강사를 위한 소개 사이트 스튜디오입니다. 소개글 작성, 표현 점검, 검색 기본 설정, 공유 이미지까지 모두 마쳐서 드립니다. 샘플 사이트 18종 공개.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="반석랩스 BNSK LABS — 당신의 첫 페이지가, 반석이 됩니다.">
-<meta property="og:description" content="필라테스·웰니스 강사 전용 소개 사이트. 샘플 사이트 18종 공개. 이벤트 2026.12.01–12.31, 스탠다드 12월 선착순 5명·프리미엄 12월 31일까지 할인.">
+<meta property="og:description" content="필라테스·웰니스 강사 전용 소개 사이트. 샘플 사이트 18종 공개.">
 <link rel="canonical" href="/">
 <meta property="og:url" content="https://bnsklabs.com/">
 <meta property="og:image" content="https://bnsklabs.com/assets/og-brand.png">
@@ -27,7 +27,7 @@
 <meta property="og:site_name" content="반석랩스 BNSK LABS">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="반석랩스 BNSK LABS — 당신의 첫 페이지가, 반석이 됩니다.">
-<meta name="twitter:description" content="필라테스·웰니스 강사 전용 소개 사이트. 샘플 사이트 18종 공개. 이벤트 2026.12.01–12.31.">
+<meta name="twitter:description" content="필라테스·웰니스 강사 전용 소개 사이트. 샘플 사이트 18종 공개.">
 <meta name="twitter:image" content="https://bnsklabs.com/assets/og-brand.png">
 <meta property="og:locale" content="ko_KR">
 <meta name="theme-color" content="#F7F5F1">
@@ -319,8 +319,9 @@ table.cmp tbody tr:hover{background:var(--paper-2)}
 table.cmp col.hl{background:rgba(140,59,46,.07)}
 table.cmp thead th.hl{box-shadow:inset 0 2px 0 var(--accent)}
 
-/* 두 상자 — 공공 서류 / 포지셔닝 키트 */
+/* 상자 — 포지셔닝 키트 */
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2vw,26px);margin-top:clamp(40px,4.4vw,56px)}
+.duo.duo-solo{grid-template-columns:1fr}
 .duo-card{border:1px solid var(--line-strong);padding:clamp(24px,2.6vw,34px);display:flex;flex-direction:column}
 .duo-card .dc-tag{font-size:11px;letter-spacing:.12em;font-weight:700;color:var(--accent);text-transform:uppercase}
 .duo-card h3{font-size:20px;line-height:1.45;margin:10px 0 8px}
@@ -795,12 +796,12 @@ html:not(.js) .more-wrap{display:none}
         {
           "@type": "Question",
           "name": "수정은 몇 번까지 무료인가요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "시안 확정 전 수정은 2회 무료입니다. 확정 후에도 연락처·가격 같은 사실 정보의 정정은 납품 전까지 무상으로 처리합니다. 확정 후 내용 변경은 케어로 도와드리며, 이벤트 계약분은 공개 후 1회 무료입니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "시안 확정 전 수정은 2회 무료입니다. 확정 후에도 연락처·가격 같은 사실 정보의 정정은 납품 전까지 무상으로 처리합니다. 확정 후 내용 변경은 케어로 도와드립니다." }
         },
         {
           "@type": "Question",
           "name": "결제는 어떻게 하나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "계좌이체로 받습니다. 계약할 때 계약금 50%, 사이트를 공개하기 전에 잔금 50%입니다. 사업자이신 분께는 세금계산서를, 개인이신 분께는 현금영수증(소득공제용)을 발행합니다. 카드 결제는 아직 받지 않습니다. 가격 카드와 비교표에는 부가세를 포함한 실제 입금액(스탠다드 240,900원·프리미엄 438,900원·케어 월 9,790원)을 적었고, 12월 31일 이후 정가(스탠다드 259,000원·프리미엄 550,000원)도 부가세를 포함한 금액입니다. 강사 포지셔닝 키트 49,000원은 부가세 포함입니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "계좌이체로 받습니다. 계약할 때 계약금 50%, 사이트를 공개하기 전에 잔금 50%입니다. 사업자이신 분께는 세금계산서를, 개인이신 분께는 현금영수증(소득공제용)을 발행합니다. 카드 결제는 아직 받지 않습니다. 가격 카드와 비교표에는 부가세를 포함한 실제 입금액(스탠다드 240,900원·프리미엄 438,900원·케어 월 9,790원)을 적었고, 강사 포지셔닝 키트 49,000원도 부가세 포함입니다." }
         },
         {
           "@type": "Question",
@@ -850,7 +851,6 @@ html:not(.js) .more-wrap{display:none}
       </div>
       <div class="hero-event">
         <span>스탠다드 <b class="price-strong">240,900원</b> <span class="nw">(부가세 포함 결제액)</span></span>
-        <span>12월 1일–31일 · 스탠다드 <b>선착순 5명</b></span>
       </div>
     </div>
 
@@ -867,10 +867,6 @@ html:not(.js) .more-wrap{display:none}
         <li class="stat">
           <span class="num"><span class="cnt" data-to="60">60</span><small>/100</small></span>
           <span class="stat-txt"><span class="t">공공 강사 서류, 글로 채우는 칸</span><span class="n">강의계획서 35 · 자기소개서 25</span></span>
-        </li>
-        <li class="stat">
-          <span class="num"><span class="cnt" data-to="5">5</span></span>
-          <span class="stat-txt"><span class="t">12월 스탠다드 선착순</span><span class="n">카톡 친구 추가 시 「공공 서류」 섹션</span></span>
         </li>
       </ul>
 
@@ -934,7 +930,7 @@ html:not(.js) .more-wrap{display:none}
       <header class="sec-head reveal">
         <div class="sec-top"><span class="sec-no">01 — SAMPLES</span></div>
         <h2 class="sec-title">수업 분야로 고르는<br>샘플 18종</h2>
-        <p class="sec-intro">수업 분야와 분위기가 가까운 샘플부터 보세요. 12월에는 <strong>재활·체형교정(No.07·12·18)</strong>을 먼저 보여드립니다. 18종 모두 <span class="dim">가상 인물·예시 정보</span>이고, 카드를 누르면 실제 사이트가 열립니다.</p>
+        <p class="sec-intro">수업 분야와 분위기가 가까운 샘플부터 보세요. 18종 모두 <span class="dim">가상 인물·예시 정보</span>이고, 카드를 누르면 실제 사이트가 열립니다.</p>
       </header>
 
       <span id="works" class="anchor-alias" aria-hidden="true"></span>
@@ -1140,7 +1136,7 @@ html:not(.js) .more-wrap{display:none}
       <header class="sec-head reveal">
         <div class="sec-top"><span class="sec-no">02 — PUBLIC &amp; FIELD DATA</span></div>
         <h2 class="sec-title">공고는 강사료를<br>어떤 기준으로 정할까요?</h2>
-        <p class="sec-intro">마포평생학습관·강남문화재단 공개 공고문, 12월 무료 워크북, 자가진단표 기준.</p>
+        <p class="sec-intro">마포평생학습관·강남문화재단 공개 공고문, 자가진단표 기준.</p>
       </header>
 
       <div class="ledger">
@@ -1149,7 +1145,7 @@ html:not(.js) .more-wrap{display:none}
           <div class="led-body">
             <h3>서류 100점은 증명서 40점, 쓴 글 60점입니다</h3>
             <p>경력 10 · 학력 10 · 자격증 10 · 활동능력 10이 서류로 채우는 40점, 강의계획서 35와 자기소개서 25가 글로 채우는 60점입니다. 앞의 40점은 증명서를 떼는 일이고, 뒤의 60점은 쓰는 일입니다. 지원자가 한 명이면 80점 이상이어야 적격입니다.</p>
-            <p>강의계획서와 자기소개서에 쓸 문장은 사이트의 수업 소개·경력 소개와 같은 재료입니다. 「공공 서류」 섹션은 이 순서에 맞춰 경력·수업계획·소개글을 다시 줄 세웁니다.</p>
+            <p>강의계획서와 자기소개서에 쓸 문장은 사이트의 수업 소개·경력 소개와 같은 재료입니다.</p>
           </div>
           <p class="led-src"><b>출처</b>마포평생학습관 2027년 강사 공모 서류심사 기준 (2026-11-09 공고)</p>
         </article>
@@ -1164,21 +1160,11 @@ html:not(.js) .more-wrap{display:none}
           <p class="led-src"><b>출처</b>bnsklabs.com/check/ — 5분 자가진단표 (무료)</p>
         </article>
 
-        <article class="led-row reveal" style="--d:120ms">
-          <div class="led-fig"><span class="num">7</span><span class="cap">재계약 전 확인 항목</span></div>
-          <div class="led-body">
-            <h3>민간 센터 재계약, 확인할 7항목과 보낼 세 문장</h3>
-            <p>12월은 계약서를 쓰는 달입니다. 민간 센터는 내년 재계약서를, 공공 기관은 다음 해 강사 공고를 11~12월에 냅니다. 재계약 전에 확인할 7항목과 원장님께 보낼 세 문장을 A4 4쪽으로 정리했습니다.</p>
-            <p>12월 한정 <strong>0원</strong>으로 내려받습니다. 서류 배점 구조와 자기소개서·강의계획서 빈칸도 같은 워크북에 들어 있습니다.</p>
-          </div>
-          <p class="led-src"><b>출처</b>12월 무료 워크북 「공공 강사 서류·재계약 실전 가이드」 A4 4쪽</p>
-        </article>
-
         <article class="led-row reveal" style="--d:180ms">
           <div class="led-fig"><span class="num">18</span><span class="cap">공개한 샘플</span></div>
           <div class="led-body">
             <h3>첫 해 강사부터 10년 차까지, 18종</h3>
-            <p>경력 1년 미만의 첫 사이트부터 10년이 넘는 강사, 국제 인증 강사부터 첫 지도자 과정을 막 수료한 강사까지 담았습니다. 12월에는 재활·체형교정 No.07·12·18을 먼저 보여드립니다.</p>
+            <p>경력 1년 미만의 첫 사이트부터 10년이 넘는 강사, 국제 인증 강사부터 첫 지도자 과정을 막 수료한 강사까지 담았습니다. 18종을 재활·체형교정, 시니어·요가, 산전·산후, 출강·골프 네 분야로 묶어 보여드립니다.</p>
             <p class="dim">샘플은 모두 가상 인물과 예시 정보로 제작했습니다.</p>
           </div>
           <p class="led-src"><b>출처</b>bnsklabs.com 샘플 목록 — 카드를 누르면 실제 사이트가 열립니다</p>
@@ -1271,13 +1257,6 @@ html:not(.js) .more-wrap{display:none}
             <span class="fgo" aria-hidden="true">↗</span>
           </a>
         </li>
-        <li>
-          <a href="/downloads/bnsk-december-instructor-kit-2026.pdf" target="_blank" rel="noopener">
-            <span class="fn">04</span>
-            <span class="fb"><b>12월 무료 워크북 (0원)</b><em>서류 100점 구조 · 재계약 전 7항목 · A4 4쪽</em></span>
-            <span class="fgo" aria-hidden="true">↗</span>
-          </a>
-        </li>
       </ul>
     </div>
   </section>
@@ -1291,11 +1270,6 @@ html:not(.js) .more-wrap{display:none}
         <p class="price-lead">스탠다드 <b>240,900원</b> · 프리미엄 <b>438,900원</b> · 케어 월 <b>9,790원</b>입니다(모두 부가세 포함 결제액). 결제는 계좌이체로 계약금 50%·잔금 50%이고, 모든 금액은 계약 전에 서면으로 확인해 드립니다.</p>
       </header>
 
-      <div class="event-bar">
-        <span class="tag">Event</span>
-        <p><b>2026. 12. 1 – 12. 31</b> — 스탠다드 12월 선착순 5명 · 프리미엄 12월 31일까지 할인. 이벤트 계약분 혜택: 공개 후 사진·경력·문구 수정 1회 무료 · 케어 첫 달 무료 · 프리미엄 리뉴얼 바우처 3만 원(납품일로부터 6개월 내).</p>
-      </div>
-
       <div class="picks" id="picks" role="group" aria-label="상황별 플랜 추천">
         <span class="picks-lab">지금 상황</span>
         <button class="pick is-on" type="button" data-pick="new" aria-pressed="true">신규 강사</button>
@@ -1304,7 +1278,7 @@ html:not(.js) .more-wrap{display:none}
       </div>
       <p class="picks-out" aria-live="polite">
         <span class="po-name"><em>추천</em><span id="pickName">스탠다드</span></span>
-        <span class="po-why" id="pickWhy">지금 가진 자료로 3–5영업일 안에 첫 사이트를 만들고, 12월 선착순 5명 혜택으로 「공공 서류」 섹션까지 더하는 구성입니다.</span>
+        <span class="po-why" id="pickWhy">지금 가진 자료로 3–5영업일 안에 첫 사이트를 만들고, 종목별 섹션 2개까지 기본으로 붙는 구성입니다.</span>
       </p>
 
       <div class="plans reveal">
@@ -1316,10 +1290,9 @@ html:not(.js) .more-wrap{display:none}
               <h3>스탠다드</h3>
               <p class="pm-desc">수업과 경력을 소개하는 기본형 — 대부분 이 상품으로 시작합니다</p>
             </div>
-            <span class="pm-badge">12월 선착순 5명</span>
           </div>
           <p class="pm-price"><span class="num">240,900</span><span class="won">원</span></p>
-          <p class="pm-note">부가세 포함 결제액 · 이벤트 이후 정가 <b>259,000원</b>(부가세 포함)</p>
+          <p class="pm-note">부가세 포함 결제액</p>
           <ul class="pm-list">
             <li>소개글 작성 및 표현 점검</li>
             <li>모바일 소개 사이트 (원페이지)</li>
@@ -1337,7 +1310,7 @@ html:not(.js) .more-wrap{display:none}
             <h3>프리미엄</h3>
             <p class="ps-desc">영상과 맞춤 디자인으로 수업의 분위기까지 전하는 확장형</p>
             <p class="ps-price"><span class="num">438,900</span><span class="won">원</span></p>
-            <p class="pm-note">부가세 포함 결제액 · 이벤트 이후 정가 <b>550,000원</b>(부가세 포함) · 제작 7–10영업일</p>
+            <p class="pm-note">부가세 포함 결제액 · 제작 7–10영업일</p>
             <ul class="ps-list">
               <li>스탠다드의 모든 구성</li>
               <li>첫 화면 소개 영상 — PC·휴대폰 각각</li>
@@ -1387,29 +1360,15 @@ html:not(.js) .more-wrap{display:none}
               <tr><th scope="row">직접 수정 가이드</th><td class="no">—</td><td><span class="mark">✓</span>포함</td><td>대신 변경 처리</td></tr>
               <tr><th scope="row">제작 기간</th><td>3–5영업일</td><td>7–10영업일</td><td class="no">—</td></tr>
               <tr><th scope="row">시안 확정 전 수정</th><td>2회 무료</td><td>2회 무료</td><td class="no">—</td></tr>
-              <tr><th scope="row">공개 후 변경</th><td>1회 무료(이벤트)</td><td>직접 수정 가이드</td><td>월 1회</td></tr>
+              <tr><th scope="row">공개 후 변경</th><td>케어로 처리</td><td>직접 수정 가이드</td><td>월 1회</td></tr>
               <tr><th scope="row">호스팅</th><td>무료</td><td>무료</td><td>무료 · 관리 포함</td></tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <!-- 두 상자 -->
-      <div class="duo">
-        <article class="duo-card reveal" id="pubdocs">
-          <span class="dc-tag">Event — 선착순 5명</span>
-          <h3>「공공 서류」 섹션,<br>세 블록을 더합니다</h3>
-          <p class="dc-lede">12월 스탠다드 선착순 5명 계약분에, 카카오톡 채널 친구 추가로 더하는 구성입니다(5만 원 상당). 공고 심사자가 서류에서 확인하는 순서에 맞춰 사이트 안에 블록 세 개를 더합니다.</p>
-          <ul class="blocks">
-            <li><span class="bno">01</span><div><b>공고 기준에 맞춘 경력·자격 요약</b><span>지원할 공고의 심사 기준(경력 연차·자격·종목) 순서대로 다시 줄 세운 한 블록</span></div></li>
-            <li><span class="bno">02</span><div><b>수업계획·커리큘럼 1화면</b><span>지원할 수업을 가정한 8~12주 흐름을 한 화면에서 읽히도록 정리</span></div></li>
-            <li><span class="bno">03</span><div><b>서류 심사자용 PDF 연결 동선</b><span>사이트에서 이력서 PDF와 샘플로 바로 이어지는 링크와 안내 문장</span></div></li>
-          </ul>
-          <div class="dc-foot">
-            <a class="btn-line" href="/downloads/bnsk-december-instructor-kit-2026.pdf" target="_blank" rel="noopener">12월 워크북 PDF 보기 (0원) ↗</a>
-          </div>
-        </article>
-
+      <!-- 포지셔닝 키트 -->
+      <div class="duo duo-solo">
         <article class="duo-card reveal" style="--d:90ms">
           <span class="dc-tag">Step 0 — Positioning Kit</span>
           <h3>사이트 전에,<br>내 자리를 먼저 정합니다</h3>
@@ -1428,9 +1387,9 @@ html:not(.js) .more-wrap{display:none}
 
       <!-- 약관 -->
       <dl class="terms reveal">
-        <div><dt>부가세</dt><dd>가격 카드와 비교표의 금액은 모두 부가세를 포함한 실제 입금액입니다. 이벤트가(스탠다드 240,900원·프리미엄 438,900원·케어 월 9,790원)는 공급가액 219,000원·399,000원·월 8,900원에 부가세 10%를 더한 금액이고, 이벤트 이후 정가(스탠다드 259,000원·프리미엄 550,000원)도 부가세를 포함한 금액입니다. 포지셔닝 키트 49,000원은 부가세 포함입니다.</dd></div>
+        <div><dt>부가세</dt><dd>가격 카드와 비교표의 금액은 모두 부가세를 포함한 실제 입금액입니다. 스탠다드 240,900원·프리미엄 438,900원·케어 월 9,790원은 공급가액 219,000원·399,000원·월 8,900원에 부가세 10%를 더한 금액입니다. 포지셔닝 키트 49,000원은 부가세 포함입니다.</dd></div>
         <div><dt>결제</dt><dd>계좌이체. 계약 시 계약금 50%, 공개 전 잔금 50%. 사업자는 세금계산서, 개인은 현금영수증(소득공제용)을 발행합니다.</dd></div>
-        <div><dt>수정</dt><dd>시안 확정 전 2회 무료 · 확정 후 사실 정보(연락처·가격) 정정은 납품 전까지 무상 · 내용 변경은 케어로 처리(이벤트 계약분은 공개 후 1회 무료).</dd></div>
+        <div><dt>수정</dt><dd>시안 확정 전 2회 무료 · 확정 후 사실 정보(연락처·가격) 정정은 납품 전까지 무상 · 내용 변경은 케어로 처리합니다.</dd></div>
         <div><dt>취소·환불</dt><dd>계약금 입금 전 취소는 비용 없음. 입금 후 시안 전 취소는 계약금 전액 환불(자료 정리가 끝났다면 그만큼 정산). 시안 수령 후에는 잔금 없이 취소 가능하며 계약금은 진행한 작업 몫으로 처리합니다. 사이트 공개 후에는 환불 대신 케어로 이어가시거나, 원하시면 사이트를 내려 드립니다.</dd></div>
         <div><dt>케어</dt><dd>월 결제 9,790원 · 연 결제 108,900원(모두 부가세 포함, 연 결제 월 환산 9,075원) · 매달 1회 변경 · 언제든 해지. 연 결제 중도 해지 시 결제액 108,900원에서 사용한 개월 × 8,900원을 정액으로 빼고 잔액을 돌려드립니다(예: 3개월 사용 시 82,200원 환불). 부가세를 따로 더하지 않고 결제한 금액 그대로 계산합니다. 해지해도 사이트는 무료 호스팅으로 그대로 열려 있습니다.</dd></div>
         <div><dt>납품</dt><dd>납품 전 전수 검증 후 공개합니다. 제작 기간은 계약금 입금일부터 세며, 자료 제공이 늦어지면 그만큼 연장됩니다.</dd></div>
@@ -1484,7 +1443,7 @@ html:not(.js) .more-wrap{display:none}
         <li class="step"><span class="s-no">01</span><h3>자료 보내기</h3><p>가지고 계신 이력과 사진을 보내 주세요. 추가로 필요한 자료는 따로 안내합니다.</p></li>
         <li class="step"><span class="s-no">02</span><h3>소개글 정리</h3><p>수업 방식과 경력이 드러나도록 문장을 다듬고, 원장이 서류에서 찾는 순서로 다시 배치합니다.</p></li>
         <li class="step"><span class="s-no">03</span><h3>사이트 제작</h3><p>모바일 화면에 맞춰 구성하고, 사진과 카카오톡 공유 미리보기를 준비합니다.</p></li>
-        <li class="step"><span class="s-no">04</span><h3>확인 후 공개</h3><p>완성된 화면을 함께 확인한 뒤 공개합니다. 공개 후 1회 수정이 무료입니다(이벤트 계약분).</p></li>
+        <li class="step"><span class="s-no">04</span><h3>확인 후 공개</h3><p>완성된 화면을 함께 확인한 뒤 공개합니다.</p></li>
       </ol>
       <p class="making-note"><b>공개 후 수정이 필요하다면</b> — 월 1회 사진·문구·가격을 바꾸는 케어를 선택할 수 있습니다. 케어 없이도 사이트는 그대로 열려 있습니다.</p>
     </div>
@@ -1501,8 +1460,8 @@ html:not(.js) .more-wrap{display:none}
         <details class="faq-item"><summary>인스타가 있는데, 사이트가 왜 필요한가요?</summary><p>인스타그램은 활동의 기록이라 시간순으로 쌓이고, 정작 중요한 것은 흩어져 있습니다. 사이트는 순서를 설계한 첫인상입니다. 프로필 링크를 열면 수업 소개와 경력, 문의 방법을 한곳에서 확인할 수 있습니다.</p></details>
         <details class="faq-item"><summary>사이트가 이력서를 대신하나요?</summary><p>제출 서류는 지원처의 안내를 따라 주세요. 사이트는 이력서와 함께 보내 수업 방식과 활동 내용을 보충하는 용도입니다. 서류에 담기지 않는 수업의 분위기를 그대로 볼 수 있습니다.</p></details>
         <details class="faq-item"><summary>경력이 짧거나 자격이 많지 않아도 만들 수 있나요?</summary><p>네. 지금 가진 자격과 수업 경험으로 구성합니다. 어떤 수업을 준비하고 어떻게 지도하는지 구체적으로 정리하고, 자격 한 개에도 한 줄 소개를 달아 드립니다 — No.15 한서아 샘플에서 확인해 보세요.</p></details>
-        <details class="faq-item"><summary>수정은 몇 번까지 무료인가요?</summary><p>시안 확정 전 수정은 2회 무료입니다. 확정 후에도 연락처·가격 같은 사실 정보의 정정은 납품 전까지 무상으로 처리합니다. 확정 후 내용 변경은 케어로 도와드리며, 이벤트 계약분은 공개 후 1회 무료입니다.</p></details>
-        <details class="faq-item"><summary>결제는 어떻게 하나요?</summary><p>계좌이체로 받습니다. 계약할 때 계약금 50%, 사이트를 공개하기 전에 잔금 50%입니다(계좌는 계약할 때 안내해 드립니다). 입금이 확인되면 제작을 시작합니다. 사업자이신 분께는 세금계산서를, 개인이신 분께는 현금영수증(소득공제용)을 발행합니다. 카드 결제는 아직 받지 않습니다. 가격 카드에는 부가세를 포함한 실제 입금액을 적었고(스탠다드 240,900원·프리미엄 438,900원·케어 월 9,790원), 12월 31일 이후 정가(스탠다드 259,000원·프리미엄 550,000원)도 부가세를 포함한 금액입니다. 강사 포지셔닝 키트 49,000원은 부가세 포함입니다. 계산서·영수증에는 공급가액과 부가세를 나눠 적어 드립니다.</p></details>
+        <details class="faq-item"><summary>수정은 몇 번까지 무료인가요?</summary><p>시안 확정 전 수정은 2회 무료입니다. 확정 후에도 연락처·가격 같은 사실 정보의 정정은 납품 전까지 무상으로 처리합니다. 확정 후 내용 변경은 케어로 도와드립니다.</p></details>
+        <details class="faq-item"><summary>결제는 어떻게 하나요?</summary><p>계좌이체로 받습니다. 계약할 때 계약금 50%, 사이트를 공개하기 전에 잔금 50%입니다(계좌는 계약할 때 안내해 드립니다). 입금이 확인되면 제작을 시작합니다. 사업자이신 분께는 세금계산서를, 개인이신 분께는 현금영수증(소득공제용)을 발행합니다. 카드 결제는 아직 받지 않습니다. 가격 카드에는 부가세를 포함한 실제 입금액을 적었고(스탠다드 240,900원·프리미엄 438,900원·케어 월 9,790원), 강사 포지셔닝 키트 49,000원도 부가세 포함입니다. 계산서·영수증에는 공급가액과 부가세를 나눠 적어 드립니다.</p></details>
         <details class="faq-item"><summary>케어를 구독하지 않으면 사이트가 내려가나요?</summary><p>내려가지 않습니다. 납품된 사이트는 무료 호스팅으로 그대로 열려 있고, 케어는 매달 사진·문구·가격을 대신 바꿔 드리는 관리 구독입니다. 필요할 때 한 달만 이용하셔도 됩니다. 연 결제로 시작하셨다면 중도 해지 시 결제액 108,900원에서 사용한 개월 × 8,900원을 빼고 잔액을 돌려드립니다(예: 3개월 사용 시 82,200원 환불).</p></details>
         <details class="faq-item"><summary>도메인은 누구 명의인가요?</summary><p>도메인 연결은 선택입니다. 개인 도메인을 쓰시면 명의는 고객님으로 등록하고, 연간 비용(1~2만 원 수준)도 직접 부담합니다. 나중에 옮기실 때도 그대로 가져가세요.</p></details>
       </div>
@@ -1759,7 +1718,7 @@ html:not(.js) .more-wrap{display:none}
   var pickBtns=[].slice.call(document.querySelectorAll('.pick'));
   var PICK={
     new:{name:'스탠다드',plan:'main',care:false,col:1,
-      why:'지금 가진 자료로 3–5영업일 안에 첫 사이트를 만들고, 12월 선착순 5명 혜택으로 「공공 서류」 섹션까지 더하는 구성입니다.'},
+      why:'지금 가진 자료로 3–5영업일 안에 첫 사이트를 만들고, 종목별 섹션 2개까지 기본으로 붙는 구성입니다.'},
     move:{name:'프리미엄 + 케어',plan:'sub',care:true,col:2,
       why:'경력과 수업 영상을 함께 보내는 이직·출강 지원에는 영상·맞춤 디자인·원장용 출강 소개서가 붙은 프리미엄이 맞습니다. 공개 후 문구 변경은 케어로 처리합니다.'},
     center:{name:'스탠다드 + 케어',plan:'main',care:true,col:1,
