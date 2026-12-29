@@ -619,7 +619,7 @@ del { color: var(--soft); }
 }
 .tool-card:hover .tool-go { color: var(--accent); }
 
-/* 12월 한정 무료 워크북 — 무료 도구 아래 한 줄 띠 (2026-11-30 F1·F3)
+/* 무료 워크북 띠 — 12월 한정 노출은 2026-12-31 종료 (2026-11-30 F1·F3)
    사이트에서 PDF로 바로 이어지는 다리. 두 버튼(직접 받기 / 채널)을 같은 무게로 */
 .wb-band {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
