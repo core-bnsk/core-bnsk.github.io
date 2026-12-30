@@ -1,5 +1,5 @@
-# BNSK LABS — robots.txt (최종 수정 2026-12-19)
-# 색인 대상: 홈 · 자가진단 · 진단 결과 해석 · 무료 도구 3장 · 가이드 2장 · 읽을거리 1장 · 쓱끝 입구·응원 카드·시험일정 · 개인정보처리방침 (sitemap.xml 15개)
+# BNSK LABS — robots.txt (최종 수정 2026-12-30)
+# 색인 대상: 홈 · 자가진단 · 진단 결과 해석 · 무료 도구 3장 · 가이드 2장 · 읽을거리 1장 · 쓱끝 입구·응원 카드·시험일정·새해 첫 문제 · 중앙건강원 · 개인정보처리방침 · Little Light 개인정보처리방침 (sitemap.xml 18개)
 User-agent: *
 Disallow: /mission-control
 Allow: /
